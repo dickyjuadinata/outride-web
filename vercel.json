@@ -1,8 +1,8 @@
 {
   "rewrites": [
     {
-      "source": "/MotoLink.apk",
-      "destination": "https://github.com/dickyjuadinata/motolink-web/releases/latest/download/MotoLink.apk"
+      "source": "/Outride.apk",
+      "destination": "https://github.com/dickyjuadinata/outride-web/releases/latest/download/Outride.apk"
     }
   ]
 }
