@@ -3,1121 +3,941 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Outride Owner Console — License &amp; Device Lock Manager</title>
+  <title>Outride — Pro Motorcycle Intercom, Navigation &amp; Touring Suite</title>
+  <link rel="icon" type="image/png" href="./outride-icon.png" />
+  <link rel="apple-touch-icon" href="./outride-icon.png" />
   <style>
     :root {
-      --bg: #0f1218;
-      --bg-grad: radial-gradient(circle at 18% 0%, rgba(245, 158, 11, 0.09), transparent 42%),
-                 radial-gradient(circle at 85% 12%, rgba(14, 165, 233, 0.07), transparent 38%);
-      --surface: #171c26;
-      --surface-2: #1e2430;
-      --surface-hover: #252c3b;
-      --border: #2a3344;
-      --border-strong: #39455c;
-      --text: #f8fafc;
-      --text-dim: #94a3b8;
-      --text-muted: #64748b;
-      --amber: #f59e0b;
-      --amber-hover: #d97706;
+      --bg: #13161D;
+      --bg-elevated: #1A1F29;
+      --card: #1E2430;
+      --card-hover: #252C3B;
+      --border: #2E3748;
+      --titanium: #CBD5E1;
+      --titanium-dim: #94A3B8;
+      --text: #F8FAFC;
+      --amber: #F59E0B;
+      --copper: #D97706;
       --amber-soft: rgba(245, 158, 11, 0.14);
-      --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.14);
-      --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.14);
-      --sky: #38bdf8;
-      --sky-soft: rgba(56, 189, 248, 0.14);
-      --radius: 14px;
-      --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.65);
+      --green: #22C5E9;
+      --green-btn: #22C55E;
+      --sky: #0EA5E9;
+      --red: #EF4444;
     }
-
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; min-height: 100%; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg);
-      background-image: var(--bg-grad);
+      margin: 0;
+      background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
     }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
-    .hidden { display: none !important; }
-
-    /* TOPBAR */
-    .topbar {
+    /* Top Nav */
+    header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      backdrop-filter: blur(14px);
-      background: rgba(15, 18, 24, 0.85);
+      z-index: 50;
+      background: rgba(19, 22, 29, 0.88);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-    .topbar-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 12px 20px;
+    .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      height: 68px;
       gap: 12px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: var(--text);
+      gap: 10px;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.3px;
     }
-    .brand-icon {
-      width: 36px;
-      height: 36px;
+    .brand img {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: linear-gradient(145deg, #212836, #13161d);
-      border: 1px solid var(--border-strong);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-      flex-shrink: 0;
+      border: 1px solid var(--border);
     }
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--titanium-dim);
+      font-weight: 500;
     }
-    .brand-sub { font-size: 11.5px; color: var(--text-dim); }
-    .pill-env {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--amber-soft);
-      color: var(--amber);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-    .topbar-actions { display: flex; align-items: center; gap: 8px; }
-    .status-dot-wrap {
-      display: inline-flex;
+    .nav-links a:hover { color: var(--text); }
+    .nav-right {
+      display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--titanium-dim);
       font-size: 12px;
-      color: var(--text-dim);
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
-
-    /* SHELL */
-    .container { max-width: 1160px; margin: 0 auto; padding: 22px 20px 48px; }
-
-    /* LOGIN */
-    .login-wrap { min-height: calc(100vh - 110px); display: grid; place-items: center; padding: 20px 16px; }
-    .login-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-      box-shadow: var(--shadow);
+    .lang-btn.active {
+      background: var(--amber);
+      color: #111318;
     }
-    .login-head { text-align: center; margin-bottom: 22px; }
-    .login-head .brand-icon { width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 14px; }
-    .login-head h1 { margin: 0 0 6px; font-size: 20px; font-weight: 700; }
-    .login-head p { margin: 0; font-size: 13px; color: var(--text-dim); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--amber), var(--copper));
+      color: #111318;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
 
-    /* TABS */
-    .nav-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.12), transparent 60%);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      flex-wrap: wrap;
     }
-    .nav-tab {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-dim);
-      padding: 8px 15px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .nav-tab.active {
-      background: var(--amber-soft);
-      border-color: var(--amber);
-      color: var(--amber);
-    }
-    .tab-badge {
-      font-size: 11px;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-    }
-
-    /* KPI ROW */
-    .kpi-grid {
+    .hero-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .kpi-label { font-size: 11px; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-val { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
-    .kpi-sub { font-size: 11.5px; color: var(--text-muted); }
-
-    /* MAIN GRID */
-    .dash-grid { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 18px; align-items: start; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-    .card-header {
-      display: flex;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
     }
-    .card-title { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
-    .card-sub { font-size: 12.5px; color: var(--text-dim); margin-top: 2px; }
-
-    /* FORMS */
-    .field { margin-bottom: 12px; }
-    label { display: block; font-size: 12px; font-weight: 600; color: var(--text-dim); margin-bottom: 6px; }
-    .input-wrap { position: relative; }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0d1117;
-      color: var(--text);
-      font-size: 13.5px;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    input:focus, select:focus {
-      border-color: var(--amber);
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
-    }
-    .input-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.03em; }
-    .eye-btn {
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: transparent;
-      border: none;
-      color: var(--text-dim);
-      font-size: 11.5px;
-      padding: 4px 6px;
-      cursor: pointer;
-    }
-
-    .preset-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    .preset-chip {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text-dim);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .preset-chip:hover, .preset-chip.active {
-      border-color: var(--amber);
-      color: var(--amber);
-      background: var(--amber-soft);
-    }
-
-    /* BUTTONS */
-    button {
-      font-family: inherit;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-    }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--amber), var(--amber-hover));
-      color: #111827;
-      width: 100%;
-      margin-top: 6px;
-      box-shadow: 0 6px 18px -6px rgba(245, 158, 11, 0.65);
-    }
-    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
-    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 8px; }
-    .btn-outline { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--border-strong); }
-    .btn-green { background: var(--green-soft); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.45); }
-    .btn-green:hover:not(:disabled) { background: rgba(34, 197, 94, 0.22); }
-    .btn-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.45); }
-    .btn-amber:hover:not(:disabled) { background: rgba(245, 158, 11, 0.24); }
-    .btn-red { background: var(--red-soft); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.45); }
-    .btn-red:hover:not(:disabled) { background: rgba(239, 68, 68, 0.22); }
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-row > * { flex: 1; }
-
-    /* GENERATED KEY RESULT */
-    .result-box {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #0d1117;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-    }
-    .result-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--amber);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 8px;
-    }
-    .key-code {
-      padding: 10px;
-      border-radius: 8px;
-      background: #070a0f;
-      border: 1px dashed var(--border-strong);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
-      color: #e2e8f0;
-      word-break: break-all;
-      margin-bottom: 10px;
-      max-height: 110px;
-      overflow-y: auto;
-    }
-
-    /* TOOLBAR & FILTERS */
-    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-    .search-box { flex: 1; min-width: 200px; }
-    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .filter-pill {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-dim);
-    }
-    .filter-pill.active { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
-
-    /* LIST ROWS */
-    .license-list { display: flex; flex-direction: column; gap: 9px; max-height: 620px; overflow-y: auto; padding-right: 2px; }
-    .license-row {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      background: var(--surface-2);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .license-row:hover { border-color: var(--border-strong); background: var(--surface-hover); }
-    .lic-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
-    .avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      color: var(--amber);
-      font-weight: 700;
-      font-size: 13px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .lic-id-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .lic-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 13.5px; color: var(--text); }
-    .lic-meta { font-size: 12px; color: var(--text-dim); margin-top: 2px; word-break: break-word; }
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 2px 8px;
+      gap: 8px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      margin-bottom: 16px;
     }
-    .badge-active { background: var(--green-soft); color: var(--green); }
-    .badge-revoked { background: var(--red-soft); color: var(--red); }
-    .badge-soon { background: var(--amber-soft); color: var(--amber); }
-    .badge-timed { background: var(--sky-soft); color: var(--sky); }
-    .badge-unbound { background: rgba(148, 163, 184, 0.15); color: var(--text-dim); }
-
-    .lic-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .empty-state {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--text-dim);
-      font-size: 13px;
-      border: 1px dashed var(--border);
+    h1 {
+      margin: 0 0 14px;
+      font-size: 42px;
+      line-height: 1.12;
+      letter-spacing: -0.8px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      margin: 0 0 24px;
+      color: var(--titanium-dim);
+      font-size: 16px;
+      max-width: 560px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
       border-radius: 12px;
+      background: linear-gradient(135deg, var(--amber), var(--copper));
+      color: #111318;
+      font-weight: 800;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
     }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--titanium);
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid var(--border);
+    }
+    .hero-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 12px;
+      color: var(--titanium-dim);
+    }
+    .hero-specs span strong { color: var(--titanium); }
+    .hero-showcase {
+      background: linear-gradient(160deg, #1E2430 0%, #141821 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .hero-showcase img {
+      width: 148px;
+      height: 148px;
+      border-radius: 32px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+      margin-bottom: 16px;
+    }
+    .showcase-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .showcase-sub { font-size: 13px; color: var(--titanium-dim); margin-bottom: 16px; }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .stat-strip div strong { display: block; color: var(--amber); font-size: 15px; }
+    .stat-strip div span { color: var(--titanium-dim); font-size: 11px; }
 
-    .err-banner {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--red-soft);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
-      font-size: 12.5px;
+    /* Sections */
+    section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+    .sec-head { margin-bottom: 32px; }
+    .sec-head .kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--amber);
+      margin-bottom: 6px;
     }
-    .toast {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 60;
-      padding: 11px 16px;
+    .sec-head h2 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.4px; }
+    .sec-head p { margin: 0; color: var(--titanium-dim); font-size: 15px; max-width: 640px; }
+
+    /* Feature Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover { border-color: rgba(245, 158, 11, 0.45); transform: translateY(-2px); }
+    .icon-box {
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
-      background: #1e293b;
-      border: 1px solid var(--border-strong);
-      color: var(--text);
+      background: var(--amber-soft);
+      color: var(--amber);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--titanium-dim); }
+    .card ul { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: var(--titanium-dim); }
+    .card li { margin-bottom: 5px; }
+
+    /* Steps & Guide */
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: #111318;
+      font-weight: 800;
       font-size: 13px;
-      font-weight: 600;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 0.2s ease;
+      margin-bottom: 10px;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 940px) {
-      .dash-grid { grid-template-columns: 1fr; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* FAQ / Troubleshooting */
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 10px;
     }
-    @media (max-width: 480px) {
-      .status-dot-wrap { display: none; }
-      .container { padding: 16px 14px 36px; }
+    summary {
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::after { content: "+"; color: var(--amber); font-size: 18px; font-weight: 800; }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 10px 0 0; font-size: 13.5px; color: var(--titanium-dim); }
+
+    /* Download Box */
+    .download-wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    label { display: block; font-size: 12px; color: var(--titanium-dim); margin: 12px 0 5px; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #11141B;
+      color: var(--text);
+      font-size: 14px;
+    }
+    input:focus { outline: 1px solid var(--amber); border-color: var(--amber); }
+    .btn-full {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+    .btn-android { background: var(--green-btn); color: #052E16; }
+    .btn-ios { background: var(--sky); color: #FFFFFF; }
+    .btn-wa { background: #1E293B; color: var(--titanium); border: 1px solid var(--border); }
+    .hidden { display: none; }
+    .err { color: #F87171; font-size: 12px; margin-top: 8px; }
+    .note { font-size: 12px; color: var(--titanium-dim); margin-top: 14px; line-height: 1.5; }
+
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--titanium-dim);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      h1 { font-size: 32px; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M12 3.2L15.4 10.6L12 9.1L8.6 10.6L12 3.2Z" fill="#F59E0B"/>
-            <path d="M6.3 11.2C5.5 13.7 6.3 16.6 8.5 18.4C10.7 20.1 13.8 20.1 15.9 18.3C18 16.5 18.7 13.6 17.8 11.1" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M8.8 8.3C9.7 7.4 10.8 6.9 12 6.9C13.2 6.9 14.3 7.4 15.2 8.3" stroke="#FBBF24" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
-          </svg>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="./outride-icon.png" alt="Outride Logo" />
+        <span>Outride</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#install" data-i18n="nav_install">Install Guide</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="btnEn" class="lang-btn active" onclick="setLang('en')">EN</button>
+          <button type="button" id="btnId" class="lang-btn" onclick="setLang('id')">ID</button>
         </div>
-        <div>
-          <div class="brand-title">
-            <span>Outride Owner Console</span>
-            <span class="pill-env">Pro Admin</span>
-          </div>
-          <div class="brand-sub">Subscription Licenses &amp; 1-Device Lock Manager</div>
-        </div>
-      </div>
-      <div class="topbar-actions">
-        <div id="connPill" class="status-dot-wrap hidden">
-          <span class="dot"></span>
-          <span id="adminEmailLabel">Admin</span>
-        </div>
-        <button id="logoutBtn" class="btn-outline btn-sm hidden" onclick="logout()">Sign Out</button>
+        <a href="#download" class="nav-cta" data-i18n="nav_cta">Download</a>
       </div>
     </div>
   </header>
 
-  <!-- LOGIN VIEW -->
-  <section id="loginCard" class="login-wrap">
-    <div class="login-card">
-      <div class="login-head">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-            <path d="M12 3.2L15.4 10.6L12 9.1L8.6 10.6L12 3.2Z" fill="#F59E0B"/>
-            <path d="M6.3 11.2C5.5 13.7 6.3 16.6 8.5 18.4C10.7 20.1 13.8 20.1 15.9 18.3C18 16.5 18.7 13.6 17.8 11.1" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge" data-i18n="hero_badge">30-Day Free Pro Trial &bull; iOS &amp; Android</span>
+          <h1 data-i18n="hero_title">Ride Connected.<br/>Navigate Without Limits.</h1>
+          <p data-i18n="hero_sub">
+            Outride combines a pro-grade helmet intercom (Cloud + Offline Mesh), motorcycle-specific route planning,
+            live team radar, ride telemetry &amp; route replay, touring itineraries, and SOS rider safety in one rugged suite.
+          </p>
+          <div class="hero-actions">
+            <a href="#download" class="btn-gold" data-i18n="hero_btn_dl">Download Outride</a>
+            <a href="#features" class="btn-outline" data-i18n="hero_btn_feat">Explore Features</a>
+          </div>
+          <div class="hero-specs">
+            <span data-i18n="spec_1"><strong>Intercom:</strong> Cloud + P2P Mesh</span>
+            <span data-i18n="spec_2"><strong>Routing:</strong> Highways &amp; Tolls</span>
+            <span data-i18n="spec_3"><strong>Safety:</strong> SOS + Crash Alert</span>
+          </div>
         </div>
-        <h1>Outride Owner Sign In</h1>
-        <p>Authenticate with your Supabase Admin account to manage Pro subscriptions &amp; device bindings.</p>
-      </div>
-
-      <div class="field">
-        <label for="emailInput">Admin Email</label>
-        <input id="emailInput" type="email" placeholder="owner@outride.app" autocomplete="username" />
-      </div>
-      <div class="field">
-        <label for="passInput">Password</label>
-        <div class="input-wrap">
-          <input id="passInput" type="password" placeholder="••••••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()" />
-          <button type="button" class="eye-btn" onclick="togglePassVisibility()">Show</button>
+        <div class="hero-showcase">
+          <img src="./outride-icon.png" alt="Outride Adventure Icon" />
+          <div class="showcase-title" data-i18n="show_title">Outride Touring Suite</div>
+          <div class="showcase-sub" data-i18n="show_sub">Built for Adventure, Dual-Purpose, &amp; Group Touring</div>
+          <div class="stat-strip">
+            <div><strong>VOX</strong><span data-i18n="stat_1">Hands-Free</span></div>
+            <div><strong>GPS</strong><span data-i18n="stat_2">Live Radar</span></div>
+            <div><strong>SAR</strong><span data-i18n="stat_3">SOS Ready</span></div>
+          </div>
         </div>
-      </div>
-
-      <button id="loginBtn" class="btn-primary" onclick="login()">Sign In to Console</button>
-      <div id="loginErr" class="err-banner hidden"></div>
-    </div>
-  </section>
-
-  <!-- DASHBOARD VIEW -->
-  <main id="dashView" class="container hidden">
-    <!-- KPI STRIP -->
-    <section class="kpi-grid" aria-label="License summary">
-      <div class="kpi-card">
-        <div class="kpi-label">Total Devices</div>
-        <div class="kpi-val" id="kpiTotal">0</div>
-        <div class="kpi-sub">Registered hardware IDs</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Active Pro</div>
-        <div class="kpi-val" id="kpiActive" style="color:var(--green);">0</div>
-        <div class="kpi-sub">Valid Pro subscriptions</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Expiring Soon</div>
-        <div class="kpi-val" id="kpiSoon" style="color:var(--amber);">0</div>
-        <div class="kpi-sub">Within next 7 days</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Expired / Revoked</div>
-        <div class="kpi-val" id="kpiInactive" style="color:var(--red);">0</div>
-        <div class="kpi-sub">Needs renewal or blocked</div>
       </div>
     </section>
 
-    <!-- CONSOLE TABS -->
-    <div class="nav-tabs" role="tablist">
-      <button type="button" id="tabBtnLicenses" class="nav-tab active" onclick="switchTab('licenses')">
-        Licenses &amp; Renewals <span class="tab-badge" id="tabBadgeLic">0</span>
-      </button>
-      <button type="button" id="tabBtnLeads" class="nav-tab" onclick="switchTab('leads')">
-        Website Leads &amp; Device Lock <span class="tab-badge" id="tabBadgeLeads">0</span>
-      </button>
-    </div>
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker" data-i18n="feat_kicker">Core Capabilities</div>
+          <h2 data-i18n="feat_title">Everything You Need on Two Wheels</h2>
+          <p data-i18n="feat_sub">Designed around real-world group rides, mountain passes, and off-grid trails.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-box">🎙</div>
+            <h3 data-i18n="f1_t">Pro Helmet Intercom</h3>
+            <ul>
+              <li data-i18n="f1_1">Hands-free <strong>VOX</strong> voice transmission</li>
+              <li data-i18n="f1_2">PIN-protected Private Rooms &amp; 1-tap Friend Invites</li>
+              <li data-i18n="f1_3">Host controls: Remove riders or close rooms anytime</li>
+              <li data-i18n="f1_4">Automatic <strong>Offline Mesh / Local UDP</strong> fallback</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="icon-box">🧭</div>
+            <h3 data-i18n="f2_t">Motorcycle Route Planner</h3>
+            <ul>
+              <li data-i18n="f2_1">Dedicated <strong>Highways</strong> &amp; <strong>Tolls</strong> toggles</li>
+              <li data-i18n="f2_2">Custom route pins with Undo &amp; Search History</li>
+              <li data-i18n="f2_3">Turn-by-Turn in-app navigation &amp; GPX export</li>
+              <li data-i18n="f2_4">1-tap <strong>Open in Maps</strong> in two-wheeler mode</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="icon-box">🛰</div>
+            <h3 data-i18n="f3_t">Live Radar &amp; Ride Replay</h3>
+            <ul>
+              <li data-i18n="f3_1">Live team radar map with rider bike badges</li>
+              <li data-i18n="f3_2">Smart <strong>Auto-Pause</strong> &amp; Start/Finish privacy mask</li>
+              <li data-i18n="f3_3">Full-Screen satellite <strong>Route Replay</strong> with live Speed, Distance, Climb &amp; Fall HUD</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="icon-box">🆘</div>
+            <h3 data-i18n="f4_t">SOS &amp; Crash Detection</h3>
+            <ul>
+              <li data-i18n="f4_1">Emergency Contact &amp; local <strong>112</strong> setup in Settings</li>
+              <li data-i18n="f4_2">10s countdown manual SOS + Beta Crash Detection</li>
+              <li data-i18n="f4_3">Instant Group &amp; Voice Room red SOS alert banner</li>
+              <li data-i18n="f4_4">Pre-filled SAR WhatsApp/SMS &amp; 1-tap emergency dial</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="icon-box">🗺</div>
+            <h3 data-i18n="f5_t">Auto-Itinerary &amp; Rally</h3>
+            <ul>
+              <li data-i18n="f5_1">Smart <strong>Auto-Itinerary</strong> with rest &amp; fuel stops</li>
+              <li data-i18n="f5_2">Full multi-stop launch in Google Maps</li>
+              <li data-i18n="f5_3">PDF &amp; GPX <strong>Rally Roadbook</strong> viewer with compass</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="icon-box">🏁</div>
+            <h3 data-i18n="f6_t">Feed, Groups &amp; Rank</h3>
+            <ul>
+              <li data-i18n="f6_1">Filter by <strong>All Users</strong>, <strong>Friends</strong>, or <strong>Groups</strong></li>
+              <li data-i18n="f6_2">Create multiple Communities with logo, bio &amp; admin</li>
+              <li data-i18n="f6_3">1-tap <strong>Group Intercom</strong> &amp; GPS-sorted Trips Nearby</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <!-- TAB 1: LICENSES & RENEWALS -->
-    <div id="tabLicenses" class="dash-grid">
-      <!-- LEFT: ISSUE / RENEW LICENSE -->
-      <section class="card">
-        <div class="card-header">
+    <!-- INSTALL GUIDE -->
+    <section id="install">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker" data-i18n="inst_kicker">Installation Guide</div>
+          <h2 data-i18n="inst_title">How to Download &amp; Install</h2>
+          <p data-i18n="inst_sub">Complete the registration form at the bottom to unlock the latest Android and iOS builds.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3 data-i18n="inst_a_t">Android (.apk)</h3>
+            <ul>
+              <li data-i18n="inst_a_1">Fill out your Name, WhatsApp, and Email in the Download section below.</li>
+              <li data-i18n="inst_a_2">Tap <strong>Download Android (.apk)</strong> to fetch the latest release package.</li>
+              <li data-i18n="inst_a_3">Open the downloaded APK and allow <em>&ldquo;Install unknown apps&rdquo;</em> when prompted.</li>
+              <li data-i18n="inst_a_4">Launch Outride—your <strong>30-day Free Pro Trial</strong> starts automatically.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3 data-i18n="inst_i_t">iPhone / iOS (TestFlight / .ipa)</h3>
+            <ul>
+              <li data-i18n="inst_i_1">Install Apple's free <strong>TestFlight</strong> app from the App Store first.</li>
+              <li data-i18n="inst_i_2">Submit the Download form below and tap <strong>Join iOS Beta (TestFlight)</strong>.</li>
+              <li data-i18n="inst_i_3">Accept the invite in TestFlight and tap <strong>Install</strong>.</li>
+              <li data-i18n="inst_i_4">Grant Microphone, Location (Always/While Using), and Local Network permissions for full VOX &amp; Radar support.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IN-APP GUIDE NOTE -->
+    <section id="guide-note" style="padding: 36px 0;">
+      <div class="container">
+        <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
           <div>
-            <h2 class="card-title">Issue / Renew Pro License</h2>
-            <div class="card-sub">Generates signed Ed25519 key &amp; syncs to Supabase</div>
+            <h3 style="margin:0 0 6px;" data-i18n="guide_t">Complete User Guide Inside the App</h3>
+            <p style="margin:0;color:var(--titanium-dim);font-size:13.5px;" data-i18n="guide_p">Step-by-step riding tutorials, safety setup, and offline troubleshooting are built directly into <strong>Settings &rarr; Help</strong> once your app is activated.</p>
+          </div>
+          <a href="#download" class="btn-gold" style="padding:10px 18px;font-size:13px;" data-i18n="nav_cta">Download</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section id="download" style="border-bottom: none;">
+      <div class="container">
+        <div class="sec-head" style="text-align: center;">
+          <div class="kicker" data-i18n="dl_kicker">Get Started</div>
+          <h2 data-i18n="dl_title">Download Outride</h2>
+          <p style="margin: 0 auto;" data-i18n="dl_sub">Register once to unlock both Android APK and iOS TestFlight links.</p>
+        </div>
+
+        <div class="download-wrap">
+          <div id="formSection">
+            <label for="leadName" data-i18n="lbl_name">Full Name</label>
+            <input id="leadName" type="text" placeholder="e.g. Budi Santoso" />
+            <label for="leadWa" data-i18n="lbl_wa">WhatsApp Number</label>
+            <input id="leadWa" type="tel" placeholder="e.g. 081234567890" />
+            <label for="leadEmail" data-i18n="lbl_email">Email Address</label>
+            <input id="leadEmail" type="email" placeholder="e.g. budi@email.com" />
+            <button id="submitBtn" class="btn-full btn-gold" onclick="submitLead()" data-i18n="btn_unlock">Unlock Download Links</button>
+            <div id="formErr" class="err"></div>
+          </div>
+
+          <div id="downloadSection" class="hidden">
+            <div style="padding: 12px 14px; border-radius: 12px; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.4); font-size: 13.5px; margin-bottom: 12px;">
+              <span data-i18n="dl_welcome">Welcome aboard,</span> <strong id="greetName">Rider</strong>! <span data-i18n="dl_choose">Choose your platform below:</span>
+            </div>
+            <a id="androidLink" onclick="scheduleAutoReset()" class="btn-full btn-android" href="./Outride.apk" target="_blank" data-i18n="btn_apk">
+              Download Android (.apk)
+            </a>
+            <a id="iosLink" onclick="scheduleAutoReset()" class="btn-full btn-ios" href="https://testflight.apple.com/" target="_blank" data-i18n="btn_ios">
+              Join iOS Beta (TestFlight)
+            </a>
+            <a class="btn-full btn-wa" href="https://wa.me/6282167790888?text=Hi%20Outride%2C%20I%20need%20help%20with%20installation%20or%20licensing." target="_blank" data-i18n="btn_wa">
+              Need Help? Chat on WhatsApp
+            </a>
+            <button type="button" onclick="resetLead()" style="background:none;border:none;color:var(--titanium-dim);font-size:12px;text-decoration:underline;cursor:pointer;margin-top:12px;width:100%;" data-i18n="btn_reset">
+              Use different contact / Register again
+            </button>
+            <p class="note" data-i18n="dl_note">
+              All Pro features are unlocked free for <strong>30 days</strong> from first launch.
+            </p>
           </div>
         </div>
-
-        <div class="field">
-          <label for="devIdInput">Device ID (Hardware-Locked)</label>
-          <input id="devIdInput" class="input-mono" type="text" placeholder="ML-XXXX-XXXX" oninput="this.value = this.value.toUpperCase()" />
-        </div>
-
-        <div class="field">
-          <label for="riderInput">Buyer / Rider Name</label>
-          <input id="riderInput" type="text" placeholder="e.g. Budi Santoso" />
-        </div>
-
-        <div class="field">
-          <label for="expType">Renew / Plan Option</label>
-          <select id="expType" onchange="onPlanChange()">
-            <option value="CUSTOM">Custom Expiry Date</option>
-            <option value="MONTHLY">Pro Monthly (+30 Days)</option>
-            <option value="ANNUAL">Pro Annual (+1 Year / 365 Days)</option>
-          </select>
-          <div class="preset-row">
-            <button type="button" class="preset-chip active" id="chipCustom" onclick="selectPlan('CUSTOM')">Custom Date</button>
-            <button type="button" class="preset-chip" id="chip30" onclick="selectPlan('MONTHLY')">Pro Monthly (+30d)</button>
-            <button type="button" class="preset-chip" id="chip365" onclick="selectPlan('ANNUAL')">Pro 1 Year (+365d)</button>
-          </div>
-        </div>
-
-        <div id="expDateWrap" class="field">
-          <label for="expDateInput">Expiry Date</label>
-          <input id="expDateInput" type="date" />
-        </div>
-
-        <button id="genBtn" class="btn-primary" onclick="generateKey()">Generate &amp; Save License</button>
-
-        <div id="resultWrap" class="result-box hidden">
-          <div class="result-head">
-            <span>Signed Key Ready</span>
-            <span id="resultMeta" style="color:var(--text-dim); font-weight:500;"></span>
-          </div>
-          <div id="generatedKeyBox" class="key-code"></div>
-          <div class="btn-row">
-            <button type="button" class="btn-outline btn-sm" onclick="copyKey()">Copy Key</button>
-            <button type="button" class="btn-green btn-sm" onclick="sendWhatsApp()">Send via WhatsApp</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- RIGHT: REGISTERED LICENSES -->
-      <section class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Registered Licenses (<span id="licCount">0</span>)</h2>
-            <div class="card-sub">Search, filter expiring plans, renew, or revoke</div>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="btn-outline btn-sm" onclick="exportCsv()">Export CSV</button>
-            <button type="button" id="refreshBtn" class="btn-outline btn-sm" onclick="loadLicenses()">Refresh</button>
-          </div>
-        </div>
-
-        <div class="toolbar">
-          <input id="searchInput" class="search-box" type="text" placeholder="Search Device ID or Rider Name..." oninput="renderLicenses()" />
-        </div>
-
-        <div class="filter-pills">
-          <button type="button" class="filter-pill active" data-filter="ALL" onclick="setFilter('ALL')">All</button>
-          <button type="button" class="filter-pill" data-filter="ACTIVE" onclick="setFilter('ACTIVE')">Active Pro</button>
-          <button type="button" class="filter-pill" data-filter="SOON" onclick="setFilter('SOON')">Expiring &le; 7d</button>
-          <button type="button" class="filter-pill" data-filter="EXPIRED" onclick="setFilter('EXPIRED')">Expired</button>
-          <button type="button" class="filter-pill" data-filter="REVOKED" onclick="setFilter('REVOKED')">Revoked</button>
-        </div>
-
-        <div id="licList" class="license-list"></div>
-      </section>
-    </div>
-
-    <!-- TAB 2: WEBSITE LEADS & DEVICE LOCK -->
-    <div id="tabLeads" class="hidden">
-      <section class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Website Registrations &amp; 1-Device Lock (<span id="leadCount">0</span>)</h2>
-            <div class="card-sub">Unbind a device when a rider switches phones so they can re-verify with their existing registration.</div>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button type="button" id="refreshLeadsBtn" class="btn-outline btn-sm" onclick="loadLeads()">Refresh Leads</button>
-          </div>
-        </div>
-
-        <div class="toolbar">
-          <input id="leadSearchInput" class="search-box" type="text" placeholder="Search Name, Email, WhatsApp, or Device ID..." oninput="renderLeads()" />
-        </div>
-
-        <div class="filter-pills">
-          <button type="button" class="filter-pill active" data-lfilter="ALL" onclick="setLeadFilter('ALL')">All Leads</button>
-          <button type="button" class="filter-pill" data-lfilter="BOUND" onclick="setLeadFilter('BOUND')">Bound to Device</button>
-          <button type="button" class="filter-pill" data-lfilter="UNBOUND" onclick="setLeadFilter('UNBOUND')">Unbound</button>
-        </div>
-
-        <div id="leadsList" class="license-list"></div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer>
+    <div class="container">
+      <div data-i18n="footer_txt">
+        Outride &bull; &copy; 2026 Dicky Juadinata &bull; Built for Adventure &amp; Touring Riders
+      </div>
+      <div data-i18n="footer_legal" style="margin-top: 6px; font-size: 11px; opacity: 0.72;">
+        Google Maps and Apple TestFlight are trademarks of their respective owners.
+      </div>
+    </div>
+  </footer>
 
   <script>
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+    function forceScrollTop() {
+      if (window.location.hash) {
+        try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (_) {}
+      }
+      document.documentElement.style.scrollBehavior = "auto";
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      requestAnimationFrame(() => {
+        window.scrollTo(0, 0);
+        document.documentElement.style.scrollBehavior = "";
+      });
+    }
+    document.addEventListener("DOMContentLoaded", forceScrollTop);
+    window.addEventListener("load", () => {
+      forceScrollTop();
+      setTimeout(forceScrollTop, 50);
+    });
+
     const SB_URL = "https://ipbyewtjbshjvczgvksz.supabase.co";
     const SB_KEY = "sb_publishable_WmOPsRmxUFNSe9vPAZ7byw_H2wO6o3c";
-    let accessToken = localStorage.getItem("outride_admin_jwt") || localStorage.getItem("ml_admin_jwt") || "";
-    let adminEmail = localStorage.getItem("outride_admin_email") || "Admin";
-    let allLicenses = [];
-    let allLeads = [];
-    let lastGeneratedKey = "";
-    let activeFilter = "ALL";
-    let activeLeadFilter = "ALL";
-    let toastTimer = null;
+    const ANDROID_APK_URL = "./Outride.apk";
+    const IOS_TESTFLIGHT_URL = "https://testflight.apple.com/";
 
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
-    }
+    document.getElementById("androidLink").href = ANDROID_APK_URL;
+    document.getElementById("iosLink").href = IOS_TESTFLIGHT_URL;
 
-    function togglePassVisibility() {
-      const inp = document.getElementById("passInput");
-      const btn = inp.nextElementSibling;
-      if (inp.type === "password") { inp.type = "text"; btn.textContent = "Hide"; }
-      else { inp.type = "password"; btn.textContent = "Show"; }
-    }
-
-    function switchTab(tab) {
-      const isLic = tab === "licenses";
-      document.getElementById("tabLicenses").classList.toggle("hidden", !isLic);
-      document.getElementById("tabLeads").classList.toggle("hidden", isLic);
-      document.getElementById("tabBtnLicenses").classList.toggle("active", isLic);
-      document.getElementById("tabBtnLeads").classList.toggle("active", !isLic);
-      if (!isLic && allLeads.length === 0) loadLeads();
-    }
-
-    function addDaysIso(days) {
-      const d = new Date();
-      d.setDate(d.getDate() + days);
-      return d.toISOString().slice(0, 10);
-    }
-
-    function setActiveChip(id) {
-      document.querySelectorAll(".preset-chip").forEach(c => c.classList.remove("active"));
-      if (id) document.getElementById(id)?.classList.add("active");
-    }
-
-    function selectPlan(plan) {
-      document.getElementById("expType").value = plan;
-      onPlanChange();
-    }
-
-    function onPlanChange() {
-      const plan = document.getElementById("expType").value;
-      if (plan === "MONTHLY") {
-        document.getElementById("expDateInput").value = addDaysIso(30);
-        setActiveChip("chip30");
-      } else if (plan === "ANNUAL") {
-        document.getElementById("expDateInput").value = addDaysIso(365);
-        setActiveChip("chip365");
-      } else {
-        if (!document.getElementById("expDateInput").value) {
-          document.getElementById("expDateInput").value = addDaysIso(30);
-        }
-        setActiveChip("chipCustom");
+    const I18N = {
+      en: {
+        nav_features: "Features",
+        nav_install: "Install Guide",
+        nav_usage: "How to Use",
+        nav_faq: "Troubleshooting",
+        nav_cta: "Download",
+        hero_badge: "30-Day Free Pro Trial &bull; iOS &amp; Android",
+        hero_title: "Ride Connected.<br/>Navigate Without Limits.",
+        hero_sub: "Outride combines a pro-grade helmet intercom (Cloud + Offline Mesh), motorcycle-specific route planning, live team radar, ride telemetry &amp; route replay, touring itineraries, and SOS rider safety in one rugged suite.",
+        hero_btn_dl: "Download Outride",
+        hero_btn_feat: "Explore Features",
+        spec_1: "<strong>Intercom:</strong> Cloud + P2P Mesh",
+        spec_2: "<strong>Routing:</strong> Highways &amp; Tolls",
+        spec_3: "<strong>Safety:</strong> SOS + Crash Alert",
+        show_title: "Outride Touring Suite",
+        show_sub: "Built for Adventure, Dual-Purpose, &amp; Group Touring",
+        stat_1: "Hands-Free",
+        stat_2: "Live Radar",
+        stat_3: "SOS Ready",
+        feat_kicker: "Core Capabilities",
+        feat_title: "Everything You Need on Two Wheels",
+        feat_sub: "Designed around real-world group rides, mountain passes, and off-grid trails.",
+        f1_t: "Pro Helmet Intercom",
+        f1_1: "Hands-free voice communication while riding",
+        f1_2: "Private voice rooms for your riding crew",
+        f1_3: "Leader room management for smooth group rides",
+        f1_4: "Seamless <strong>Offline Mesh</strong> backup in no-signal zones",
+        f2_t: "Motorcycle Route Planner",
+        f2_1: "Routes tailored for motorcycles",
+        f2_2: "Quick place &amp; map-link destination search",
+        f2_3: "Turn-by-Turn guidance, offline maps &amp; GPX support",
+        f2_4: "Instant handoff to two-wheeler navigation",
+        f3_t: "Dynamic Speed Heatmap &amp; Replay",
+        f3_1: "Live team radar &amp; speed-graded route maps",
+        f3_2: "Reliable trip recording with full privacy control",
+        f3_3: "Interactive route replay &amp; shareable ride posters",
+        f4_t: "SOS &amp; Crash Detection",
+        f4_1: "Dedicated Emergency Contact &amp; quick rescue dial",
+        f4_2: "One-touch SOS &amp; automatic Crash Detection",
+        f4_3: "Instant GPS SOS alerts to your riding group",
+        f4_4: "Ready-to-send emergency location messages",
+        f5_t: "Auto-Itinerary &amp; Rally",
+        f5_1: "Automated touring schedule &amp; rest-stop planning",
+        f5_2: "Saveable multi-day itineraries &amp; route export",
+        f5_3: "Built-in <strong>Rally Roadbook</strong> &amp; compass view",
+        f6_t: "Feed, Groups &amp; Updates",
+        f6_1: "Share rides with friends or your riding club",
+        f6_2: "Manage riding groups &amp; discover nearby trips",
+        f6_3: "Protected device license &amp; seamless updates",
+        inst_kicker: "Installation Guide",
+        inst_title: "How to Download &amp; Install",
+        inst_sub: "Complete the registration form at the bottom to unlock the latest Android and iOS builds.",
+        inst_a_t: "Android (.apk)",
+        inst_a_1: "Fill out your Name, WhatsApp, and Email in the Download section below.",
+        inst_a_2: "Tap <strong>Download Android (.apk)</strong> to fetch the latest release package.",
+        inst_a_3: "Open the downloaded APK and allow <em>&ldquo;Install unknown apps&rdquo;</em> when prompted.",
+        inst_a_4: "Launch Outride and enter the <strong>exact Name, WhatsApp &amp; Email</strong> you registered here to unlock your <strong>30-day Free Pro Trial</strong> (locked to 1 phone).",
+        inst_i_t: "iPhone / iOS (TestFlight / .ipa)",
+        inst_i_1: "Install Apple's free <strong>TestFlight</strong> app from the App Store first.",
+        inst_i_2: "Submit the Download form below and tap <strong>Join iOS Beta (TestFlight)</strong>.",
+        inst_i_3: "Accept the invite in TestFlight and tap <strong>Install</strong>.",
+        inst_i_4: "Grant Microphone, Location (Always/While Using), and Local Network permissions for full VOX &amp; Radar support.",
+        use_kicker: "Quick Start",
+        use_title: "Getting Ready for Your First Ride",
+        use_sub: "Follow these four steps before rolling out with your crew.",
+        u1_t: "1. Set Up Profile &amp; Safety",
+        u1_p: "Open <strong>Settings (Gear icon)</strong> to add your Rider Name, Motorcycle model, profile photo, and <strong>Emergency Contact</strong> (plus optional Auto Crash Detection).",
+        u2_t: "2. Connect Your Crew",
+        u2_p: "Go to <strong>Intercom &rarr; Room</strong> to create or join a PIN-protected Voice Room, or invite Friends directly with a single tap.",
+        u3_t: "3. Plan or Record",
+        u3_p: "Use <strong>Plan</strong> for motorcycle-only routing (or <strong>Custom Pins</strong>), or open <strong>Ride</strong> and tap <strong>Start Ride</strong> to track distance, elevation, and replay later.",
+        u4_t: "4. Build Your Riding Group",
+        u4_p: "In <strong>Feed</strong>, tap the <strong>Groups</strong> icon to create a community with a logo and members, then start a permanent Group Intercom anytime.",
+        faq_kicker: "Support &amp; FAQ",
+        faq_title: "Troubleshooting",
+        faq_sub: "Quick answers to common setup and riding questions.",
+        q1: "Voice Room disconnects or fails to connect on cellular data",
+        a1: "Make sure Microphone and Local Network permissions are granted, and confirm your Room Name and PIN match your riding partner's. If cellular signal drops completely in remote areas, Android devices automatically fall back to Offline Mesh mode.",
+        q2: "Ride Tracker pauses while I am still gearing up",
+        a2: "Smart Auto-Pause only activates once your bike has started moving and then comes to a complete stop, and automatically resumes as soon as you roll again. You can also toggle Auto-Pause off in the Ride tab.",
+        q3: "What happens after the 30-day Free Pro Trial ends?",
+        a3: "You keep access to Basic Free Mode (Offline Mesh/UDP Intercom, Basic Ride Tracking, and Read-Only Feed). To unlock Cloud Voice Rooms, Radar, Auto-Itinerary, and Full Stats permanently, tap <strong>Request License via WhatsApp</strong> in Settings.",
+        q4: "How does SOS alert my family and group?",
+        a4: "After a brief safety countdown (on manual SOS or Crash Detection), Outride automatically broadcasts a red SOS alert with your GPS location to your active Group and Voice Room, and provides 1-tap pre-filled WhatsApp, SMS, and emergency dial buttons.",
+        guide_t: "Complete User Guide Inside the App",
+        guide_p: "Step-by-step riding tutorials, safety setup, and offline troubleshooting are built directly into <strong>Settings &rarr; Help</strong> once your app is activated.",
+        dl_kicker: "Get Started",
+        dl_title: "Download Outride",
+        dl_sub: "Register once to unlock both Android APK and iOS TestFlight links.",
+        lbl_name: "Full Name",
+        lbl_wa: "WhatsApp Number",
+        lbl_email: "Email Address",
+        btn_unlock: "Unlock Download Links",
+        dl_welcome: "Welcome aboard,",
+        dl_choose: "Choose your platform below:",
+        btn_apk: "Download Android (.apk)",
+        btn_ios: "Join iOS Beta (TestFlight)",
+        btn_wa: "Need Help? Chat on WhatsApp",
+        dl_note: "All Pro features are unlocked free for <strong>30 days</strong> from first launch.",
+        footer_txt: "Outride &bull; &copy; 2026 Dicky Juadinata &bull; Built for Adventure &amp; Touring Riders",
+        footer_legal: "Google Maps and Apple TestFlight are trademarks of their respective owners.",
+        err_invalid: "Please enter a valid Name, WhatsApp number, and Email address.",
+        btn_reset: "Use different contact / Register again",
+        saving: "Saving..."
+      },
+      id: {
+        nav_features: "Fitur",
+        nav_install: "Cara Instal",
+        nav_usage: "Panduan Pakai",
+        nav_faq: "Kendala &amp; FAQ",
+        nav_cta: "Download",
+        hero_badge: "Gratis Trial Pro 30 Hari &bull; iOS &amp; Android",
+        hero_title: "Tetap Terhubung.<br/>Jelajah Tanpa Batas.",
+        hero_sub: "Outride menggabungkan intercom helm kelas pro (Cloud + Offline Mesh), perencana rute khusus motor, radar tim live, telemetri &amp; route replay, itinerary touring, dan keamanan SOS dalam satu aplikasi tangguh.",
+        hero_btn_dl: "Download Outride",
+        hero_btn_feat: "Lihat Fitur",
+        spec_1: "<strong>Intercom:</strong> Cloud + P2P Mesh",
+        spec_2: "<strong>Rute:</strong> Highways &amp; Tol",
+        spec_3: "<strong>Keamanan:</strong> SOS + Deteksi Jatuh",
+        show_title: "Outride Touring Suite",
+        show_sub: "Dirancang untuk Adventure, Dual-Purpose, &amp; Group Touring",
+        stat_1: "Bebas Genggam",
+        stat_2: "Radar Live",
+        stat_3: "Siaga SOS",
+        feat_kicker: "Kemampuan Utama",
+        feat_title: "Semua Kebutuhan Berkendara Roda Dua",
+        feat_sub: "Dibuat untuk kebutuhan touring rombongan, jalur pegunungan, dan area minim sinyal.",
+        f1_t: "Pro Helmet Intercom",
+        f1_1: "Komunikasi suara bebas genggam saat berkendara",
+        f1_2: "Ruang suara privat khusus rombongan Anda",
+        f1_3: "Kontrol leader untuk menjaga ketertiban konvoi",
+        f1_4: "Mode cadangan <strong>Offline Mesh</strong> di area tanpa sinyal",
+        f2_t: "Perencana Rute Motor",
+        f2_1: "Perencanaan rute yang disesuaikan untuk motor",
+        f2_2: "Pencarian lokasi cepat via nama atau tautan peta",
+        f2_3: "Panduan belokan, peta offline &amp; dukungan GPX",
+        f2_4: "Pintasan cepat ke navigasi roda dua",
+        f3_t: "Peta Warna Kecepatan &amp; Replay",
+        f3_1: "Radar tim live &amp; peta rute berbasis kecepatan",
+        f3_2: "Perekaman perjalanan stabil dengan kontrol privasi",
+        f3_3: "Pemutaran ulang rute &amp; poster perjalanan siap bagikan",
+        f4_t: "SOS &amp; Deteksi Kecelakaan",
+        f4_1: "Kontak Darurat pribadi &amp; panggilan darurat cepat",
+        f4_2: "Peringatan SOS cepat &amp; Deteksi Kecelakaan otomatis",
+        f4_3: "Notifikasi lokasi SOS langsung ke grup touring",
+        f4_4: "Pesan koordinat darurat siap kirim ke keluarga",
+        f5_t: "Auto-Itinerary &amp; Rally",
+        f5_1: "Penyusunan jadwal touring &amp; titik istirahat otomatis",
+        f5_2: "Simpan beberapa rencana touring &amp; ekspor rute",
+        f5_3: "Tampilan <strong>Rally Roadbook</strong> lengkap dengan kompas",
+        f6_t: "Feed, Grup &amp; Pembaruan",
+        f6_1: "Bagikan perjalanan ke teman atau klub motor Anda",
+        f6_2: "Kelola grup touring &amp; temukan rute di sekitar",
+        f6_3: "Lisensi aman per perangkat &amp; pembaruan mudah",
+        inst_kicker: "Panduan Instalasi",
+        inst_title: "Cara Download &amp; Instal",
+        inst_sub: "Isi form registrasi di bawah untuk membuka tautan instalasi Android dan iOS terbaru.",
+        inst_a_t: "Android (.apk)",
+        inst_a_1: "Isi Nama Lengkap, Nomor WhatsApp, dan Email di bagian Download di bawah.",
+        inst_a_2: "Ketuk <strong>Download Android (.apk)</strong> untuk mengunduh file instalasi.",
+        inst_a_3: "Buka file APK dan izinkan <em>&ldquo;Instal aplikasi tidak dikenal&rdquo;</em> saat diminta.",
+        inst_a_4: "Buka Outride lalu masukkan <strong>Nama, WhatsApp &amp; Email yang sama</strong> dengan form ini untuk membuka <strong>Trial Pro 30 hari</strong> (terkunci untuk 1 ponsel).",
+        inst_i_t: "iPhone / iOS (TestFlight / .ipa)",
+        inst_i_1: "Instal aplikasi gratis <strong>TestFlight</strong> dari App Store terlebih dahulu.",
+        inst_i_2: "Isi form Download di bawah lalu ketuk <strong>Gabung Beta iOS (TestFlight)</strong>.",
+        inst_i_3: "Terima undangan di TestFlight lalu tekan <strong>Install</strong>.",
+        inst_i_4: "Berikan izin Mikrofon, Lokasi (Selalu/Saat Digunakan), dan Jaringan Lokal agar VOX &amp; Radar berjalan penuh.",
+        use_kicker: "Mulai Cepat",
+        use_title: "Persiapan Sebelum Berangkat",
+        use_sub: "Ikuti empat langkah singkat ini sebelum touring bersama tim Anda.",
+        u1_t: "1. Lengkapi Profil &amp; Keamanan",
+        u1_p: "Buka <strong>Settings (ikon Gir)</strong> untuk mengisi Nama Rider, Motor, foto profil, dan <strong>Kontak Darurat</strong> (serta opsi Auto Crash Detection).",
+        u2_t: "2. Hubungkan Tim Anda",
+        u2_p: "Masuk ke <strong>Intercom &rarr; Room</strong> untuk membuat atau bergabung ke Voice Room ber-PIN, atau undang teman langsung 1-tap.",
+        u3_t: "3. Rencanakan atau Rekam Perjalanan",
+        u3_p: "Gunakan <strong>Plan</strong> untuk mencari rute motor, atau buka tab <strong>Ride</strong> lalu tekan <strong>Start Ride</strong> untuk merekam jarak dan elevasi.",
+        u4_t: "4. Bangun Grup Komunitas",
+        u4_p: "Di tab <strong>Feed</strong>, ketuk ikon <strong>Groups</strong> untuk membuat komunitas dengan logo &amp; anggota, lalu mulai Group Intercom kapan saja.",
+        faq_kicker: "Bantuan &amp; FAQ",
+        faq_title: "Troubleshooting",
+        faq_sub: "Jawaban cepat untuk kendala pemasangan dan penggunaan di jalan.",
+        q1: "Voice Room terputus atau gagal tersambung di jaringan seluler",
+        a1: "Pastikan izin Mikrofon dan Jaringan Lokal aktif, serta Room Name dan PIN sama persis dengan rekan Anda. Jika sinyal seluler hilang total di pedalaman, Android otomatis beralih ke mode Offline Mesh.",
+        q2: "Ride Tracker langsung Auto-Pause saat baru bersiap jalan",
+        a2: "Auto-Pause pintar hanya aktif setelah motor mulai bergerak lalu berhenti penuh, dan otomatis lanjut merekam begitu Anda melaju kembali. Anda juga bisa mematikannya di tab Ride.",
+        q3: "Apa yang terjadi setelah Trial Pro Gratis 30 hari berakhir?",
+        a3: "Anda tetap bisa memakai Basic Free Mode (Intercom Offline Mesh/UDP, Rekam Ride dasar, dan baca Feed). Untuk membuka kembali Cloud Voice Room, Radar, Auto-Itinerary, dan Full Stats permanen, ketuk <strong>Request License via WhatsApp</strong> di Settings.",
+        q4: "Bagaimana cara kerja SOS ke keluarga dan grup?",
+        a4: "Setelah hitung mundur singkat (pada SOS manual maupun Crash Detection), Outride otomatis mengirim peringatan SOS merah berisi lokasi GPS Anda ke Group dan Voice Room aktif, serta menyediakan tombol 1-tap WhatsApp, SMS, dan panggilan darurat.",
+        guide_t: "Panduan Lengkap Tersedia di Dalam Aplikasi",
+        guide_p: "Tutorial lengkap setiap fitur, pengaturan keamanan, dan panduan kendala tersedia secara offline di menu <strong>Settings &rarr; Help</strong> setelah aplikasi aktif.",
+        dl_kicker: "Mulai Sekarang",
+        dl_title: "Download Outride",
+        dl_sub: "Daftar satu kali untuk membuka tautan Android APK dan iOS TestFlight.",
+        lbl_name: "Nama Lengkap",
+        lbl_wa: "Nomor WhatsApp",
+        lbl_email: "Alamat Email",
+        btn_unlock: "Buka Link Download",
+        dl_welcome: "Selamat bergabung,",
+        dl_choose: "Pilih platform perangkat Anda di bawah:",
+        btn_apk: "Download Android (.apk)",
+        btn_ios: "Gabung Beta iOS (TestFlight)",
+        btn_wa: "Butuh Bantuan? Chat WhatsApp",
+        dl_note: "Seluruh fitur Pro terbuka gratis selama <strong>30 hari</strong> sejak pertama kali dibuka.",
+        footer_txt: "Outride &bull; &copy; 2026 Dicky Juadinata &bull; Dibuat untuk Rider Adventure &amp; Touring",
+        footer_legal: "Google Maps dan Apple TestFlight adalah merek dagang milik masing-masing pemegang haknya.",
+        err_invalid: "Mohon isi Nama, Nomor WhatsApp, dan Alamat Email yang valid.",
+        btn_reset: "Ganti kontak / Daftar ulang",
+        saving: "Menyimpan..."
       }
+    };
+
+    let currentLang = "en"; try { currentLang = localStorage.getItem("ml_lang") || "en"; } catch (_) {}
+
+    function setLang(lang) {
+      currentLang = lang === "id" ? "id" : "en";
+      try { localStorage.setItem("ml_lang", currentLang); } catch (_) {}
+      document.documentElement.lang = currentLang;
+      document.getElementById("btnEn").classList.toggle("active", currentLang === "en");
+      document.getElementById("btnId").classList.toggle("active", currentLang === "id");
+      const dict = I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
     }
 
-    async function login() {
-      const email = document.getElementById("emailInput").value.trim();
-      const password = document.getElementById("passInput").value;
-      const errEl = document.getElementById("loginErr");
-      const btn = document.getElementById("loginBtn");
-      errEl.classList.add("hidden");
+    setLang(currentLang);
+
+    const LEAD_TTL_MS = 24 * 60 * 60 * 1000; // Auto-reset after 24 hours
+    function scheduleAutoReset() {
+      setTimeout(() => { resetLead(); }, 2000);
+    }
+
+    function resetLead() {
+      try {
+        localStorage.removeItem("ml_lead_done");
+        localStorage.removeItem("ml_lead_name");
+        localStorage.removeItem("ml_lead_at");
+      } catch (_) {}
+      document.getElementById("leadName").value = "";
+      document.getElementById("leadWa").value = "";
+      document.getElementById("leadEmail").value = "";
+      document.getElementById("formErr").textContent = "";
+      document.getElementById("downloadSection").classList.add("hidden");
+      document.getElementById("formSection").classList.remove("hidden");
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = false;
+      btn.innerHTML = I18N[currentLang].btn_unlock;
+    }
+
+    let leadDone = false, leadName = "Rider", leadAt = 0;
+    try {
+      leadDone = !!localStorage.getItem("ml_lead_done");
+      leadName = localStorage.getItem("ml_lead_name") || "Rider";
+      leadAt = parseInt(localStorage.getItem("ml_lead_at") || "0", 10);
+    } catch (_) {}
+    if (leadDone && leadAt > 0 && (Date.now() - leadAt) < LEAD_TTL_MS) {
+      document.getElementById("greetName").textContent = leadName;
+      document.getElementById("formSection").classList.add("hidden");
+      document.getElementById("downloadSection").classList.remove("hidden");
+    } else if (leadDone) {
+      resetLead();
+    }
+
+    async function submitLead() {
+      const dict = I18N[currentLang];
+      const name = document.getElementById("leadName").value.trim();
+      const whatsapp = document.getElementById("leadWa").value.trim();
+      const email = document.getElementById("leadEmail").value.trim();
+      const errEl = document.getElementById("formErr");
       errEl.textContent = "";
 
-      if (!email || !password) {
-        errEl.textContent = "Please enter both email and password.";
-        errEl.classList.remove("hidden");
+      if (!name || whatsapp.length < 8 || !email.includes("@")) {
+        errEl.textContent = dict.err_invalid;
         return;
       }
 
+      const btn = document.getElementById("submitBtn");
       btn.disabled = true;
-      btn.textContent = "Signing in...";
+      btn.textContent = dict.saving;
+
       try {
-        const res = await fetch(`${SB_URL}/auth/v1/token?grant_type=password`, {
-          method: "POST",
-          headers: { "apikey": SB_KEY, "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password })
+        const chkRes = await fetch(`${SB_URL}/rest/v1/download_leads?or=(email.ilike.${encodeURIComponent(email)},whatsapp.eq.${encodeURIComponent(whatsapp)})&select=id&limit=1`, {
+          headers: {
+            "apikey": SB_KEY,
+            "Authorization": `Bearer ${SB_KEY}`
+          }
         });
-        const data = await res.json();
-        if (!res.ok || !data.access_token) {
-          errEl.textContent = data.error_description || data.msg || "Invalid email or password.";
-          errEl.classList.remove("hidden");
+        const existing = chkRes.ok ? await chkRes.json() : [];
+        if (Array.isArray(existing) && existing.length > 0) {
+          errEl.textContent = currentLang === "id"
+            ? "Email atau WhatsApp ini sudah terdaftar. Gunakan data yang sama saat aktivasi di aplikasi."
+            : "This email or WhatsApp is already registered. Use the same details when activating the app.";
+          btn.disabled = false;
+          btn.innerHTML = dict.btn_unlock;
           return;
         }
-        accessToken = data.access_token;
-        adminEmail = email;
-        localStorage.setItem("outride_admin_jwt", accessToken);
-        localStorage.setItem("outride_admin_email", adminEmail);
-        showDashboard();
-      } catch (e) {
-        errEl.textContent = String(e);
-        errEl.classList.remove("hidden");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Sign In to Console";
-      }
-    }
+        await fetch(`${SB_URL}/rest/v1/download_leads`, {
+          method: "POST",
+          headers: {
+            "apikey": SB_KEY,
+            "Authorization": `Bearer ${SB_KEY}`,
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify({ name, whatsapp, email })
+        });
+      } catch (_) {}
 
-    function logout() {
-      accessToken = "";
-      localStorage.removeItem("outride_admin_jwt");
-      localStorage.removeItem("ml_admin_jwt");
-      document.getElementById("dashView").classList.add("hidden");
-      document.getElementById("logoutBtn").classList.add("hidden");
-      document.getElementById("connPill").classList.add("hidden");
-      document.getElementById("loginCard").classList.remove("hidden");
-    }
-
-    async function callAdminFn(payload) {
-      const res = await fetch(`${SB_URL}/functions/v1/admin-license`, {
-        method: "POST",
-        headers: {
-          "apikey": SB_KEY,
-          "Authorization": `Bearer ${accessToken}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(payload)
-      });
-      if (res.status === 401) {
-        logout();
-        throw new Error("Session expired. Please sign in again.");
-      }
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-      return data;
-    }
-
-    async function showDashboard() {
-      document.getElementById("loginCard").classList.add("hidden");
-      document.getElementById("dashView").classList.remove("hidden");
-      document.getElementById("logoutBtn").classList.remove("hidden");
-      document.getElementById("connPill").classList.remove("hidden");
-      document.getElementById("adminEmailLabel").textContent = adminEmail;
-      onPlanChange();
-      await Promise.all([loadLicenses(), loadLeads()]);
-    }
-
-    async function generateKey() {
-      const deviceId = document.getElementById("devIdInput").value.trim().toUpperCase();
-      const riderName = document.getElementById("riderInput").value.trim();
-      const expiry = document.getElementById("expDateInput").value.trim();
-      if (!deviceId) {
-        showToast("Enter a Device ID first.");
-        document.getElementById("devIdInput").focus();
-        return;
-      }
-      if (!expiry) {
-        showToast("Select an expiry date.");
-        return;
-      }
-      const btn = document.getElementById("genBtn");
-      btn.disabled = true;
-      btn.textContent = "Generating...";
-      try {
-        const data = await callAdminFn({ action: "generate", deviceId, riderName, expiry });
-        lastGeneratedKey = data.licenseKey;
-        document.getElementById("generatedKeyBox").textContent = lastGeneratedKey;
-        document.getElementById("resultMeta").textContent = `${deviceId} • Exp: ${expiry}`;
-        document.getElementById("resultWrap").classList.remove("hidden");
-        showToast("Pro license generated & saved.");
-        await loadLicenses();
-      } catch (e) {
-        showToast("Error: " + e.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Generate & Save License";
-      }
-    }
-
-    async function copyKey() {
-      if (!lastGeneratedKey) return;
-      await navigator.clipboard.writeText(lastGeneratedKey);
-      showToast("License key copied to clipboard.");
-    }
-
-    async function copyText(text, label) {
-      await navigator.clipboard.writeText(text);
-      showToast(`${label} copied.`);
-    }
-
-    function sendWhatsApp() {
-      if (!lastGeneratedKey) return;
-      const rider = document.getElementById("riderInput").value.trim() || "Rider";
-      const expiry = document.getElementById("expDateInput").value.trim();
-      const msg = encodeURIComponent(
-        `Halo ${rider}, ini License Key Outride Pro Anda (aktif s/d ${expiry}):\n\n${lastGeneratedKey}\n\nBuka aplikasi Outride -> Settings -> Activate License, lalu tempelkan key di atas.`
-      );
-      window.open(`https://wa.me/?text=${msg}`, "_blank");
-    }
-
-    function classifyLicense(l) {
-      const status = (l.status || "active").toLowerCase();
-      if (status === "revoked" || status === "banned") return "REVOKED";
-      const exp = (l.expiry || "").trim();
-      if (exp.toUpperCase() === "LIFETIME") return "ACTIVE";
-      const parsed = Date.parse(exp);
-      if (isNaN(parsed)) return "TRIAL";
-      const now = new Date();
-      now.setHours(0, 0, 0, 0);
-      const expDate = new Date(parsed);
-      expDate.setHours(0, 0, 0, 0);
-      const diffDays = Math.ceil((expDate - now) / 86400000);
-      if (diffDays < 0) return "EXPIRED";
-      if (diffDays <= 7) return "SOON";
-      return "ACTIVE";
-    }
-
-    async function loadLicenses() {
-      const btn = document.getElementById("refreshBtn");
-      if (btn) { btn.disabled = true; btn.textContent = "Loading..."; }
-      try {
-        const data = await callAdminFn({ action: "list" });
-        allLicenses = data.licenses || [];
-        updateKpis();
-        renderLicenses();
-      } catch (e) {
-        showToast(e.message);
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = "Refresh"; }
-      }
-    }
-
-    function updateKpis() {
-      let active = 0, soon = 0, inactive = 0;
-      allLicenses.forEach(l => {
-        const cls = classifyLicense(l);
-        if (cls === "ACTIVE") active++;
-        else if (cls === "SOON") { active++; soon++; }
-        else if (cls === "EXPIRED" || cls === "REVOKED") inactive++;
-      });
-      document.getElementById("kpiTotal").textContent = allLicenses.length;
-      document.getElementById("kpiActive").textContent = active;
-      document.getElementById("kpiSoon").textContent = soon;
-      document.getElementById("kpiInactive").textContent = inactive;
-      document.getElementById("tabBadgeLic").textContent = allLicenses.length;
-    }
-
-    function setFilter(f) {
-      activeFilter = f;
-      document.querySelectorAll("[data-filter]").forEach(p => {
-        p.classList.toggle("active", p.dataset.filter === f);
-      });
-      renderLicenses();
-    }
-
-    function escHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function renderLicenses() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const filtered = allLicenses.filter(l => {
-        const dev = (l.device_id || "").toLowerCase();
-        const rider = (l.rider_name || "").toLowerCase();
-        const cls = classifyLicense(l);
-        if (q && !dev.includes(q) && !rider.includes(q)) return false;
-        if (activeFilter === "ACTIVE" && cls !== "ACTIVE" && cls !== "SOON") return false;
-        if (activeFilter === "SOON" && cls !== "SOON") return false;
-        if (activeFilter === "EXPIRED" && cls !== "EXPIRED") return false;
-        if (activeFilter === "REVOKED" && cls !== "REVOKED") return false;
-        return true;
-      });
-
-      document.getElementById("licCount").textContent = filtered.length;
-      const listEl = document.getElementById("licList");
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="empty-state">No licenses match your current search or filter.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(l => {
-        const cls = classifyLicense(l);
-        const isRevoked = cls === "REVOKED";
-        const exp = l.expiry || "TRIAL-30D";
-        const name = l.rider_name || "Unnamed Rider";
-        const initials = name.trim().split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() || "").join("") || "OR";
-        const safeDev = escHtml(l.device_id);
-        const safeName = escHtml(name);
-        const jsDev = (l.device_id || "").replace(/'/g, "\\'");
-        const jsName = (l.rider_name || "").replace(/'/g, "\\'");
-        let statusBadge = `<span class="badge badge-active">Active</span>`;
-        if (cls === "REVOKED") statusBadge = `<span class="badge badge-revoked">Revoked</span>`;
-        else if (cls === "EXPIRED") statusBadge = `<span class="badge badge-revoked">Expired</span>`;
-        else if (cls === "SOON") statusBadge = `<span class="badge badge-soon">Expiring Soon</span>`;
-        else if (cls === "TRIAL") statusBadge = `<span class="badge badge-timed">Trial</span>`;
-
-        return `
-          <div class="license-row">
-            <div class="lic-left">
-              <div class="avatar">${escHtml(initials)}</div>
-              <div>
-                <div class="lic-id-line">
-                  <span class="lic-id">${safeDev}</span>
-                  ${statusBadge}
-                  <span class="badge badge-timed">${escHtml(exp)}</span>
-                </div>
-                <div class="lic-meta">${safeName}</div>
-              </div>
-            </div>
-            <div class="lic-actions">
-              <button type="button" class="btn-sm btn-outline" onclick="copyText('${jsDev}', 'Device ID')">Copy ID</button>
-              <button type="button" class="btn-sm btn-amber" onclick="prefillRenew('${jsDev}', '${jsName}')">Renew</button>
-              <button type="button" class="btn-sm ${isRevoked ? 'btn-green' : 'btn-red'}"
-                onclick="toggleStatus('${jsDev}', '${isRevoked ? 'active' : 'revoked'}')">
-                ${isRevoked ? 'Activate' : 'Revoke'}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function prefillRenew(deviceId, riderName) {
-      switchTab("licenses");
-      document.getElementById("devIdInput").value = deviceId;
-      document.getElementById("riderInput").value = riderName || "";
-      selectPlan("CUSTOM");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast(`Loaded ${deviceId} — pick Custom Expiry, Monthly, or 1 Year.`);
-    }
-
-    async function toggleStatus(deviceId, nextStatus) {
-      if (nextStatus === "revoked" && !confirm(`Revoke license for ${deviceId}?`)) return;
-      try {
-        await callAdminFn({ action: "set_status", deviceId, status: nextStatus });
-        showToast(`${deviceId} marked as ${nextStatus}.`);
-        await loadLicenses();
-      } catch (e) {
-        showToast("Update failed: " + e.message);
-      }
-    }
-
-    // LEADS & DEVICE LOCK
-    async function loadLeads() {
-      const btn = document.getElementById("refreshLeadsBtn");
-      if (btn) { btn.disabled = true; btn.textContent = "Loading..."; }
-      try {
-        const data = await callAdminFn({ action: "list_leads" });
-        allLeads = data.leads || [];
-        document.getElementById("tabBadgeLeads").textContent = allLeads.length;
-        renderLeads();
-      } catch (e) {
-        showToast("Leads load note: " + e.message);
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = "Refresh Leads"; }
-      }
-    }
-
-    function setLeadFilter(f) {
-      activeLeadFilter = f;
-      document.querySelectorAll("[data-lfilter]").forEach(p => {
-        p.classList.toggle("active", p.dataset.lfilter === f);
-      });
-      renderLeads();
-    }
-
-    function renderLeads() {
-      const q = document.getElementById("leadSearchInput").value.trim().toLowerCase();
-      const filtered = allLeads.filter(ld => {
-        const name = (ld.name || "").toLowerCase();
-        const email = (ld.email || "").toLowerCase();
-        const wa = (ld.whatsapp || "").toLowerCase();
-        const dev = (ld.device_id || "").trim();
-        if (q && !name.includes(q) && !email.includes(q) && !wa.includes(q) && !dev.toLowerCase().includes(q)) return false;
-        if (activeLeadFilter === "BOUND" && !dev) return false;
-        if (activeLeadFilter === "UNBOUND" && dev) return false;
-        return true;
-      });
-
-      document.getElementById("leadCount").textContent = filtered.length;
-      const listEl = document.getElementById("leadsList");
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="empty-state">No website registrations match your filter.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(ld => {
-        const name = ld.name || "Rider";
-        const email = ld.email || "-";
-        const wa = ld.whatsapp || "-";
-        const dev = (ld.device_id || "").trim();
-        const initials = name.trim().split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() || "").join("") || "OR";
-        const jsDev = dev.replace(/'/g, "\\'");
-        const jsName = name.replace(/'/g, "\\'");
-        const isBound = dev.length > 0;
-        return `
-          <div class="license-row">
-            <div class="lic-left">
-              <div class="avatar">${escHtml(initials)}</div>
-              <div>
-                <div class="lic-id-line">
-                  <span style="font-weight:700; font-size:14px;">${escHtml(name)}</span>
-                  ${isBound
-                    ? `<span class="badge badge-active">${escHtml(dev)}</span>`
-                    : `<span class="badge badge-unbound">Unbound</span>`}
-                </div>
-                <div class="lic-meta">${escHtml(email)} • WA: ${escHtml(wa)}</div>
-              </div>
-            </div>
-            <div class="lic-actions">
-              ${isBound ? `<button type="button" class="btn-sm btn-outline" onclick="prefillRenew('${jsDev}', '${jsName}')">Issue Key</button>` : ""}
-              ${isBound ? `<button type="button" class="btn-sm btn-amber" onclick="unbindLead(${ld.id}, '${escHtml(email)}')">Unbind Device</button>` : ""}
-              <button type="button" class="btn-sm btn-red" onclick="deleteLead(${ld.id}, '${escHtml(email)}')">Delete</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    async function unbindLead(id, email) {
-      if (!confirm(`Unbind device lock for ${email} so they can verify on a new phone?`)) return;
-      try {
-        await callAdminFn({ action: "unbind_lead", id });
-        showToast(`Unbound device for ${email}.`);
-        await loadLeads();
-      } catch (e) {
-        showToast("Unbind failed: " + e.message);
-      }
-    }
-
-    async function deleteLead(id, email) {
-      if (!confirm(`Permanently delete registration lead for ${email}?`)) return;
-      try {
-        await callAdminFn({ action: "delete_lead", id });
-        showToast(`Deleted lead ${email}.`);
-        await loadLeads();
-      } catch (e) {
-        showToast("Delete failed: " + e.message);
-      }
-    }
-
-    function exportCsv() {
-      if (!allLicenses.length) return showToast("No licenses to export.");
-      const rows = [["device_id", "rider_name", "expiry", "status", "created_at"]];
-      allLicenses.forEach(l => {
-        rows.push([
-          l.device_id || "",
-          (l.rider_name || "").replace(/"/g, '""'),
-          l.expiry || "",
-          l.status || "active",
-          l.created_at || ""
-        ]);
-      });
-      const csv = rows.map(r => r.map(v => `"${v}"`).join(",")).join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `outride-licenses-${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Exported licenses CSV.");
-    }
-
-    if (accessToken) {
-      showDashboard();
+      try { localStorage.setItem("ml_lead_done", "1"); localStorage.setItem("ml_lead_name", name); localStorage.setItem("ml_lead_at", String(Date.now())); } catch (_) {}
+      document.getElementById("greetName").textContent = name;
+      document.getElementById("formSection").classList.add("hidden");
+      document.getElementById("downloadSection").classList.remove("hidden");
     }
   </script>
 </body>
