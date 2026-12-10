@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Outride</title>
+  <link rel="icon" type="image/png" href="./outride-icon.png" />
+  <link rel="apple-touch-icon" href="./outride-icon.png" />
+  <style>
+    :root {
+      --bg: #13161D;
+      --card: #1E2430;
+      --border: #2E3748;
+      --text: #F8FAFC;
+      --dim: #94A3B8;
+      --amber: #F59E0B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 28px 18px 56px;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 20px;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+    }
+    .back-btn {
+      color: var(--amber);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+    .meta {
+      color: var(--dim);
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 17px;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+    p, li {
+      font-size: 14.5px;
+      color: #E2E8F0;
+    }
+    ul {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+    li { margin-bottom: 6px; }
+    a { color: var(--amber); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./index.html">
+        <img src="./outride-icon.png" alt="Outride Logo" />
+        <span>Outride</span>
+      </a>
+      <a class="back-btn" href="./index.html">&larr; Back to Home</a>
+    </header>
+
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective Date: December 10, 2026 &bull; Operated by Dicky Juadinata (Outride)</p>
+
+    <div class="card">
+      <h2>1. Information We Collect</h2>
+      <p>Outride collects only the minimum data needed to operate motorcycle intercom, group radar, route planning, ride telemetry, and license management:</p>
+      <ul>
+        <li><strong>Registration &amp; Licensing:</strong> Full name, WhatsApp number, email address, and a generated Device ID when you register on our download page or activate a Pro license.</li>
+        <li><strong>Rider Profile:</strong> Anonymous authentication ID, display name, motorcycle name, license plate (optional), and profile photo (optional).</li>
+        <li><strong>Community &amp; Messaging:</strong> Feed posts, ride GPX/telemetry summaries you choose to share, Team Chat messages, and private Direct Messages.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2. Device Permissions &amp; How They Are Used</h2>
+      <ul>
+        <li><strong>Location (Foreground &amp; Background GPS):</strong> Used for turn-by-turn navigation, ride recording, sharing live position on Group Radar while a session is active, and attaching GPS coordinates to Emergency SOS alerts. Outride does not track or sell your location for advertising.</li>
+        <li><strong>Microphone &amp; Audio:</strong> Used only when you actively join a Cloud Voice Room, Offline Mesh/UDP Intercom, or tap record to save a local <code>.wav</code> clip on your device.</li>
+        <li><strong>Motion Sensors (Accelerometer &amp; Gyroscope):</strong> Processed locally on your device to detect potential crashes for the optional Auto Crash SOS countdown.</li>
+        <li><strong>Photos / Camera:</strong> Accessed only when you select an avatar or attach a ride photo to a Feed post.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>3. Third-Party Services &amp; Data Security</h2>
+      <p>Outride uses trusted infrastructure providers to deliver core features:</p>
+      <ul>
+        <li><strong>Supabase:</strong> Authentication, encrypted database storage, and Row-Level Security (RLS) so private Direct Messages and rider profiles remain protected.</li>
+        <li><strong>LiveKit Cloud:</strong> Real-time WebRTC voice room audio routing (on-demand only when connected).</li>
+        <li><strong>Midtrans:</strong> Secure processing of QRIS, Virtual Account, and E-Wallet payments for Pro subscriptions. Outride never stores your card or bank credentials.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>4. Data Retention &amp; Deletion</h2>
+      <p>You may clear local ride logs, saved places, and audio recordings directly inside the app at any time. To request deletion of your registration lead, rider profile, or license records, contact us via WhatsApp at <a href="https://wa.me/6282167790888" target="_blank">+62 821-6779-0888</a>.</p>
+    </div>
+  </div>
+</body>
+</html>
