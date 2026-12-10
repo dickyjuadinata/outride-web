@@ -552,6 +552,7 @@
             <input id="leadWa" type="tel" placeholder="e.g. 081234567890" />
             <label for="leadEmail" data-i18n="lbl_email">Email Address</label>
             <input id="leadEmail" type="email" placeholder="e.g. budi@email.com" />
+            <input id="leadWebsite" type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" />
             <button id="submitBtn" class="btn-full btn-gold" onclick="submitLead()" data-i18n="btn_unlock">Unlock Download Links</button>
             <div id="formErr" class="err"></div>
           </div>
@@ -889,7 +890,12 @@
       resetLead();
     }
 
+    const _formLoadedAt = Date.now();
     async function submitLead() {
+      const hp = (document.getElementById("leadWebsite")?.value || "").trim();
+      if (hp !== "" || (Date.now() - _formLoadedAt) < 1500) {
+        return;
+      }
       const dict = I18N[currentLang];
       const name = document.getElementById("leadName").value.trim();
       const whatsapp = document.getElementById("leadWa").value.trim();
