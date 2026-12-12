@@ -357,7 +357,27 @@
       color: var(--titanium-dim);
     }
 
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .price-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+    .price-card.featured { border-color: var(--amber); box-shadow: 0 0 0 1px rgba(245,158,11,0.35), 0 12px 30px rgba(0,0,0,0.35); }
+    .pop-pill {
+      position: absolute; top: -11px; right: 16px; background: var(--amber); color: #11141B;
+      font-size: 10.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.4px;
+    }
+    .price-val { font-size: 24px; font-weight: 900; color: var(--text); margin: 6px 0 2px; }
+    .price-alt { font-size: 12px; color: var(--amber); font-weight: 700; margin-bottom: 12px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); margin-bottom: 10px; overflow: hidden; }
+    .faq-item summary { padding: 15px 18px; font-weight: 700; font-size: 14.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; color: var(--amber); font-size: 18px; font-weight: 800; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-body { padding: 0 18px 16px; font-size: 13.5px; color: var(--titanium-dim); line-height: 1.6; }
+    .terms-box { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 22px 24px; font-size: 13.5px; color: var(--titanium-dim); line-height: 1.65; }
+    .terms-box h4 { color: var(--text); margin: 14px 0 4px; font-size: 14px; }
+    .terms-box h4:first-child { margin-top: 0; }
+    @media (max-width: 1040px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 860px) {
+      .grid-4 { grid-template-columns: 1fr; }
       .hero-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       h1 { font-size: 32px; }
@@ -373,7 +393,10 @@
       </a>
       <nav class="nav-links">
         <a href="#features" data-i18n="nav_features">Features</a>
-        <a href="#install" data-i18n="nav_install">Install Guide</a>
+        <a href="#pricing" data-i18n="nav_pricing">Plans &amp; Pricing</a>
+        <a href="#install" data-i18n="nav_install">Install</a>
+        <a href="#faq" data-i18n="nav_faq">Q&amp;A / FAQ</a>
+        <a href="#terms" data-i18n="nav_terms">Terms</a>
       </nav>
       <div class="nav-right">
         <div class="lang-switch" role="group" aria-label="Language">
@@ -535,6 +558,120 @@
       </div>
     </section>
 
+    <!-- PRICING & PACKAGES -->
+    <section id="pricing">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker" data-i18n="pr_kicker">Flexible Plans</div>
+          <h2 data-i18n="pr_title">Packages Built for Every Rider</h2>
+          <p data-i18n="pr_sub">Start with a 30-Day Full Trial (120 min Cloud Voice included). After trial, choose the plan that matches your riding style.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card price-card">
+            <div>
+              <h3 data-i18n="p1_name">Outride Rider</h3>
+              <div class="price-val">Rp 10.000<span style="font-size:12px;font-weight:500;color:var(--titanium-dim);">/bln</span></div>
+              <div class="price-alt" data-i18n="p1_alt">or Rp 99.000 / year</div>
+              <ul>
+                <li data-i18n="p1_1">Full Route Planner, GPX &amp; Offline Map</li>
+                <li data-i18n="p1_2">Rally Roadbook, 3D Replay &amp; Poster</li>
+                <li data-i18n="p1_3">Auto Crash Detection &amp; SOS Alert</li>
+                <li data-i18n="p1_4"><strong>Offline Mesh / UDP</strong> (No Cloud Voice)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card price-card featured">
+            <span class="pop-pill" data-i18n="pr_pop">MOST POPULAR</span>
+            <div>
+              <h3 data-i18n="p2_name">Outride Pro</h3>
+              <div class="price-val">Rp 25.000<span style="font-size:12px;font-weight:500;color:var(--titanium-dim);">/bln</span></div>
+              <div class="price-alt" data-i18n="p2_alt">or Rp 199.000 / year (Save 34%)</div>
+              <ul>
+                <li data-i18n="p2_1">Everything in <strong>Outride Rider</strong></li>
+                <li data-i18n="p2_2"><strong>300 min/month</strong> Cloud Voice Intercom</li>
+                <li data-i18n="p2_3">Auto-fallback to Offline Mesh/UDP</li>
+                <li data-i18n="p2_4">25-min idle guard to protect quota</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card price-card">
+            <div>
+              <h3 data-i18n="p3_name">Outride Captain</h3>
+              <div class="price-val">Rp 49.000<span style="font-size:12px;font-weight:500;color:var(--titanium-dim);">/bln</span></div>
+              <div class="price-alt" data-i18n="p3_alt">or Rp 399.000 / year (Save 32%)</div>
+              <ul>
+                <li data-i18n="p3_1">Everything in <strong>Outride Pro</strong></li>
+                <li data-i18n="p3_2"><strong>Unlimited</strong> Cloud Voice Intercom</li>
+                <li data-i18n="p3_3">Priority Voice Server &amp; Max Room</li>
+                <li data-i18n="p3_4">Ideal for Road Captains &amp; Clubs</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card price-card">
+            <div>
+              <h3 data-i18n="p4_name">Touring Pass</h3>
+              <div class="price-val">Rp 12.000<span style="font-size:12px;font-weight:500;color:var(--titanium-dim);">/7d</span></div>
+              <div class="price-alt" data-i18n="p4_alt">One-time 7-day weekend pass</div>
+              <ul>
+                <li data-i18n="p4_1">Full Pro Navigation, Rally &amp; SOS</li>
+                <li data-i18n="p4_2"><strong>120 minutes</strong> Cloud Voice Intercom</li>
+                <li data-i18n="p4_3">Instant QRIS / VA / E-Wallet activation</li>
+                <li data-i18n="p4_4">No monthly commitment</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker" data-i18n="faq_kicker">Support &amp; Q&amp;A</div>
+          <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
+          <p data-i18n="faq_sub">Clear answers about plans, Hybrid Intercom, Adventure Rank, and safety.</p>
+        </div>
+        <details class="faq-item" open>
+          <summary data-i18n="q1">What happens if one rider loses internet while others are still online?</summary>
+          <div class="faq-body" data-i18n="a1">When one rider enters a dead zone, their phone automatically switches to Offline Mesh (Android P2P) / Local UDP. Riders who still have cellular internet continue talking on Cloud Voice. Once the offline rider regains signal, Outride reconnects them to the Cloud Voice Room automatically.</div>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="q2">How are Cloud Voice minutes counted?</summary>
+          <div class="faq-body" data-i18n="a2">Voice minutes are counted while connected to a LiveKit Cloud Voice Room (even if muted). Outride automatically disconnects idle rooms after 25 minutes of inactivity, and quick test connects under 10 seconds cost 0 minutes.</div>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="q3">What is the difference between Rider, Pro, Captain, and Trial?</summary>
+          <div class="faq-body" data-i18n="a3">30-Day Trial gives full Pro + 120 min Cloud Voice (subject to 3,500 min/month global trial server pool). Outride Rider (Rp 10rb/mo) unlocks all offline maps, Rally Roadbook, SOS, and Offline Mesh without Cloud Voice. Outride Pro (Rp 25rb/mo) adds 300 min/month Cloud Voice, and Outride Captain (Rp 49rb/mo) gives Unlimited Cloud Voice.</div>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="q4">How do Adventure Ranks and Privacy controls work?</summary>
+          <div class="faq-body" data-i18n="a4">Your avatar ring and rank badge (Rookie, Cruiser, Explorer, Pathfinder, Rally Legend) are earned purely from real riding kilometers—never pay-to-win. Before posting to Feed, you can choose Full Date &amp; Time, Date Only, or Hidden, and your bike/plate stays private inside Group Intercom &amp; SOS only.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- TERMS & CONDITIONS -->
+    <section id="terms">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker" data-i18n="tc_kicker">Transparency</div>
+          <h2 data-i18n="tc_title">Terms &amp; Conditions</h2>
+          <p data-i18n="tc_sub">Please review these terms before purchasing any Outride license.</p>
+        </div>
+        <div class="terms-box" id="termsBox">
+          <h4 data-i18n="tc_1_t">1. Plan Scope &amp; Cloud Voice Quota</h4>
+          <p data-i18n="tc_1_p">Outride Rider includes all offline/telemetry/SOS features without Cloud Voice. Outride Pro includes 300 minutes/month Cloud Voice, Touring Pass includes 120 minutes/7 days, and Outride Captain includes Unlimited Cloud Voice. When quota is reached, Offline Mesh/UDP remains active.</p>
+          <h4 data-i18n="tc_2_t">2. Connection-Minute Billing</h4>
+          <p data-i18n="tc_2_p">Cloud Voice minutes are measured by active LiveKit room connection time. Disconnecting when resting preserves your quota, and an automatic 25-minute idle disconnect helps prevent accidental drain.</p>
+          <h4 data-i18n="tc_3_t">3. Device Binding &amp; Non-Refundable Digital Activation</h4>
+          <p data-i18n="tc_3_p">Licenses activate immediately after Midtrans payment and are bound to your Device ID. Digital subscriptions are non-refundable once activated. Contact support if you replace your device.</p>
+          <h4 data-i18n="tc_4_t">4. Riding Safety Disclaimer</h4>
+          <p data-i18n="tc_4_p">Intercom, GPS Radar, and Auto Crash SOS are riding aids only. Always obey local traffic laws and prioritize road safety.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- DOWNLOAD -->
     <section id="download" style="border-bottom: none;">
       <div class="container">
@@ -588,7 +725,7 @@
         Outride &bull; &copy; 2026 Dicky Juadinata &bull; Built for Adventure &amp; Touring Riders
       </div>
       <div style="margin-top: 8px; font-size: 12px;">
-        <a href="./privacy.html" style="color: var(--amber); text-decoration: underline;">Privacy Policy</a>
+        <a href="./privacy.html" style="color: var(--amber); text-decoration: underline;">Privacy Policy</a> &bull; <a href="#terms" style="color: var(--amber); text-decoration: underline;">Terms &amp; Conditions</a>
       </div>
       <div data-i18n="footer_legal" style="margin-top: 6px; font-size: 11px; opacity: 0.72;">
         Google Maps and Apple TestFlight are trademarks of their respective owners.
@@ -701,17 +838,58 @@
         u3_p: "Use <strong>Plan</strong> for motorcycle-only routing (or <strong>Custom Pins</strong>), or open <strong>Ride</strong> and tap <strong>Start Ride</strong> to track distance, elevation, and replay later.",
         u4_t: "4. Build Your Riding Group",
         u4_p: "In <strong>Feed</strong>, tap the <strong>Groups</strong> icon to create a community with a logo and members, then start a permanent Group Intercom anytime.",
-        faq_kicker: "Support &amp; FAQ",
-        faq_title: "Troubleshooting",
-        faq_sub: "Quick answers to common setup and riding questions.",
-        q1: "Voice Room disconnects or fails to connect on cellular data",
-        a1: "Make sure Microphone and Local Network permissions are granted, and confirm your Room Name and PIN match your riding partner's. If cellular signal drops completely in remote areas, Android devices automatically fall back to Offline Mesh mode.",
-        q2: "Ride Tracker pauses while I am still gearing up",
-        a2: "Smart Auto-Pause only activates once your bike has started moving and then comes to a complete stop, and automatically resumes as soon as you roll again. You can also toggle Auto-Pause off in the Ride tab.",
-        q3: "What happens after the 30-day Free Pro Trial ends?",
-        a3: "During the 30-day Free Trial, Cloud Voice is available up to your trial minute pool while monthly trial server quota lasts (Offline Mesh/UDP Intercom is always unlimited). After the trial ends, you keep Basic Free Mode or can upgrade directly in <strong>Settings &rarr; Activate License</strong> (Touring Pass Rp 9.000 / Monthly Rp 19.000 / Annual Rp 149.000) for Unlimited Cloud Voice.",
-        q4: "How does SOS alert my family and group?",
-        a4: "After a brief safety countdown (on manual SOS or Crash Detection), Outride automatically broadcasts a red SOS alert with your GPS location to your active Group and Voice Room, and provides 1-tap pre-filled WhatsApp, SMS, and emergency dial buttons.",
+        nav_pricing: "Plans &amp; Pricing",
+        nav_terms: "Terms",
+        pr_kicker: "Flexible Plans",
+        pr_title: "Packages Built for Every Rider",
+        pr_sub: "Start with a 30-Day Full Trial (120 min Cloud Voice included). After trial, choose the plan that matches your riding style.",
+        pr_pop: "MOST POPULAR",
+        p1_name: "Outride Rider",
+        p1_alt: "or Rp 99.000 / year",
+        p1_1: "Full Route Planner, GPX &amp; Offline Map",
+        p1_2: "Rally Roadbook, 3D Replay &amp; Poster",
+        p1_3: "Auto Crash Detection &amp; SOS Alert",
+        p1_4: "<strong>Offline Mesh / UDP</strong> (No Cloud Voice)",
+        p2_name: "Outride Pro",
+        p2_alt: "or Rp 199.000 / year (Save 34%)",
+        p2_1: "Everything in <strong>Outride Rider</strong>",
+        p2_2: "<strong>300 min/month</strong> Cloud Voice Intercom",
+        p2_3: "Auto-fallback to Offline Mesh/UDP",
+        p2_4: "25-min idle guard to protect quota",
+        p3_name: "Outride Captain",
+        p3_alt: "or Rp 399.000 / year (Save 32%)",
+        p3_1: "Everything in <strong>Outride Pro</strong>",
+        p3_2: "<strong>Unlimited</strong> Cloud Voice Intercom",
+        p3_3: "Priority Voice Server &amp; Max Room",
+        p3_4: "Ideal for Road Captains &amp; Clubs",
+        p4_name: "Touring Pass",
+        p4_alt: "One-time 7-day weekend pass",
+        p4_1: "Full Pro Navigation, Rally &amp; SOS",
+        p4_2: "<strong>120 minutes</strong> Cloud Voice Intercom",
+        p4_3: "Instant QRIS / VA / E-Wallet activation",
+        p4_4: "No monthly commitment",
+        faq_kicker: "Support &amp; Q&amp;A",
+        faq_title: "Frequently Asked Questions",
+        faq_sub: "Clear answers about plans, Hybrid Intercom, Adventure Rank, and safety.",
+        q1: "What happens if one rider loses internet while others are still online?",
+        a1: "When one rider enters a dead zone, their phone automatically switches to Offline Mesh (Android P2P) / Local UDP. Riders who still have cellular internet continue talking on Cloud Voice. Once the offline rider regains signal, Outride reconnects them to the Cloud Voice Room automatically.",
+        q2: "How are Cloud Voice minutes counted?",
+        a2: "Voice minutes are counted while connected to a LiveKit Cloud Voice Room (even if muted). Outride automatically disconnects idle rooms after 25 minutes of inactivity, and quick test connects under 10 seconds cost 0 minutes.",
+        q3: "What is the difference between Rider, Pro, Captain, and Trial?",
+        a3: "30-Day Trial gives full Pro + 120 min Cloud Voice (subject to 3,500 min/month global trial server pool). Outride Rider (Rp 10rb/mo) unlocks all offline maps, Rally Roadbook, SOS, and Offline Mesh without Cloud Voice. Outride Pro (Rp 25rb/mo) adds 300 min/month Cloud Voice, and Outride Captain (Rp 49rb/mo) gives Unlimited Cloud Voice.",
+        q4: "How do Adventure Ranks and Privacy controls work?",
+        a4: "Your avatar ring and rank badge (Rookie, Cruiser, Explorer, Pathfinder, Rally Legend) are earned purely from real riding kilometers&mdash;never pay-to-win. Before posting to Feed, you can choose Full Date &amp; Time, Date Only, or Hidden, and your bike/plate stays private inside Group Intercom &amp; SOS only.",
+        tc_kicker: "Transparency",
+        tc_title: "Terms &amp; Conditions",
+        tc_sub: "Please review these terms before purchasing any Outride license.",
+        tc_1_t: "1. Plan Scope &amp; Cloud Voice Quota",
+        tc_1_p: "Outride Rider includes all offline/telemetry/SOS features without Cloud Voice. Outride Pro includes 300 minutes/month Cloud Voice, Touring Pass includes 120 minutes/7 days, and Outride Captain includes Unlimited Cloud Voice. When quota is reached, Offline Mesh/UDP remains active.",
+        tc_2_t: "2. Connection-Minute Billing",
+        tc_2_p: "Cloud Voice minutes are measured by active LiveKit room connection time. Disconnecting when resting preserves your quota, and an automatic 25-minute idle disconnect helps prevent accidental drain.",
+        tc_3_t: "3. Device Binding &amp; Non-Refundable Digital Activation",
+        tc_3_p: "Licenses activate immediately after Midtrans payment and are bound to your Device ID. Digital subscriptions are non-refundable once activated. Contact support if you replace your device.",
+        tc_4_t: "4. Riding Safety Disclaimer",
+        tc_4_p: "Intercom, GPS Radar, and Auto Crash SOS are riding aids only. Always obey local traffic laws and prioritize road safety.",
         guide_t: "Complete User Guide Inside the App",
         guide_p: "Step-by-step riding tutorials, safety setup, and offline troubleshooting are built directly into <strong>Settings &rarr; Help</strong> once your app is activated.",
         dl_kicker: "Get Started",
@@ -806,17 +984,58 @@
         u3_p: "Gunakan <strong>Plan</strong> untuk mencari rute motor, atau buka tab <strong>Ride</strong> lalu tekan <strong>Start Ride</strong> untuk merekam jarak dan elevasi.",
         u4_t: "4. Bangun Grup Komunitas",
         u4_p: "Di tab <strong>Feed</strong>, ketuk ikon <strong>Groups</strong> untuk membuat komunitas dengan logo &amp; anggota, lalu mulai Group Intercom kapan saja.",
-        faq_kicker: "Bantuan &amp; FAQ",
-        faq_title: "Troubleshooting",
-        faq_sub: "Jawaban cepat untuk kendala pemasangan dan penggunaan di jalan.",
-        q1: "Voice Room terputus atau gagal tersambung di jaringan seluler",
-        a1: "Pastikan izin Mikrofon dan Jaringan Lokal aktif, serta Room Name dan PIN sama persis dengan rekan Anda. Jika sinyal seluler hilang total di pedalaman, Android otomatis beralih ke mode Offline Mesh.",
-        q2: "Ride Tracker langsung Auto-Pause saat baru bersiap jalan",
-        a2: "Auto-Pause pintar hanya aktif setelah motor mulai bergerak lalu berhenti penuh, dan otomatis lanjut merekam begitu Anda melaju kembali. Anda juga bisa mematikannya di tab Ride.",
-        q3: "Apa yang terjadi setelah Trial Pro Gratis 30 hari berakhir?",
-        a3: "Selama masa Trial 30 hari, Cloud Voice tersedia sesuai saldo menit Trial selama kuota server uji coba bulanan masih tersedia (Intercom Offline Mesh/UDP selalu tanpa batas). Setelah Trial berakhir, Anda tetap bisa memakai Basic Free Mode atau langsung upgrade di <strong>Settings &rarr; Activate License</strong> (Touring Pass Rp 9.000 / Bulanan Rp 19.000 / Tahunan Rp 149.000) untuk Cloud Voice Unlimited.",
-        q4: "Bagaimana cara kerja SOS ke keluarga dan grup?",
-        a4: "Setelah hitung mundur singkat (pada SOS manual maupun Crash Detection), Outride otomatis mengirim peringatan SOS merah berisi lokasi GPS Anda ke Group dan Voice Room aktif, serta menyediakan tombol 1-tap WhatsApp, SMS, dan panggilan darurat.",
+        nav_pricing: "Paket &amp; Harga",
+        nav_terms: "Syarat &amp; Ketentuan",
+        pr_kicker: "Paket Fleksibel",
+        pr_title: "Paket Sesuai Gaya Touring Anda",
+        pr_sub: "Mulai dengan Trial Penuh 30 Hari (termasuk 120 menit Cloud Voice). Setelah Trial, pilih paket yang paling pas dengan kebutuhan Anda.",
+        pr_pop: "PALING POPULER",
+        p1_name: "Outride Rider",
+        p1_alt: "atau Rp 99.000 / tahun",
+        p1_1: "Route Planner, GPX &amp; Peta Offline Penuh",
+        p1_2: "Rally Roadbook, Replay 3D &amp; Story Poster",
+        p1_3: "Auto Crash Detection &amp; SOS Darurat",
+        p1_4: "<strong>Offline Mesh / UDP</strong> (Tanpa Cloud Voice)",
+        p2_name: "Outride Pro",
+        p2_alt: "atau Rp 199.000 / tahun (Hemat 34%)",
+        p2_1: "Semua fitur <strong>Outride Rider</strong>",
+        p2_2: "<strong>300 menit/bulan</strong> Cloud Voice Intercom",
+        p2_3: "Otomatis fallback ke Offline Mesh/UDP",
+        p2_4: "Auto-disconnect idle 25 menit jaga kuota",
+        p3_name: "Outride Captain",
+        p3_alt: "atau Rp 399.000 / tahun (Hemat 32%)",
+        p3_1: "Semua fitur <strong>Outride Pro</strong>",
+        p3_2: "<strong>Unlimited</strong> Cloud Voice Intercom",
+        p3_3: "Server Prioritas &amp; Kapasitas Room Maksimal",
+        p3_4: "Ideal untuk Road Captain &amp; Klub Motor",
+        p4_name: "Touring Pass",
+        p4_alt: "Pass sekali bayar 7 hari",
+        p4_1: "Navigasi Pro, Rally Roadbook &amp; SOS Penuh",
+        p4_2: "<strong>120 menit</strong> Cloud Voice Intercom",
+        p4_3: "Aktivasi instan QRIS / VA / E-Wallet",
+        p4_4: "Tanpa langganan bulanan",
+        faq_kicker: "Tanya Jawab &amp; FAQ",
+        faq_title: "Pertanyaan yang Sering Diajukan",
+        faq_sub: "Penjelasan lengkap mengenai paket, Hybrid Intercom, Adventure Rank, dan keamanan.",
+        q1: "Bagaimana jika 1 rider kehilangan sinyal internet saat rider lain masih online?",
+        a1: "Saat 1 rider masuk ke area blank spot, ponselnya otomatis beralih ke Offline Mesh (Android P2P) / Local UDP. Rider lain yang masih punya internet tetap lancar berkomunikasi di Cloud Voice. Begitu sinyal kembali, Outride otomatis menyambungkan ulang ke Cloud Voice Room.",
+        q2: "Bagaimana menit Cloud Voice dihitung?",
+        a2: "Menit dihitung selama terhubung di dalam room suara LiveKit (termasuk saat mute). Outride otomatis memutus koneksi jika idle 25 menit tanpa aktivitas mic, dan tes koneksi cepat di bawah 10 detik tidak memotong kuota (0 menit).",
+        q3: "Apa bedanya Outride Rider, Pro, Captain, dan Trial?",
+        a3: "Trial 30 Hari membuka semua fitur + 120 menit Cloud Voice (kuota server bersama 3.500 mnt/bln). Outride Rider (Rp 10rb/bln) membuka semua peta offline, Rally Roadbook, SOS, dan Offline Mesh tanpa Cloud Voice. Outride Pro (Rp 25rb/bln) menambah 300 mnt/bln Cloud Voice, dan Outride Captain (Rp 49rb/bln) memberikan Cloud Voice Unlimited.",
+        q4: "Bagaimana cara kerja Adventure Rank dan kontrol privasi Feed?",
+        a4: "Bingkai foto dan gelar Adventure Rank (Rookie, Cruiser, Explorer, Pathfinder, Rally Legend) murni didapat dari total jarak tempuh nyata (km), bukan bayar. Sebelum posting ke Feed, Anda bisa memilih Tampilkan Jam &amp; Tanggal, Tanggal Saja, atau Sembunyikan Waktu; data motor/pelat hanya muncul di Intercom Grup &amp; SOS.",
+        tc_kicker: "Transparansi",
+        tc_title: "Syarat &amp; Ketentuan",
+        tc_sub: "Mohon baca syarat dan ketentuan berikut sebelum membeli lisensi Outride.",
+        tc_1_t: "1. Cakupan Paket &amp; Kuota Cloud Voice",
+        tc_1_p: "Outride Rider mencakup seluruh fitur offline/telemetri/SOS tanpa Cloud Voice. Outride Pro mencakup 300 menit/bulan Cloud Voice, Touring Pass 120 menit/7 hari, dan Outride Captain Unlimited Cloud Voice. Jika kuota habis, Offline Mesh/UDP tetap aktif.",
+        tc_2_t: "2. Perhitungan Menit Koneksi",
+        tc_2_p: "Kuota Cloud Voice dihitung berdasarkan durasi koneksi aktif di room LiveKit. Putuskan koneksi saat beristirahat untuk menghemat kuota; fitur auto-disconnect 25 menit idle membantu mencegah pemborosan kuota.",
+        tc_3_t: "3. Pengikatan Perangkat &amp; Kebijakan Non-Refund",
+        tc_3_p: "Lisensi aktif otomatis setelah pembayaran Midtrans berhasil dan terikat pada Device ID ponsel Anda. Pembelian lisensi digital tidak dapat di-refund setelah aktif. Hubungi admin jika Anda berganti perangkat.",
+        tc_4_t: "4. Penafian Keselamatan Berkendara",
+        tc_4_p: "Intercom, GPS Radar, dan Auto Crash SOS adalah alat bantu berkendara. Selalu patuhi aturan lalu lintas dan utamakan keselamatan di jalan raya.",
         guide_t: "Panduan Lengkap Tersedia di Dalam Aplikasi",
         guide_p: "Tutorial lengkap setiap fitur, pengaturan keamanan, dan panduan kendala tersedia secara offline di menu <strong>Settings &rarr; Help</strong> setelah aplikasi aktif.",
         dl_kicker: "Mulai Sekarang",
