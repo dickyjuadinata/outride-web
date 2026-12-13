@@ -532,11 +532,11 @@
           </div>
           <div class="card">
             <div class="step-num">2</div>
-            <h3 data-i18n="inst_i_t">iPhone / iOS (TestFlight / .ipa)</h3>
+            <h3 data-i18n="inst_i_t">iPhone / iOS (Beta .ipa)</h3>
             <ul>
-              <li data-i18n="inst_i_1">Install Apple's free <strong>TestFlight</strong> app from the App Store first.</li>
-              <li data-i18n="inst_i_2">Submit the Download form below and tap <strong>Join iOS Beta (TestFlight)</strong>.</li>
-              <li data-i18n="inst_i_3">Accept the invite in TestFlight and tap <strong>Install</strong>.</li>
+              <li data-i18n="inst_i_1">Submit the Download form below and tap <strong>Download iOS Beta (.ipa)</strong>.</li>
+              <li data-i18n="inst_i_2">Install the <code>.ipa</code> file on your iPhone using <strong>SideStore</strong> or <strong>Sideloadly</strong>.</li>
+              <li data-i18n="inst_i_3">Trust the developer profile if prompted, then open Outride and sign in.</li>
               <li data-i18n="inst_i_4">Grant Microphone, Location (Always/While Using), and Local Network permissions for full VOX &amp; Radar support.</li>
             </ul>
           </div>
@@ -672,7 +672,7 @@
         <div class="sec-head" style="text-align: center;">
           <div class="kicker" data-i18n="dl_kicker">Get Started</div>
           <h2 data-i18n="dl_title">Download Outride</h2>
-          <p style="margin: 0 auto;" data-i18n="dl_sub">Register once to unlock both Android APK and iOS TestFlight links.</p>
+          <p style="margin: 0 auto;" data-i18n="dl_sub">Register once to unlock both Android APK and iOS Beta (.ipa) download links.</p>
         </div>
 
         <div class="download-wrap">
@@ -695,8 +695,8 @@
             <a id="androidLink" onclick="scheduleAutoReset()" class="btn-full btn-android" href="./Outride.apk" target="_blank" data-i18n="btn_apk">
               Download Android (.apk)
             </a>
-            <a id="iosLink" onclick="scheduleAutoReset()" class="btn-full btn-ios" href="https://testflight.apple.com/" target="_blank" data-i18n="btn_ios">
-              Join iOS Beta (TestFlight)
+            <a id="iosLink" onclick="scheduleAutoReset()" class="btn-full btn-ios" href="./Outride.ipa" target="_blank" data-i18n="btn_ios">
+              Download iOS Beta (.ipa)
             </a>
             <a class="btn-full btn-wa" href="https://wa.me/6282167790888?text=Hi%20Outride%2C%20I%20need%20help%20with%20installation%20or%20licensing." target="_blank" data-i18n="btn_wa">
               Need Help? Chat on WhatsApp
@@ -722,7 +722,7 @@
         <a href="./privacy.html" style="color: var(--amber); text-decoration: underline;">Privacy Policy</a> &bull; <a href="./terms.html" style="color: var(--amber); text-decoration: underline;">Terms &amp; Conditions</a>
       </div>
       <div data-i18n="footer_legal" style="margin-top: 6px; font-size: 11px; opacity: 0.72;">
-        Google Maps and Apple TestFlight are trademarks of their respective owners.
+        Google Maps is a trademark of its respective owner.
       </div>
     </div>
   </footer>
@@ -753,10 +753,10 @@
     const SB_URL = "https://ipbyewtjbshjvczgvksz.supabase.co";
     const SB_KEY = "sb_publishable_WmOPsRmxUFNSe9vPAZ7byw_H2wO6o3c";
     const ANDROID_APK_URL = "./Outride.apk";
-    const IOS_TESTFLIGHT_URL = "https://testflight.apple.com/";
+    const IOS_IPA_URL = "./Outride.ipa";
 
     document.getElementById("androidLink").href = ANDROID_APK_URL;
-    document.getElementById("iosLink").href = IOS_TESTFLIGHT_URL;
+    document.getElementById("iosLink").href = IOS_IPA_URL;
 
     const I18N = {
       en: {
@@ -816,11 +816,11 @@
         inst_a_2: "Tap <strong>Download Android (.apk)</strong> to fetch the latest release package.",
         inst_a_3: "Open the downloaded APK and allow <em>&ldquo;Install unknown apps&rdquo;</em> when prompted.",
         inst_a_4: "Launch Outride and enter the <strong>exact Name, WhatsApp &amp; Email</strong> you registered here to activate your rider account (1 device).",
-        inst_i_t: "iPhone / iOS (TestFlight / .ipa)",
-        inst_i_1: "Install Apple's free <strong>TestFlight</strong> app from the App Store first.",
-        inst_i_2: "Submit the Download form below and tap <strong>Join iOS Beta (TestFlight)</strong>.",
-        inst_i_3: "Accept the invite in TestFlight and tap <strong>Install</strong>.",
-        inst_i_4: "Grant Microphone, Location (Always/While Using), and Local Network permissions for full VOX &amp; Radar support. (Advanced testers can also request an .ipa file for SideStore/AltStore sideloading).",
+        inst_i_t: "iPhone / iOS (Beta .ipa)",
+        inst_i_1: "Submit the Download form below and tap <strong>Download iOS Beta (.ipa)</strong>.",
+        inst_i_2: "Install the <code>.ipa</code> file on your iPhone using <strong>SideStore</strong> or <strong>Sideloadly</strong>.",
+        inst_i_3: "Trust the developer profile if prompted, then open Outride and sign in.",
+        inst_i_4: "Grant Microphone, Location (Always/While Using), and Local Network permissions for full VOX &amp; Radar support.",
         use_kicker: "Quick Start",
         use_title: "Getting Ready for Your First Ride",
         use_sub: "Follow these four steps before rolling out with your crew.",
@@ -885,7 +885,7 @@
         guide_p: "Step-by-step riding tutorials, safety setup, and offline troubleshooting are built directly into <strong>Settings &rarr; Help</strong> once your app is activated.",
         dl_kicker: "Get Started",
         dl_title: "Download Outride",
-        dl_sub: "Register once to unlock both Android APK and iOS TestFlight links.",
+        dl_sub: "Register once to unlock both Android APK and iOS Beta (.ipa) download links.",
         lbl_name: "Full Name",
         lbl_wa: "WhatsApp Number",
         lbl_email: "Email Address",
@@ -893,11 +893,11 @@
         dl_welcome: "Welcome aboard,",
         dl_choose: "Choose your platform below:",
         btn_apk: "Download Android (.apk)",
-        btn_ios: "Join iOS Beta (TestFlight)",
+        btn_ios: "Download iOS Beta (.ipa)",
         btn_wa: "Need Help? Chat on WhatsApp",
         dl_note: "Instant access to Intercom, Route Planner, Ride Tracker &amp; Community Feed.",
         footer_txt: "Outride &bull; &copy; 2026 Dicky Juadinata &bull; Built for Adventure &amp; Touring Riders",
-        footer_legal: "Google Maps and Apple TestFlight are trademarks of their respective owners.",
+        footer_legal: "Google Maps is a trademark of its respective owner.",
         err_invalid: "Please enter a valid Name, WhatsApp number, and Email address.",
         btn_reset: "Use different contact / Register again",
         saving: "Saving..."
@@ -959,11 +959,11 @@
         inst_a_2: "Ketuk <strong>Download Android (.apk)</strong> untuk mengunduh file instalasi.",
         inst_a_3: "Buka file APK dan izinkan <em>&ldquo;Instal aplikasi tidak dikenal&rdquo;</em> saat diminta.",
         inst_a_4: "Buka Outride lalu masukkan <strong>Nama, WhatsApp &amp; Email yang sama</strong> dengan form ini untuk mengaktifkan akun rider Anda (1 ponsel).",
-        inst_i_t: "iPhone / iOS (TestFlight / .ipa)",
-        inst_i_1: "Instal aplikasi gratis <strong>TestFlight</strong> dari App Store terlebih dahulu.",
-        inst_i_2: "Isi form Download di bawah lalu ketuk <strong>Gabung Beta iOS (TestFlight)</strong>.",
-        inst_i_3: "Terima undangan di TestFlight lalu tekan <strong>Install</strong>.",
-        inst_i_4: "Berikan izin Mikrofon, Lokasi (Selalu/Saat Digunakan), dan Jaringan Lokal agar VOX &amp; Radar berjalan penuh. (Untuk tester lanjutan, opsi sideload .ipa via SideStore/AltStore juga tersedia).",
+        inst_i_t: "iPhone / iOS (Beta .ipa)",
+        inst_i_1: "Isi form Download di bawah lalu ketuk <strong>Download Beta iOS (.ipa)</strong>.",
+        inst_i_2: "Instal file <code>.ipa</code> di iPhone Anda menggunakan <strong>SideStore</strong> atau <strong>Sideloadly</strong>.",
+        inst_i_3: "Percayai profil developer jika diminta, lalu buka Outride dan masuk.",
+        inst_i_4: "Berikan izin Mikrofon, Lokasi (Selalu/Saat Digunakan), dan Jaringan Lokal agar VOX &amp; Radar berjalan penuh.",
         use_kicker: "Mulai Cepat",
         use_title: "Persiapan Sebelum Berangkat",
         use_sub: "Ikuti empat langkah singkat ini sebelum touring bersama tim Anda.",
@@ -1028,7 +1028,7 @@
         guide_p: "Tutorial lengkap setiap fitur, pengaturan keamanan, dan panduan kendala tersedia secara offline di menu <strong>Settings &rarr; Help</strong> setelah aplikasi aktif.",
         dl_kicker: "Mulai Sekarang",
         dl_title: "Download Outride",
-        dl_sub: "Daftar satu kali untuk membuka tautan Android APK dan iOS TestFlight.",
+        dl_sub: "Daftar satu kali untuk membuka tautan unduhan Android APK dan iOS Beta (.ipa).",
         lbl_name: "Nama Lengkap",
         lbl_wa: "Nomor WhatsApp",
         lbl_email: "Alamat Email",
@@ -1036,11 +1036,11 @@
         dl_welcome: "Selamat bergabung,",
         dl_choose: "Pilih platform perangkat Anda di bawah:",
         btn_apk: "Download Android (.apk)",
-        btn_ios: "Gabung Beta iOS (TestFlight)",
+        btn_ios: "Download Beta iOS (.ipa)",
         btn_wa: "Butuh Bantuan? Chat WhatsApp",
         dl_note: "Langsung bisa digunakan untuk Intercom, Route Planner, Ride Tracker &amp; Feed Komunitas.",
         footer_txt: "Outride &bull; &copy; 2026 Dicky Juadinata &bull; Dibuat untuk Rider Adventure &amp; Touring",
-        footer_legal: "Google Maps dan Apple TestFlight adalah merek dagang milik masing-masing pemegang haknya.",
+        footer_legal: "Google Maps adalah merek dagang milik pemegang haknya.",
         err_invalid: "Mohon isi Nama, Nomor WhatsApp, dan Alamat Email yang valid.",
         btn_reset: "Ganti kontak / Daftar ulang",
         saving: "Menyimpan..."
