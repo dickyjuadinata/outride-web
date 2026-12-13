@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outride — Full Installation Guide (Android &amp; iOS)</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #13161D;
+      --surface: #1E2430;
+      --surface-elev: #232A38;
+      --border: #2D3648;
+      --titanium: #F3F4F6;
+      --titanium-dim: #9CA3AF;
+      --amber: #F59E0B;
+      --amber-hover: #D97706;
+      --emerald: #22C55E;
+      --sky: #0EA5E9;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--titanium);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: #FDE68A;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(19, 22, 29, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--titanium);
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .back-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--titanium-dim);
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .back-link:hover {
+      color: var(--titanium);
+      border-color: var(--amber);
+      text-decoration: none;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--titanium-dim);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--amber); color: #111827; }
+
+    .doc-wrap { padding: 48px 0 64px; }
+    .doc-header { margin-bottom: 24px; }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+    .doc-header h1 {
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .meta {
+      font-size: 13.5px;
+      color: var(--titanium-dim);
+    }
+
+    .jump-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--titanium);
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .pill:hover { border-color: var(--amber); text-decoration: none; transform: translateY(-1px); }
+    .pill-android { border-color: rgba(34, 197, 94, 0.45); color: #86EFAC; }
+    .pill-ios { border-color: rgba(14, 165, 233, 0.45); color: #7DD3FC; }
+
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 24px;
+    }
+    .platform-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .badge-android { background: rgba(34, 197, 94, 0.16); color: #86EFAC; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .badge-ios { background: rgba(14, 165, 233, 0.16); color: #7DD3FC; border: 1px solid rgba(14, 165, 233, 0.35); }
+
+    .doc-card h2 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: var(--titanium);
+    }
+    .doc-card h3 {
+      font-size: 16.5px;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      color: var(--amber);
+    }
+    .doc-card p {
+      font-size: 14.5px;
+      color: #D1D5DB;
+      margin-bottom: 10px;
+    }
+    .doc-card ol, .doc-card ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+    .doc-card li {
+      font-size: 14.5px;
+      color: #D1D5DB;
+      margin-bottom: 8px;
+    }
+    .doc-card strong { color: var(--titanium); }
+
+    .callout {
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: #D1D5DB;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      background: var(--amber);
+      color: #111827;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: var(--amber-hover); text-decoration: none; }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-elev);
+      color: var(--titanium);
+      text-decoration: none;
+    }
+    .btn-outline:hover { border-color: var(--amber); text-decoration: none; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--titanium-dim);
+      font-size: 13px;
+    }
+    @media (max-width: 640px) {
+      .doc-card { padding: 22px 18px; }
+      .back-link { padding: 6px 10px; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./index.html" class="brand">
+        <img src="./icon.png" alt="Outride" />
+        <span>Outride</span>
+      </a>
+      <div class="nav-actions">
+        <a href="./index.html" class="back-link" data-i18n="back_home">&larr; Back to Home</a>
+        <div class="lang-switch" aria-label="Language switch">
+          <button type="button" class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" id="btnId" onclick="setLang('id')">ID</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-wrap">
+    <div class="container">
+      <div class="doc-header">
+        <div class="kicker" data-i18n="kicker">Step-by-Step Setup</div>
+        <h1 data-i18n="title">Full Installation Guide</h1>
+        <p class="meta" data-i18n="subtitle">Complete instructions to install and configure Outride Beta on Android (.apk) and iPhone / iOS (.ipa).</p>
+      </div>
+
+      <div class="jump-pills">
+        <a href="#android" class="pill pill-android" data-i18n="jump_android">Android (.apk) Guide</a>
+        <a href="#ios" class="pill pill-ios" data-i18n="jump_ios">iPhone / iOS (.ipa) Guide</a>
+      </div>
+
+      <!-- ANDROID -->
+      <section id="android" class="doc-card">
+        <span class="platform-badge badge-android">Android (.apk)</span>
+        <h2 data-i18n="a_title">Installing Outride on Android</h2>
+        <p data-i18n="a_intro">Android builds are distributed directly as an APK package so you can install and update immediately without waiting for store review.</p>
+
+        <h3 data-i18n="a_s1_t">1. Download &amp; Install</h3>
+        <ol>
+          <li data-i18n="a_s1_1">Open the <a href="./index.html#download">Download section</a> on the home page and submit your Name, WhatsApp number, and Email.</li>
+          <li data-i18n="a_s1_2">Tap <strong>Download Android (.apk)</strong> to save the installer to your phone.</li>
+          <li data-i18n="a_s1_3">Tap the downloaded <code>Outride.apk</code> file from your notifications or <strong>Files / Downloads</strong> folder.</li>
+          <li data-i18n="a_s1_4">If Android prompts for permission, tap <strong>Settings</strong> and enable <em>&ldquo;Allow from this source&rdquo;</em> for your browser or file manager, then tap <strong>Install</strong>.</li>
+        </ol>
+
+        <h3 data-i18n="a_s2_t">2. Recommended Permissions for Touring</h3>
+        <ul>
+          <li data-i18n="a_s2_1"><strong>Location (Allow all the time):</strong> Required so route recording and Team Radar keep updating when your phone screen is locked inside your pocket or mount.</li>
+          <li data-i18n="a_s2_2"><strong>Microphone &amp; Nearby Devices / Bluetooth:</strong> Required for VOX intercom, helmet Bluetooth headsets, and offline Mesh discovery.</li>
+          <li data-i18n="a_s2_3"><strong>Battery Optimization (Unrestricted):</strong> In phone <em>Settings &rarr; Apps &rarr; Outride &rarr; Battery</em>, choose <strong>Unrestricted</strong> so the OS does not pause GPS or voice during long rides.</li>
+        </ul>
+      </section>
+
+      <!-- IOS -->
+      <section id="ios" class="doc-card">
+        <span class="platform-badge badge-ios">iPhone / iOS (Beta .ipa)</span>
+        <h2 data-i18n="i_title">Installing Outride Beta on iPhone (.ipa)</h2>
+        <p data-i18n="i_intro">During the current Beta phase, iOS builds are distributed as a <code>.ipa</code> package. Choose either <strong>Sideloadly</strong> (using a Windows/Mac computer) or <strong>SideStore</strong> (on-device Wi-Fi refresh after initial setup).</p>
+
+        <h3 data-i18n="i_m1_t">Method A: Sideloadly (Recommended with Laptop / PC)</h3>
+        <ol>
+          <li data-i18n="i_m1_1">Download the <code>Outride.ipa</code> file from the <a href="./index.html#download">Download section</a> on your computer.</li>
+          <li data-i18n="i_m1_2">Install <strong>Sideloadly</strong> on Windows or macOS (on Windows, also install Apple's official non-Store versions of <strong>iTunes</strong> and <strong>iCloud</strong>).</li>
+          <li data-i18n="i_m1_3">Connect your iPhone via USB cable and tap <strong>Trust</strong> on your iPhone screen when asked.</li>
+          <li data-i18n="i_m1_4">Open Sideloadly, drag <code>Outride.ipa</code> into the app, enter your Apple ID, and click <strong>Start</strong> until it shows <strong>Done</strong>.</li>
+        </ol>
+
+        <h3 data-i18n="i_m2_t">Method B: SideStore (Refresh Over Wi-Fi Without PC)</h3>
+        <ol>
+          <li data-i18n="i_m2_1">If you already have <strong>SideStore</strong> set up on your iPhone, download <code>Outride.ipa</code> in Safari (saved to the <strong>Files</strong> app).</li>
+          <li data-i18n="i_m2_2">Ensure your local VPN helper (e.g. <strong>StosVPN</strong> or WireGuard) is active and you are connected to Wi-Fi.</li>
+          <li data-i18n="i_m2_3">Open <strong>SideStore &rarr; My Apps</strong>, tap the <strong>+</strong> button, and select <code>Outride.ipa</code> to install.</li>
+          <li data-i18n="i_m2_4">To renew before the 7-day certificate expires, simply open SideStore and tap <strong>Refresh All</strong> directly on your iPhone.</li>
+        </ol>
+
+        <h3 data-i18n="i_m3_t">Mandatory Steps on iPhone After Installing</h3>
+        <ol>
+          <li data-i18n="i_m3_1"><strong>Trust Developer Profile:</strong> Go to <em>Settings &rarr; General &rarr; VPN &amp; Device Management</em>, tap your Apple ID under Developer App, and tap <strong>Trust</strong>.</li>
+          <li data-i18n="i_m3_2"><strong>Enable Developer Mode (iOS 16+):</strong> Go to <em>Settings &rarr; Privacy &amp; Security &rarr; Developer Mode</em>, turn it on, restart your iPhone, and tap <strong>Turn On</strong> when prompted.</li>
+          <li data-i18n="i_m3_3"><strong>Grant App Permissions:</strong> Open Outride and allow <strong>Location (Always / While Using)</strong>, <strong>Microphone</strong>, and <strong>Local Network</strong>.</li>
+        </ol>
+
+        <div class="callout" data-i18n="i_note">
+          <strong>Free Apple ID Notes:</strong> Apps installed with a standard free Apple ID remain active for <strong>7 days</strong> and support up to <strong>3 active sideloaded apps</strong> per device. Refreshing (re-installing over the existing app without deleting it) preserves all your rides, garage bikes, and settings.
+        </div>
+
+        <div class="cta-row">
+          <a href="./index.html#download" class="btn-primary" data-i18n="cta_dl">Go to Download Section</a>
+          <a href="https://wa.me/6282167790888?text=Hi%20Outride%2C%20I%20need%20help%20installing%20the%20app." target="_blank" class="btn-outline" data-i18n="cta_wa">Need Help? Chat on WhatsApp</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div data-i18n="footer_txt">
+        Outride &bull; &copy; 2026 Dicky Juadinata &bull; Built for Adventure &amp; Touring Riders
+      </div>
+      <div style="margin-top: 8px; font-size: 12px;">
+        <a href="./index.html" style="color: var(--amber); text-decoration: underline;" data-i18n="f_home">Home</a> &bull;
+        <a href="./privacy.html" style="color: var(--amber); text-decoration: underline;">Privacy Policy</a> &bull;
+        <a href="./terms.html" style="color: var(--amber); text-decoration: underline;">Terms &amp; Conditions</a>
+      </div>
+      <div data-i18n="footer_legal" style="margin-top: 6px; font-size: 11px; opacity: 0.72;">
+        Google Maps is a trademark of its respective owner.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const i18n = {
+      en: {
+        back_home: "&larr; Back to Home",
+        kicker: "Step-by-Step Setup",
+        title: "Full Installation Guide",
+        subtitle: "Complete instructions to install and configure Outride Beta on Android (.apk) and iPhone / iOS (.ipa).",
+        jump_android: "Android (.apk) Guide",
+        jump_ios: "iPhone / iOS (.ipa) Guide",
+        a_title: "Installing Outride on Android",
+        a_intro: "Android builds are distributed directly as an APK package so you can install and update immediately without waiting for store review.",
+        a_s1_t: "1. Download &amp; Install",
+        a_s1_1: "Open the <a href=\"./index.html#download\">Download section</a> on the home page and submit your Name, WhatsApp number, and Email.",
+        a_s1_2: "Tap <strong>Download Android (.apk)</strong> to save the installer to your phone.",
+        a_s1_3: "Tap the downloaded <code>Outride.apk</code> file from your notifications or <strong>Files / Downloads</strong> folder.",
+        a_s1_4: "If Android prompts for permission, tap <strong>Settings</strong> and enable <em>&ldquo;Allow from this source&rdquo;</em> for your browser or file manager, then tap <strong>Install</strong>.",
+        a_s2_t: "2. Recommended Permissions for Touring",
+        a_s2_1: "<strong>Location (Allow all the time):</strong> Required so route recording and Team Radar keep updating when your phone screen is locked inside your pocket or mount.",
+        a_s2_2: "<strong>Microphone &amp; Nearby Devices / Bluetooth:</strong> Required for VOX intercom, helmet Bluetooth headsets, and offline Mesh discovery.",
+        a_s2_3: "<strong>Battery Optimization (Unrestricted):</strong> In phone <em>Settings &rarr; Apps &rarr; Outride &rarr; Battery</em>, choose <strong>Unrestricted</strong> so the OS does not pause GPS or voice during long rides.",
+        i_title: "Installing Outride Beta on iPhone (.ipa)",
+        i_intro: "During the current Beta phase, iOS builds are distributed as a <code>.ipa</code> package. Choose either <strong>Sideloadly</strong> (using a Windows/Mac computer) or <strong>SideStore</strong> (on-device Wi-Fi refresh after initial setup).",
+        i_m1_t: "Method A: Sideloadly (Recommended with Laptop / PC)",
+        i_m1_1: "Download the <code>Outride.ipa</code> file from the <a href=\"./index.html#download\">Download section</a> on your computer.",
+        i_m1_2: "Install <strong>Sideloadly</strong> on Windows or macOS (on Windows, also install Apple's official non-Store versions of <strong>iTunes</strong> and <strong>iCloud</strong>).",
+        i_m1_3: "Connect your iPhone via USB cable and tap <strong>Trust</strong> on your iPhone screen when asked.",
+        i_m1_4: "Open Sideloadly, drag <code>Outride.ipa</code> into the app, enter your Apple ID, and click <strong>Start</strong> until it shows <strong>Done</strong>.",
+        i_m2_t: "Method B: SideStore (Refresh Over Wi-Fi Without PC)",
+        i_m2_1: "If you already have <strong>SideStore</strong> set up on your iPhone, download <code>Outride.ipa</code> in Safari (saved to the <strong>Files</strong> app).",
+        i_m2_2: "Ensure your local VPN helper (e.g. <strong>StosVPN</strong> or WireGuard) is active and you are connected to Wi-Fi.",
+        i_m2_3: "Open <strong>SideStore &rarr; My Apps</strong>, tap the <strong>+</strong> button, and select <code>Outride.ipa</code> to install.",
+        i_m2_4: "To renew before the 7-day certificate expires, simply open SideStore and tap <strong>Refresh All</strong> directly on your iPhone.",
+        i_m3_t: "Mandatory Steps on iPhone After Installing",
+        i_m3_1: "<strong>Trust Developer Profile:</strong> Go to <em>Settings &rarr; General &rarr; VPN &amp; Device Management</em>, tap your Apple ID under Developer App, and tap <strong>Trust</strong>.",
+        i_m3_2: "<strong>Enable Developer Mode (iOS 16+):</strong> Go to <em>Settings &rarr; Privacy &amp; Security &rarr; Developer Mode</em>, turn it on, restart your iPhone, and tap <strong>Turn On</strong> when prompted.",
+        i_m3_3: "<strong>Grant App Permissions:</strong> Open Outride and allow <strong>Location (Always / While Using)</strong>, <strong>Microphone</strong>, and <strong>Local Network</strong>.",
+        i_note: "<strong>Free Apple ID Notes:</strong> Apps installed with a standard free Apple ID remain active for <strong>7 days</strong> and support up to <strong>3 active sideloaded apps</strong> per device. Refreshing (re-installing over the existing app without deleting it) preserves all your rides, garage bikes, and settings.",
+        cta_dl: "Go to Download Section",
+        cta_wa: "Need Help? Chat on WhatsApp",
+        f_home: "Home",
+        footer_txt: "Outride &bull; &copy; 2026 Dicky Juadinata &bull; Built for Adventure &amp; Touring Riders",
+        footer_legal: "Google Maps is a trademark of its respective owner."
+      },
+      id: {
+        back_home: "&larr; Kembali ke Beranda",
+        kicker: "Panduan Langkah demi Langkah",
+        title: "Panduan Instalasi Lengkap",
+        subtitle: "Instruksi lengkap untuk menginstal dan mengatur Outride Beta di Android (.apk) dan iPhone / iOS (.ipa).",
+        jump_android: "Panduan Android (.apk)",
+        jump_ios: "Panduan iPhone / iOS (.ipa)",
+        a_title: "Cara Instal Outride di Android",
+        a_intro: "Versi Android didistribusikan langsung dalam bentuk file APK sehingga Anda bisa langsung menginstal dan update tanpa menunggu proses review toko aplikasi.",
+        a_s1_t: "1. Unduh &amp; Instal",
+        a_s1_1: "Buka <a href=\"./index.html#download\">bagian Download</a> di halaman utama, lalu isi Nama Lengkap, Nomor WhatsApp, dan Email.",
+        a_s1_2: "Ketuk <strong>Download Android (.apk)</strong> untuk menyimpan file instalasi ke HP Anda.",
+        a_s1_3: "Buka file <code>Outride.apk</code> dari notifikasi atau folder <strong>Files / Downloads</strong>.",
+        a_s1_4: "Jika muncul peringatan keamanan, ketuk <strong>Pengaturan (Settings)</strong> lalu aktifkan <em>&ldquo;Izinkan dari sumber ini&rdquo;</em>, kemudian ketuk <strong>Instal</strong>.",
+        a_s2_t: "2. Pengaturan Izin yang Disarankan untuk Touring",
+        a_s2_1: "<strong>Lokasi (Izinkan sepanjang waktu):</strong> Wajib agar perekaman rute dan Team Radar tetap berjalan saat layar HP mati di saku atau holder.",
+        a_s2_2: "<strong>Mikrofon &amp; Perangkat Terdekat / Bluetooth:</strong> Diperlukan untuk intercom VOX, headset Bluetooth helm, dan penemuan rekan Offline Mesh.",
+        a_s2_3: "<strong>Optimasi Baterai (Tanpa Pembatasan / Unrestricted):</strong> Di <em>Pengaturan HP &rarr; Aplikasi &rarr; Outride &rarr; Baterai</em>, pilih <strong>Tanpa Pembatasan</strong> agar GPS dan suara tidak berhenti saat perjalanan jauh.",
+        i_title: "Cara Instal Outride Beta di iPhone (.ipa)",
+        i_intro: "Selama fase Beta saat ini, versi iOS dibagikan dalam format <code>.ipa</code>. Anda bisa memilih metode <strong>Sideloadly</strong> (via laptop Windows/Mac) atau <strong>SideStore</strong> (perpanjangan langsung lewat Wi-Fi tanpa laptop setelah setup awal).",
+        i_m1_t: "Metode A: Sideloadly (Paling Simpel — Pakai Laptop / PC)",
+        i_m1_1: "Unduh file <code>Outride.ipa</code> dari <a href=\"./index.html#download\">bagian Download</a> di komputer Anda.",
+        i_m1_2: "Instal aplikasi <strong>Sideloadly</strong> di Windows atau Mac (pengguna Windows juga wajib menginstal <strong>iTunes</strong> dan <strong>iCloud</strong> versi non-Microsoft Store dari situs Apple).",
+        i_m1_3: "Hubungkan iPhone ke laptop menggunakan kabel USB lalu ketuk <strong>Percayai (Trust)</strong> di layar iPhone.",
+        i_m1_4: "Buka Sideloadly, tarik file <code>Outride.ipa</code> ke dalamnya, masukkan Apple ID Anda, lalu klik <strong>Start</strong> hingga muncul status <strong>Done</strong>.",
+        i_m2_t: "Metode B: SideStore (Refresh via Wi-Fi Tanpa Laptop)",
+        i_m2_1: "Jika <strong>SideStore</strong> sudah terpasang di iPhone Anda, unduh <code>Outride.ipa</code> melalui Safari (tersimpan di aplikasi <strong>Files</strong>).",
+        i_m2_2: "Pastikan VPN lokal pendukung (seperti <strong>StosVPN</strong> atau WireGuard) aktif dan iPhone terhubung ke Wi-Fi.",
+        i_m2_3: "Buka <strong>SideStore &rarr; My Apps</strong>, ketuk ikon <strong>+</strong>, lalu pilih file <code>Outride.ipa</code> untuk memasang.",
+        i_m2_4: "Sebelum masa berlaku sertifikat 7 hari habis, cukup buka SideStore dan tekan <strong>Refresh All</strong> langsung dari iPhone.",
+        i_m3_t: "Langkah Wajib di iPhone Setelah Instalasi",
+        i_m3_1: "<strong>Percayai Profil Developer:</strong> Buka <em>Settings &rarr; General &rarr; VPN &amp; Device Management</em>, ketuk Apple ID Anda pada bagian Developer App, lalu tekan <strong>Trust</strong>.",
+        i_m3_2: "<strong>Aktifkan Developer Mode (iOS 16+):</strong> Buka <em>Settings &rarr; Privacy &amp; Security &rarr; Developer Mode</em>, nyalakan, restart iPhone, lalu ketuk <strong>Turn On</strong> saat diminta.",
+        i_m3_3: "<strong>Berikan Izin Aplikasi:</strong> Buka Outride dan izinkan akses <strong>Lokasi (Always / While Using)</strong>, <strong>Mikrofon</strong>, serta <strong>Local Network</strong>.",
+        i_note: "<strong>Catatan Apple ID Gratis:</strong> Aplikasi yang dipasang dengan Apple ID gratis aktif selama <strong>7 hari</strong> dan dibatasi maksimal <strong>3 aplikasi sideload aktif</strong> per perangkat. Saat memperbarui/refresh (menimpa aplikasi tanpa menghapusnya), seluruh riwayat ride, data motor di Garage, dan pengaturan Anda tetap aman.",
+        cta_dl: "Menuju Bagian Download",
+        cta_wa: "Butuh Bantuan? Chat WhatsApp",
+        f_home: "Beranda",
+        footer_txt: "Outride &bull; &copy; 2026 Dicky Juadinata &bull; Dibuat untuk Komunitas Adventure &amp; Touring",
+        footer_legal: "Google Maps adalah merek dagang milik pemegang haknya."
+      }
+    };
+
+    let currentLang = localStorage.getItem("ml_lang") || "en";
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("ml_lang", lang);
+      document.documentElement.lang = lang;
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+      document.getElementById("btnId").classList.toggle("active", lang === "id");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang] && i18n[lang][key] !== undefined) {
+          el.innerHTML = i18n[lang][key];
+        }
+      });
+    }
+    setLang(currentLang);
+  </script>
+</body>
+</html>
