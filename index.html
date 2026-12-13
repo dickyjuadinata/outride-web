@@ -1164,10 +1164,14 @@
           })
         });
         const data = await res.json();
-        if (!res.ok || !data.payment_url) {
+        const payUrl = data.redirectUrl || data.payment_url;
+        if (!res.ok || !payUrl) {
           throw new Error(data.error || "Failed to create payment link");
         }
-        window.open(data.payment_url, "_blank");
+        const pop = window.open(payUrl, "_blank");
+        if (!pop) {
+          window.location.href = payUrl;
+        }
         closeCheckout();
       } catch (e) {
         errEl.textContent = e.message || "Payment error. Please try again.";
