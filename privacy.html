@@ -228,7 +228,7 @@
       </div>
       <ul>
         <li data-i18n="s2_li1"><strong>Location (Foreground &amp; Background GPS):</strong> Used for turn-by-turn navigation, ride recording, sharing live position on Group Radar while a session is active, and attaching GPS coordinates to Emergency SOS alerts. Outride does not track or sell your location for advertising.</li>
-        <li data-i18n="s2_li2"><strong>Microphone &amp; Audio:</strong> Used only when you actively join a Cloud Voice Room, Offline Mesh/UDP Intercom, or tap record to save a local Voice Clip (<code>.wav</code>) on your device.</li>
+        <li data-i18n="s2_li2"><strong>Microphone &amp; Audio:</strong> Used only when you actively join a Cloud Voice Room, Offline Mesh Intercom, or tap record to save a local Voice Clip (<code>.wav</code>) on your device.</li>
         <li data-i18n="s2_li3"><strong>Motion Sensors (Accelerometer &amp; Gyroscope):</strong> Processed locally on your device to detect potential crashes for the optional Auto Crash SOS countdown.</li>
         <li data-i18n="s2_li4"><strong>Photos / Camera:</strong> Accessed only when you select an avatar or attach a ride photo to a Feed post.</li>
       </ul>
@@ -241,8 +241,8 @@
       </div>
       <p data-i18n="s3_intro">Outride uses trusted infrastructure providers to deliver core features:</p>
       <ul>
-        <li data-i18n="s3_li1"><strong>Supabase:</strong> Authentication, encrypted database storage, and Row-Level Security (RLS) so private Direct Messages and rider profiles remain protected.</li>
-        <li data-i18n="s3_li2"><strong>LiveKit Cloud:</strong> Real-time WebRTC voice room audio routing (on-demand only when connected).</li>
+        <li data-i18n="s3_li1"><strong>Cloud Database &amp; Auth:</strong> Encrypted storage and strict access controls so private Direct Messages and rider profiles remain protected.</li>
+        <li data-i18n="s3_li2"><strong>Cloud Voice Infrastructure:</strong> On-demand real-time audio routing while connected to a Voice Room.</li>
         <li data-i18n="s3_li3"><strong>Midtrans:</strong> Secure processing of QRIS payments for Outride subscriptions. Outride never stores your card or bank credentials.</li>
       </ul>
     </div>
@@ -277,13 +277,13 @@
         s1_li3: "<strong>Community &amp; Messaging:</strong> Feed posts, ride GPX/telemetry summaries you choose to share, Team Chat messages, and private Direct Messages.",
         s2_title: "Device Permissions &amp; How They Are Used",
         s2_li1: "<strong>Location (Foreground &amp; Background GPS):</strong> Used for turn-by-turn navigation, ride recording, sharing live position on Group Radar while a session is active, and attaching GPS coordinates to Emergency SOS alerts. Outride does not track or sell your location for advertising.",
-        s2_li2: "<strong>Microphone &amp; Audio:</strong> Used only when you actively join a Cloud Voice Room, Offline Mesh/UDP Intercom, or tap record to save a local Voice Clip (<code>.wav</code>) on your device.",
+        s2_li2: "<strong>Microphone &amp; Audio:</strong> Used only when you actively join a Cloud Voice Room, Offline Mesh Intercom, or tap record to save a local Voice Clip (<code>.wav</code>) on your device.",
         s2_li3: "<strong>Motion Sensors (Accelerometer &amp; Gyroscope):</strong> Processed locally on your device to detect potential crashes for the optional Auto Crash SOS countdown.",
         s2_li4: "<strong>Photos / Camera:</strong> Accessed only when you select an avatar or attach a ride photo to a Feed post.",
         s3_title: "Third-Party Services &amp; Data Security",
         s3_intro: "Outride uses trusted infrastructure providers to deliver core features:",
-        s3_li1: "<strong>Supabase:</strong> Authentication, encrypted database storage, and Row-Level Security (RLS) so private Direct Messages and rider profiles remain protected.",
-        s3_li2: "<strong>LiveKit Cloud:</strong> Real-time WebRTC voice room audio routing (on-demand only when connected).",
+        s3_li1: "<strong>Cloud Database &amp; Auth:</strong> Encrypted storage and strict access controls so private Direct Messages and rider profiles remain protected.",
+        s3_li2: "<strong>Cloud Voice Infrastructure:</strong> On-demand real-time audio routing while connected to a Voice Room.",
         s3_li3: "<strong>Midtrans:</strong> Secure processing of QRIS payments for Outride subscriptions. Outride never stores your card or bank credentials.",
         s4_title: "Data Retention &amp; Deletion",
         s4_body: "You may clear local ride logs, saved places, and Voice Clips directly inside the app at any time. To request deletion of your registration lead, rider profile, or license records, contact us via WhatsApp at <a href=\"https://wa.me/6282167790888\" target=\"_blank\">+62 821-6779-0888</a>.",
@@ -301,13 +301,13 @@
         s1_li3: "<strong>Komunitas &amp; Pesan:</strong> Postingan Feed, ringkasan GPX/telemetri perjalanan yang Anda pilih untuk dibagikan, pesan Team Chat, serta Direct Message privat.",
         s2_title: "Izin Perangkat &amp; Penggunaannya",
         s2_li1: "<strong>Lokasi (GPS Latar Depan &amp; Belakang):</strong> Digunakan untuk navigasi belokan demi belokan, perekaman perjalanan, berbagi posisi langsung di Group Radar selama sesi aktif, serta melampirkan koordinat GPS pada peringatan SOS Darurat. Outride tidak melacak atau menjual data lokasi Anda untuk iklan.",
-        s2_li2: "<strong>Mikrofon &amp; Audio:</strong> Hanya digunakan saat Anda aktif bergabung ke Cloud Voice Room, Intercom Mesh/UDP Offline, atau menekan rekam untuk menyimpan Voice Clip (<code>.wav</code>) secara lokal di perangkat Anda.",
+        s2_li2: "<strong>Mikrofon &amp; Audio:</strong> Hanya digunakan saat Anda aktif bergabung ke Cloud Voice Room, Offline Mesh Intercom, atau menekan rekam untuk menyimpan Voice Clip (<code>.wav</code>) secara lokal di perangkat Anda.",
         s2_li3: "<strong>Sensor Gerak (Akselerometer &amp; Giroskop):</strong> Diproses secara lokal di perangkat Anda untuk mendeteksi potensi kecelakaan pada hitung mundur Auto Crash SOS opsional.",
         s2_li4: "<strong>Foto / Kamera:</strong> Hanya diakses saat Anda memilih foto profil atau melampirkan foto perjalanan ke postingan Feed.",
         s3_title: "Layanan Pihak Ketiga &amp; Keamanan Data",
         s3_intro: "Outride menggunakan penyedia infrastruktur tepercaya untuk menjalankan fitur utama:",
-        s3_li1: "<strong>Supabase:</strong> Autentikasi, penyimpanan basis data terenkripsi, dan Row-Level Security (RLS) agar Direct Message privat serta profil rider tetap terlindungi.",
-        s3_li2: "<strong>LiveKit Cloud:</strong> Penyaluran audio Voice Room WebRTC secara real-time (hanya aktif saat terhubung).",
+        s3_li1: "<strong>Basis Data &amp; Autentikasi Cloud:</strong> Penyimpanan terenkripsi dengan kontrol akses ketat agar Direct Message privat serta profil rider tetap terlindungi.",
+        s3_li2: "<strong>Infrastruktur Cloud Voice:</strong> Penyaluran audio Voice Room secara real-time (hanya aktif saat Anda terhubung).",
         s3_li3: "<strong>Midtrans:</strong> Pemrosesan pembayaran QRIS yang aman untuk langganan Outride. Outride tidak pernah menyimpan data kartu atau kredensial bank Anda.",
         s4_title: "Penyimpanan &amp; Penghapusan Data",
         s4_body: "Anda dapat menghapus riwayat perjalanan lokal, lokasi tersimpan, dan Voice Clips langsung dari dalam aplikasi kapan saja. Untuk meminta penghapusan data pendaftaran, profil rider, atau catatan lisensi, hubungi kami melalui WhatsApp di <a href=\"https://wa.me/6282167790888\" target=\"_blank\">+62 821-6779-0888</a>.",
