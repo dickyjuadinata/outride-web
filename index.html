@@ -357,7 +357,7 @@
       color: var(--titanium-dim);
     }
 
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .price-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; }
     .price-card.featured { border-color: var(--amber); box-shadow: 0 0 0 1px rgba(245,158,11,0.35), 0 12px 30px rgba(0,0,0,0.35); }
     .pop-pill {
@@ -366,6 +366,32 @@
     }
     .price-val { font-size: 24px; font-weight: 900; color: var(--text); margin: 6px 0 2px; }
     .price-alt { font-size: 12px; color: var(--amber); font-weight: 700; margin-bottom: 12px; }
+    .plan-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+    .btn-plan {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: #1A1F2B; color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-plan:hover { border-color: var(--amber); background: #222836; }
+    .btn-plan-primary {
+      background: linear-gradient(135deg, var(--amber), var(--copper));
+      color: #111318; border: none; font-weight: 800;
+    }
+    .btn-plan-primary:hover { filter: brightness(1.06); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(6, 8, 12, 0.78); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 999;
+    }
+    .modal-backdrop.hidden { display: none; }
+    .modal-box {
+      width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.6); position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; background: transparent; border: none;
+      color: var(--titanium-dim); font-size: 20px; cursor: pointer; line-height: 1; padding: 4px 8px;
+    }
     .faq-item { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); margin-bottom: 10px; overflow: hidden; }
     .faq-item summary { padding: 15px 18px; font-weight: 700; font-size: 14.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
     .faq-item summary::-webkit-details-marker { display: none; }
@@ -375,7 +401,7 @@
     .terms-box { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 22px 24px; font-size: 13.5px; color: var(--titanium-dim); line-height: 1.65; }
     .terms-box h4 { color: var(--text); margin: 14px 0 4px; font-size: 14px; }
     .terms-box h4:first-child { margin-top: 0; }
-    @media (max-width: 1040px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 960px) { .grid-4 { grid-template-columns: 1fr; } }
     @media (max-width: 860px) {
       .grid-4 { grid-template-columns: 1fr; }
       .hero-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
@@ -569,55 +595,50 @@
         <div class="sec-head">
           <div class="kicker" data-i18n="pr_kicker">Flexible Plans</div>
           <h2 data-i18n="pr_title">Packages Built for Every Rider</h2>
-          <p data-i18n="pr_sub">Start with a 30-Day Full Trial (120 min Cloud Voice included). After trial, choose the plan that matches your riding style.</p>
+          <p data-i18n="pr_sub">Start with a 30-Day Pro Nav &amp; Offline Mesh Trial (30 min Cloud Voice included). After trial, choose the plan that matches your riding style.</p>
         </div>
         <div class="card" style="margin-bottom:18px; border-color:rgba(34,197,94,0.45); background:linear-gradient(135deg, rgba(34,197,94,0.10), rgba(245,158,11,0.06)); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
           <div style="flex:1; min-width:260px;">
             <span class="badge" style="background:rgba(34,197,94,0.18); color:#4ADE80; margin-bottom:8px;" data-i18n="tr_badge">TRY RISK-FREE &bull; RP 0</span>
             <h3 style="margin:4px 0 6px;" data-i18n="tr_title">Outride 30-Day Free Trial</h3>
-            <p style="margin:0; font-size:13.5px; color:var(--titanium-dim);" data-i18n="tr_desc">Experience full Route Planner, Rally Roadbook, Offline Maps, Auto Crash SOS, Offline Mesh, plus a Cloud Voice trial quota for 30 days. After 30 days, continue in Basic Mode (Ride Recording, Route Search &amp; Save, Share Posters, Basic Stats, Feed &amp; Rank) or upgrade starting from Rp 10k/mo.</p>
+            <p style="margin:0; font-size:13.5px; color:var(--titanium-dim);" data-i18n="tr_desc">Experience full Route Planner, Rally Roadbook, Offline Maps, Auto Crash SOS, Offline Mesh, plus 30 min Cloud Voice trial quota for 30 days. After 30 days, continue in Basic Mode (Ride Recording, Route Search &amp; Save, Share Posters, Basic Stats, Feed &amp; Rank) or upgrade starting from Rp 10k/mo.</p>
           </div>
           <a href="#download" class="btn-gold" style="white-space:nowrap;" data-i18n="tr_cta">Start 30-Day Free Trial &rarr;</a>
         </div>
         <div class="grid-4">
           <div class="card price-card">
             <div>
-              <h3 data-i18n="p1_name">Outride Rider</h3>
+              <h3 data-i18n="p1_name">Outride Plus</h3>
               <div class="price-val">Rp 10.000<span style="font-size:12px;font-weight:500;color:var(--titanium-dim);">/bln</span></div>
-              <div class="price-alt" data-i18n="p1_alt">or Rp 99.000 / year</div>
+              <div class="price-alt" data-i18n="p1_alt">or Rp 99.000 / year (Save 18%)</div>
               <ul>
                 <li data-i18n="p1_1">Full Route Planner, GPX &amp; Offline Map</li>
                 <li data-i18n="p1_2">Rally Roadbook, 3D Replay &amp; Poster</li>
                 <li data-i18n="p1_3">Auto Crash Detection &amp; SOS Alert</li>
-                <li data-i18n="p1_4"><strong>Offline Mesh Intercom</strong> (No Cloud Voice)</li>
+                <li data-i18n="p1_4"><strong>Offline Mesh Intercom</strong> (0 min Cloud Voice)</li>
               </ul>
+            </div>
+            <div class="plan-actions">
+              <button type="button" class="btn-plan" onclick="openCheckout('PLUS_MONTHLY')" data-i18n="btn_plus_mo">Buy Monthly &bull; Rp 10.000</button>
+              <button type="button" class="btn-plan" onclick="openCheckout('PLUS_ANNUAL')" data-i18n="btn_plus_yr">Buy Annual &bull; Rp 99.000</button>
             </div>
           </div>
           <div class="card price-card featured">
             <span class="pop-pill" data-i18n="pr_pop">MOST POPULAR</span>
             <div>
               <h3 data-i18n="p2_name">Outride Pro</h3>
-              <div class="price-val">Rp 25.000<span style="font-size:12px;font-weight:500;color:var(--titanium-dim);">/bln</span></div>
-              <div class="price-alt" data-i18n="p2_alt">or Rp 199.000 / year (Save 34%)</div>
+              <div class="price-val">Rp 29.000<span style="font-size:12px;font-weight:500;color:var(--titanium-dim);">/bln</span></div>
+              <div class="price-alt" data-i18n="p2_alt">or Rp 249.000 / year (Save 28%)</div>
               <ul>
-                <li data-i18n="p2_1">Everything in <strong>Outride Rider</strong></li>
-                <li data-i18n="p2_2"><strong>300 min/month</strong> Cloud Voice Intercom</li>
-                <li data-i18n="p2_3">Auto-fallback to Offline Mesh</li>
-                <li data-i18n="p2_4">Smart idle guard to protect voice quota</li>
+                <li data-i18n="p2_1">Everything in <strong>Outride Plus</strong></li>
+                <li data-i18n="p2_2"><strong>25-Rider Room Host Controls</strong></li>
+                <li data-i18n="p2_3">Up to <strong>300 min/mo</strong> Cloud Voice supplement (while server quota lasts)</li>
+                <li data-i18n="p2_4">Priority server quota + Auto Offline Mesh fallback</li>
               </ul>
             </div>
-          </div>
-          <div class="card price-card">
-            <div>
-              <h3 data-i18n="p3_name">Outride Captain</h3>
-              <div class="price-val">Rp 49.000<span style="font-size:12px;font-weight:500;color:var(--titanium-dim);">/bln</span></div>
-              <div class="price-alt" data-i18n="p3_alt">or Rp 399.000 / year (Save 32%)</div>
-              <ul>
-                <li data-i18n="p3_1">Everything in <strong>Outride Pro</strong></li>
-                <li data-i18n="p3_2"><strong>3,600 Min/Mo</strong> Cloud Voice (FUP)</li>
-                <li data-i18n="p3_3">Priority Voice Server &amp; Max Room</li>
-                <li data-i18n="p3_4">Ideal for Road Captains &amp; Clubs</li>
-              </ul>
+            <div class="plan-actions">
+              <button type="button" class="btn-plan btn-plan-primary" onclick="openCheckout('PRO_MONTHLY')" data-i18n="btn_pro_mo">Buy Monthly via QRIS &bull; Rp 29.000</button>
+              <button type="button" class="btn-plan" onclick="openCheckout('PRO_ANNUAL')" data-i18n="btn_pro_yr">Buy Annual via QRIS &bull; Rp 249.000</button>
             </div>
           </div>
           <div class="card price-card">
@@ -627,10 +648,13 @@
               <div class="price-alt" data-i18n="p4_alt">One-time 7-day weekend pass</div>
               <ul>
                 <li data-i18n="p4_1">Full Pro Navigation, Rally &amp; SOS</li>
-                <li data-i18n="p4_2"><strong>120 minutes</strong> Cloud Voice Intercom</li>
+                <li data-i18n="p4_2">Up to <strong>120 min</strong> Cloud Voice supplement (while server quota lasts)</li>
                 <li data-i18n="p4_3">Instant QRIS activation</li>
                 <li data-i18n="p4_4">No monthly commitment</li>
               </ul>
+            </div>
+            <div class="plan-actions">
+              <button type="button" class="btn-plan" onclick="openCheckout('TOURING_PASS')" data-i18n="btn_pass">Buy 7-Day Pass via QRIS &bull; Rp 12.000</button>
             </div>
           </div>
         </div>
@@ -654,8 +678,8 @@
           <div class="faq-body" data-i18n="a2">Every new device gets a 30-Day Free Trial with full Pro navigation, SOS, Rally Roadbook, and a Cloud Voice trial quota—no upfront payment required. After 30 days, you can still record rides, search and save routes, share Ride Posters, view basic stats, and interact on Feed &amp; Rank in Basic Mode, or upgrade anytime via QRIS.</div>
         </details>
         <details class="faq-item">
-          <summary data-i18n="q3">Which plan is right for me: Rider, Pro, Captain, or Touring Pass?</summary>
-          <div class="faq-body" data-i18n="a3">Choose <strong>Outride Rider</strong> if you ride solo or use Offline Mesh without Cloud Voice. Choose <strong>Outride Pro</strong> for regular group rides with 300 min/month Cloud Voice, <strong>Outride Captain</strong> for up to 3,600 min/month (60 hours) Cloud Voice on multi-day tours, or <strong>Touring Pass</strong> for a one-time 7-day weekend trip.</div>
+          <summary data-i18n="q3">Which plan is right for me: Plus, Pro, or Touring Pass?</summary>
+          <div class="faq-body" data-i18n="a3">Choose <strong>Outride Plus</strong> if you ride solo or use Offline Mesh without Cloud Voice. Choose <strong>Outride Pro</strong> for regular group rides with 25-rider Room Host Controls and up to 300 min/month Cloud Voice supplement (while server quota lasts), or <strong>Touring Pass</strong> for a one-time 7-day weekend trip.</div>
         </details>
         <details class="faq-item">
           <summary data-i18n="q4">Can Android and iPhone riders join the same group and Voice Room?</summary>
@@ -678,39 +702,24 @@
         <div class="sec-head" style="text-align: center;">
           <div class="kicker" data-i18n="dl_kicker">Get Started</div>
           <h2 data-i18n="dl_title">Download Outride</h2>
-          <p style="margin: 0 auto;" data-i18n="dl_sub">Register once to unlock both Android APK and iOS Beta (.ipa) download links.</p>
+          <p style="margin: 0 auto;" data-i18n="dl_sub">Direct download for Android APK and iOS Beta (.ipa). No pre-registration required.</p>
         </div>
 
         <div class="download-wrap">
-          <div id="formSection">
-            <label for="leadName" data-i18n="lbl_name">Full Name</label>
-            <input id="leadName" type="text" placeholder="e.g. Budi Santoso" />
-            <label for="leadWa" data-i18n="lbl_wa">WhatsApp Number</label>
-            <input id="leadWa" type="tel" placeholder="e.g. 081234567890" />
-            <label for="leadEmail" data-i18n="lbl_email">Email Address</label>
-            <input id="leadEmail" type="email" placeholder="e.g. budi@email.com" />
-            <input id="leadWebsite" type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" />
-            <button id="submitBtn" class="btn-full btn-gold" onclick="submitLead()" data-i18n="btn_unlock">Unlock Download Links</button>
-            <div id="formErr" class="err"></div>
-          </div>
-
-          <div id="downloadSection" class="hidden">
+          <div id="downloadSection">
             <div style="padding: 12px 14px; border-radius: 12px; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.4); font-size: 13.5px; margin-bottom: 12px;">
-              <span data-i18n="dl_welcome">Welcome aboard,</span> <strong id="greetName">Rider</strong>! <span data-i18n="dl_choose">Choose your platform below:</span>
+              <strong data-i18n="dl_ready">Ready to Ride!</strong> <span data-i18n="dl_choose">Choose your platform below:</span>
             </div>
-            <a id="androidLink" onclick="scheduleAutoReset()" class="btn-full btn-android" href="./Outride.apk" target="_blank" data-i18n="btn_apk">
+            <a id="androidLink" class="btn-full btn-android" href="./Outride.apk" target="_blank" data-i18n="btn_apk">
               Download Android (.apk)
             </a>
-            <a id="iosLink" onclick="scheduleAutoReset()" class="btn-full btn-ios" href="./Outride.ipa" target="_blank" data-i18n="btn_ios">
+            <a id="iosLink" class="btn-full btn-ios" href="./Outride.ipa" target="_blank" data-i18n="btn_ios">
               Download iOS Beta (.ipa)
             </a>
             <a class="btn-full btn-wa" href="https://wa.me/6282167790888?text=Hi%20Outride%2C%20I%20need%20help%20with%20installation%20or%20licensing." target="_blank" data-i18n="btn_wa">
               Need Help? Chat on WhatsApp
             </a>
-            <button type="button" onclick="resetLead()" style="background:none;border:none;color:var(--titanium-dim);font-size:12px;text-decoration:underline;cursor:pointer;margin-top:12px;width:100%;" data-i18n="btn_reset">
-              Use different contact / Register again
-            </button>
-            <div style="margin-top: 10px; text-align: center;">
+            <div style="margin-top: 12px; text-align: center;">
               <a href="./install-guide.html" style="color: var(--amber); font-size: 12.5px; font-weight: 600; text-decoration: underline;" data-i18n="dl_guide_link">View Step-by-Step Android &amp; iOS Install Guide &rarr;</a>
             </div>
             <p class="note" data-i18n="dl_note">
@@ -720,6 +729,29 @@
         </div>
       </div>
     </section>
+
+    <!-- QRIS CHECKOUT MODAL -->
+    <div id="checkoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="chkTitle">
+      <div class="modal-box">
+        <button type="button" class="modal-close" onclick="closeCheckout()" aria-label="Close">&times;</button>
+        <div class="kicker" style="margin-bottom:4px;" data-i18n="chk_kicker">Instant QRIS Checkout</div>
+        <h3 id="chkTitle" style="margin:0 0 4px; font-size:19px;">Outride Pro</h3>
+        <div id="chkPrice" style="color:var(--amber); font-weight:800; font-size:14px; margin-bottom:14px;">Rp 29.000</div>
+
+        <label for="chkDeviceId" data-i18n="chk_dev_lbl">Your Outride Device ID</label>
+        <input id="chkDeviceId" type="text" placeholder="e.g. ML-XXXX-XXXX" oninput="this.value=this.value.toUpperCase()" />
+        <div style="font-size:11.5px; color:var(--titanium-dim); margin-top:4px;" data-i18n="chk_dev_hint">Open Outride &rarr; Settings &rarr; License to copy your Device ID.</div>
+
+        <label for="chkName" data-i18n="chk_name_lbl">Rider Name</label>
+        <input id="chkName" type="text" placeholder="e.g. Budi Santoso" />
+
+        <label for="chkEmail" data-i18n="chk_email_lbl">Email (Optional, for receipt)</label>
+        <input id="chkEmail" type="email" placeholder="e.g. budi@email.com" />
+
+        <div id="chkErr" class="err"></div>
+        <button type="button" id="chkPayBtn" class="btn-full btn-gold" onclick="submitCheckout()" data-i18n="chk_pay_btn">Pay via QRIS / Midtrans &rarr;</button>
+      </div>
+    </div>
   </main>
 
   <footer>
@@ -819,16 +851,16 @@
         f6_3: "Protected device license &amp; seamless updates",
         inst_kicker: "Installation Guide",
         inst_title: "How to Download &amp; Install",
-        inst_sub: "Complete the registration form at the bottom to unlock the latest Android and iOS builds.",
+        inst_sub: "Download the latest Android or iOS build directly below and activate inside the app.",
         inst_a_t: "Android (.apk)",
-        inst_a_1: "Fill out your Name, WhatsApp, and Email in the Download section below.",
-        inst_a_2: "Tap <strong>Download Android (.apk)</strong> to fetch the latest release package.",
-        inst_a_3: "Open the downloaded APK and allow <em>&ldquo;Install unknown apps&rdquo;</em> when prompted.",
-        inst_a_4: "Launch Outride and enter the <strong>exact Name, WhatsApp &amp; Email</strong> you registered here to activate your rider account (1 device).",
+        inst_a_1: "Go to the Download section below and tap <strong>Download Android (.apk)</strong>.",
+        inst_a_2: "Open the downloaded APK file on your Android device.",
+        inst_a_3: "Allow <em>&ldquo;Install unknown apps&rdquo;</em> when prompted by Android.",
+        inst_a_4: "Launch Outride, set your Rider Profile, and enjoy your 30-Day Free Trial (1 device).",
         inst_i_t: "iPhone / iOS (Beta .ipa)",
-        inst_i_1: "Submit the Download form below and tap <strong>Download iOS Beta (.ipa)</strong>.",
+        inst_i_1: "Go to the Download section below and tap <strong>Download iOS Beta (.ipa)</strong>.",
         inst_i_2: "Install the <code>.ipa</code> file on your iPhone using <strong>SideStore</strong> or <strong>Sideloadly</strong>.",
-        inst_i_3: "Trust the developer profile if prompted, then open Outride and sign in.",
+        inst_i_3: "Trust the developer profile if prompted, then open Outride and complete your profile.",
         inst_i_4: "Grant Microphone, Location (Always/While Using), and Local Network permissions for full VOX &amp; Radar support.",
         inst_a_more: "Read Full Android Guide &rarr;",
         inst_i_more: "Read Full iOS (.ipa) Guide &rarr;",
@@ -847,45 +879,44 @@
         nav_terms: "Terms",
         pr_kicker: "Flexible Plans",
         pr_title: "Packages Built for Every Rider",
-        pr_sub: "Start with a 30-Day Full Trial (120 min Cloud Voice included). After trial, choose the plan that matches your riding style.",
+        pr_sub: "Start with a 30-Day Pro Nav &amp; Offline Mesh Trial (30 min Cloud Voice included). After trial, choose the plan that matches your riding style.",
         tr_badge: "TRY RISK-FREE &bull; RP 0",
         tr_title: "Outride 30-Day Free Trial",
-        tr_desc: "Experience full Route Planner, Rally Roadbook, Offline Maps, Auto Crash SOS, Offline Mesh, plus a Cloud Voice trial quota for 30 days. After 30 days, continue in Basic Mode (Ride Recording, Route Search &amp; Save, Share Posters, Basic Stats, Feed &amp; Rank) or upgrade starting from Rp 10k/mo.",
+        tr_desc: "Experience full Route Planner, Rally Roadbook, Offline Maps, Auto Crash SOS, Offline Mesh, plus 30 min Cloud Voice trial quota for 30 days. After 30 days, continue in Basic Mode (Ride Recording, Route Search &amp; Save, Share Posters, Basic Stats, Feed &amp; Rank) or upgrade starting from Rp 10k/mo.",
         tr_cta: "Start 30-Day Free Trial &rarr;",
         pr_pop: "MOST POPULAR",
-        p1_name: "Outride Rider",
-        p1_alt: "or Rp 99.000 / year",
+        p1_name: "Outride Plus",
+        p1_alt: "or Rp 99.000 / year (Save 18%)",
         p1_1: "Full Route Planner, GPX &amp; Offline Map",
         p1_2: "Rally Roadbook, 3D Replay &amp; Poster",
         p1_3: "Auto Crash Detection &amp; SOS Alert",
-        p1_4: "<strong>Offline Mesh Intercom</strong> (No Cloud Voice)",
+        p1_4: "<strong>Offline Mesh Intercom</strong> (0 min Cloud Voice)",
+        btn_plus_mo: "Buy Monthly &bull; Rp 10.000",
+        btn_plus_yr: "Buy Annual &bull; Rp 99.000",
         p2_name: "Outride Pro",
-        p2_alt: "or Rp 199.000 / year (Save 34%)",
-        p2_1: "Everything in <strong>Outride Rider</strong>",
-        p2_2: "<strong>300 min/month</strong> Cloud Voice Intercom",
-        p2_3: "Auto-fallback to Offline Mesh",
-        p2_4: "Smart idle guard to protect voice quota",
-        p3_name: "Outride Captain",
-        p3_alt: "or Rp 399.000 / year (Save 32%)",
-        p3_1: "Everything in <strong>Outride Pro</strong>",
-        p3_2: "<strong>3,600 Min/Mo</strong> Cloud Voice (FUP)",
-        p3_3: "Priority Voice Server &amp; Max Room",
-        p3_4: "Ideal for Road Captains &amp; Clubs",
+        p2_alt: "or Rp 249.000 / year (Save 28%)",
+        p2_1: "Everything in <strong>Outride Plus</strong>",
+        p2_2: "<strong>25-Rider Room Host Controls</strong>",
+        p2_3: "Up to <strong>300 min/mo</strong> Cloud Voice supplement (while server quota lasts)",
+        p2_4: "Priority server quota + Auto Offline Mesh fallback",
+        btn_pro_mo: "Buy Monthly via QRIS &bull; Rp 29.000",
+        btn_pro_yr: "Buy Annual via QRIS &bull; Rp 249.000",
         p4_name: "Touring Pass",
         p4_alt: "One-time 7-day weekend pass",
         p4_1: "Full Pro Navigation, Rally &amp; SOS",
-        p4_2: "<strong>120 minutes</strong> Cloud Voice Intercom",
+        p4_2: "Up to <strong>120 min</strong> Cloud Voice supplement (while server quota lasts)",
         p4_3: "Instant QRIS activation",
         p4_4: "No monthly commitment",
+        btn_pass: "Buy 7-Day Pass via QRIS &bull; Rp 12.000",
         faq_kicker: "FAQ",
         faq_title: "Frequently Asked Questions",
         faq_sub: "Everything riders ask before hitting the road with Outride.",
         q1: "Do I need cellular signal to use Outride on remote trails?",
         a1: "No. Ride recording, GPS telemetry, saved routes, and Offline Maps work without internet. For group communication in dead zones, Outride switches to Offline Mesh Intercom for short-range rider-to-rider voice, then reconnects to Cloud Voice once signal returns.",
         q2: "How does the 30-Day Free Trial work, and what happens after it ends?",
-        a2: "Every new device gets a 30-Day Free Trial with full Pro navigation, SOS, Rally Roadbook, and a Cloud Voice trial quota&mdash;no upfront payment required. After 30 days, you can still record rides, search and save routes, share Ride Posters, view basic stats, and interact on Feed &amp; Rank in Basic Mode, or upgrade anytime via QRIS.",
-        q3: "Which plan is right for me: Rider, Pro, Captain, or Touring Pass?",
-        a3: "Choose <strong>Outride Rider</strong> if you ride solo or use Offline Mesh without Cloud Voice. Choose <strong>Outride Pro</strong> for regular group rides with 300 min/month Cloud Voice, <strong>Outride Captain</strong> for up to 3,600 min/month (60 hours) Cloud Voice on multi-day tours, or <strong>Touring Pass</strong> for a one-time 7-day weekend trip.",
+        a2: "Every new device gets a 30-Day Free Trial with full Pro navigation, SOS, Rally Roadbook, Offline Mesh, and 30 min Cloud Voice trial quota&mdash;no upfront payment required. After 30 days, you can still record rides, search and save routes, share Ride Posters, view basic stats, and interact on Feed &amp; Rank in Basic Mode, or upgrade anytime via QRIS.",
+        q3: "Which plan is right for me: Plus, Pro, or Touring Pass?",
+        a3: "Choose <strong>Outride Plus</strong> if you ride solo or use Offline Mesh without Cloud Voice. Choose <strong>Outride Pro</strong> for regular group rides with 25-rider Room Host Controls and up to 300 min/month Cloud Voice supplement (while server quota lasts), or <strong>Touring Pass</strong> for a one-time 7-day weekend trip.",
         q4: "Can Android and iPhone riders join the same group and Voice Room?",
         a4: "Yes. Cloud Voice Rooms, Live Team Radar, Group Chat, and Community Feed work seamlessly across both Android and iOS devices using the same Room Name and PIN.",
         q5: "How does Auto Crash SOS protect me?",
@@ -896,23 +927,23 @@
         guide_p: "Step-by-step riding tutorials, safety setup, and offline troubleshooting are built directly into <strong>Settings &rarr; Help</strong> once your app is activated.",
         dl_kicker: "Get Started",
         dl_title: "Download Outride",
-        dl_sub: "Register once to unlock both Android APK and iOS Beta (.ipa) download links.",
-        lbl_name: "Full Name",
-        lbl_wa: "WhatsApp Number",
-        lbl_email: "Email Address",
-        btn_unlock: "Unlock Download Links",
-        dl_welcome: "Welcome aboard,",
+        dl_sub: "Direct download for Android APK and iOS Beta (.ipa). No pre-registration required.",
+        dl_ready: "Ready to Ride!",
         dl_choose: "Choose your platform below:",
         btn_apk: "Download Android (.apk)",
         btn_ios: "Download iOS Beta (.ipa)",
         dl_guide_link: "View Step-by-Step Android &amp; iOS Install Guide &rarr;",
         btn_wa: "Need Help? Chat on WhatsApp",
         dl_note: "Instant access to Intercom, Route Planner, Ride Tracker &amp; Community Feed.",
+        chk_kicker: "Instant QRIS Checkout",
+        chk_dev_lbl: "Your Outride Device ID",
+        chk_dev_hint: "Open Outride &rarr; Settings &rarr; License to copy your Device ID.",
+        chk_name_lbl: "Rider Name",
+        chk_email_lbl: "Email (Optional, for receipt)",
+        chk_pay_btn: "Pay via QRIS / Midtrans &rarr;",
         footer_txt: "Outride &bull; &copy; 2026 Dicky Juadinata &bull; Built for Adventure &amp; Touring Riders",
         footer_legal: "Google Maps is a trademark of its respective owner.",
-        err_invalid: "Please enter a valid Name, WhatsApp number, and Email address.",
-        btn_reset: "Use different contact / Register again",
-        saving: "Saving..."
+        saving: "Creating payment link..."
       },
       id: {
         nav_features: "Fitur",
@@ -965,16 +996,16 @@
         f6_3: "Lisensi aman per perangkat &amp; pembaruan mudah",
         inst_kicker: "Panduan Instalasi",
         inst_title: "Cara Download &amp; Instal",
-        inst_sub: "Isi form registrasi di bawah untuk membuka tautan instalasi Android dan iOS terbaru.",
+        inst_sub: "Unduh file instalasi Android atau iOS terbaru langsung di bawah dan aktifkan di dalam aplikasi.",
         inst_a_t: "Android (.apk)",
-        inst_a_1: "Isi Nama Lengkap, Nomor WhatsApp, dan Email di bagian Download di bawah.",
-        inst_a_2: "Ketuk <strong>Download Android (.apk)</strong> untuk mengunduh file instalasi.",
-        inst_a_3: "Buka file APK dan izinkan <em>&ldquo;Instal aplikasi tidak dikenal&rdquo;</em> saat diminta.",
-        inst_a_4: "Buka Outride lalu masukkan <strong>Nama, WhatsApp &amp; Email yang sama</strong> dengan form ini untuk mengaktifkan akun rider Anda (1 ponsel).",
+        inst_a_1: "Buka bagian Download di bawah lalu ketuk <strong>Download Android (.apk)</strong>.",
+        inst_a_2: "Buka file APK yang sudah terunduh di perangkat Android Anda.",
+        inst_a_3: "Izinkan <em>&ldquo;Instal aplikasi tidak dikenal&rdquo;</em> saat diminta oleh Android.",
+        inst_a_4: "Buka Outride, lengkapi Profil Rider Anda, dan langsung nikmati Trial Gratis 30 Hari (1 perangkat).",
         inst_i_t: "iPhone / iOS (Beta .ipa)",
-        inst_i_1: "Isi form Download di bawah lalu ketuk <strong>Download Beta iOS (.ipa)</strong>.",
+        inst_i_1: "Buka bagian Download di bawah lalu ketuk <strong>Download Beta iOS (.ipa)</strong>.",
         inst_i_2: "Instal file <code>.ipa</code> di iPhone Anda menggunakan <strong>SideStore</strong> atau <strong>Sideloadly</strong>.",
-        inst_i_3: "Percayai profil developer jika diminta, lalu buka Outride dan masuk.",
+        inst_i_3: "Percayai profil developer jika diminta, lalu buka Outride dan lengkapi profil Anda.",
         inst_i_4: "Berikan izin Mikrofon, Lokasi (Selalu/Saat Digunakan), dan Jaringan Lokal agar VOX &amp; Radar berjalan penuh.",
         inst_a_more: "Baca Panduan Lengkap Android &rarr;",
         inst_i_more: "Baca Panduan Lengkap iOS (.ipa) &rarr;",
@@ -993,45 +1024,44 @@
         nav_terms: "Syarat &amp; Ketentuan",
         pr_kicker: "Paket Fleksibel",
         pr_title: "Paket Sesuai Gaya Touring Anda",
-        pr_sub: "Mulai dengan Trial Penuh 30 Hari (termasuk 120 menit Cloud Voice). Setelah Trial, pilih paket yang paling pas dengan kebutuhan Anda.",
+        pr_sub: "Mulai dengan Trial Navigasi Pro &amp; Offline Mesh 30 Hari (termasuk 30 menit Cloud Voice). Setelah Trial, pilih paket yang paling pas dengan kebutuhan Anda.",
         tr_badge: "COBA TANPA RISIKO &bull; RP 0",
         tr_title: "Trial Gratis Outride 30 Hari",
-        tr_desc: "Nikmati penuh Route Planner, Rally Roadbook, Peta Offline, Auto Crash SOS, Offline Mesh, plus kuota uji coba Cloud Voice selama 30 hari. Setelah 30 hari, Anda tetap bisa memakai Basic Mode (Rekam Perjalanan, Cari &amp; Simpan Rute, Share Poster, Statistik Dasar, Feed &amp; Rank) atau upgrade mulai Rp 10rb/bln.",
+        tr_desc: "Nikmati penuh Route Planner, Rally Roadbook, Peta Offline, Auto Crash SOS, Offline Mesh, plus kuota uji coba 30 menit Cloud Voice selama 30 hari. Setelah 30 hari, Anda tetap bisa memakai Basic Mode (Rekam Perjalanan, Cari &amp; Simpan Rute, Share Poster, Statistik Dasar, Feed &amp; Rank) atau upgrade mulai Rp 10rb/bln.",
         tr_cta: "Mulai Trial Gratis 30 Hari &rarr;",
         pr_pop: "PALING POPULER",
-        p1_name: "Outride Rider",
-        p1_alt: "atau Rp 99.000 / tahun",
+        p1_name: "Outride Plus",
+        p1_alt: "atau Rp 99.000 / tahun (Hemat 18%)",
         p1_1: "Route Planner, GPX &amp; Peta Offline Penuh",
         p1_2: "Rally Roadbook, Replay 3D &amp; Story Poster",
         p1_3: "Auto Crash Detection &amp; SOS Darurat",
-        p1_4: "<strong>Offline Mesh Intercom</strong> (Tanpa Cloud Voice)",
+        p1_4: "<strong>Offline Mesh Intercom</strong> (0 menit Cloud Voice)",
+        btn_plus_mo: "Beli Bulanan &bull; Rp 10.000",
+        btn_plus_yr: "Beli Tahunan &bull; Rp 99.000",
         p2_name: "Outride Pro",
-        p2_alt: "atau Rp 199.000 / tahun (Hemat 34%)",
-        p2_1: "Semua fitur <strong>Outride Rider</strong>",
-        p2_2: "<strong>300 menit/bulan</strong> Cloud Voice Intercom",
-        p2_3: "Otomatis beralih ke Offline Mesh",
-        p2_4: "Proteksi idle otomatis menjaga kuota",
-        p3_name: "Outride Captain",
-        p3_alt: "atau Rp 399.000 / tahun (Hemat 32%)",
-        p3_1: "Semua fitur <strong>Outride Pro</strong>",
-        p3_2: "<strong>3.600 Menit/Bln</strong> Cloud Voice (FUP)",
-        p3_3: "Server Prioritas &amp; Kapasitas Room Maksimal",
-        p3_4: "Ideal untuk Road Captain &amp; Klub Motor",
+        p2_alt: "atau Rp 249.000 / tahun (Hemat 28%)",
+        p2_1: "Semua fitur <strong>Outride Plus</strong>",
+        p2_2: "<strong>Kontrol Host Room hingga 25 Rider</strong>",
+        p2_3: "Suplemen Cloud Voice hingga <strong>300 mnt/bln</strong> (selagi kuota server tersedia)",
+        p2_4: "Prioritas kuota server + Otomatis beralih ke Offline Mesh",
+        btn_pro_mo: "Beli Bulanan via QRIS &bull; Rp 29.000",
+        btn_pro_yr: "Beli Tahunan via QRIS &bull; Rp 249.000",
         p4_name: "Touring Pass",
         p4_alt: "Pass sekali bayar 7 hari",
         p4_1: "Navigasi Pro, Rally Roadbook &amp; SOS Penuh",
-        p4_2: "<strong>120 menit</strong> Cloud Voice Intercom",
+        p4_2: "Suplemen Cloud Voice hingga <strong>120 menit</strong> (selagi kuota server tersedia)",
         p4_3: "Aktivasi instan QRIS",
         p4_4: "Tanpa langganan bulanan",
+        btn_pass: "Beli Pass 7 Hari via QRIS &bull; Rp 12.000",
         faq_kicker: "FAQ",
         faq_title: "Pertanyaan yang Sering Diajukan",
         faq_sub: "Semua hal yang sering ditanyakan rider sebelum berangkat touring bersama Outride.",
         q1: "Apakah Outride tetap bisa dipakai di jalur tanpa sinyal internet?",
         a1: "Bisa. Perekaman perjalanan, telemetri GPS, rute tersimpan, dan Peta Offline tetap berjalan tanpa internet. Untuk komunikasi rombongan di area blank spot, Outride otomatis beralih ke Offline Mesh Intercom jarak dekat antar motor, lalu tersambung kembali ke Cloud Voice saat sinyal pulih.",
         q2: "Bagaimana cara kerja Gratis Trial 30 Hari, dan apa yang terjadi setelahnya?",
-        a2: "Setiap perangkat baru otomatis mendapat Trial 30 Hari dengan akses penuh navigasi Pro, SOS, Rally Roadbook, dan kuota uji coba Cloud Voice tanpa biaya di muka. Setelah 30 hari, Anda tetap bisa merekam perjalanan, mencari &amp; menyimpan rute, membagikan Share Poster, melihat statistik dasar, serta aktif di Feed &amp; Rank pada Basic Mode, atau upgrade kapan saja via QRIS.",
-        q3: "Paket mana yang paling cocok untuk saya: Rider, Pro, Captain, atau Touring Pass?",
-        a3: "Pilih <strong>Outride Rider</strong> jika sering solo touring atau cukup memakai Offline Mesh tanpa Cloud Voice. Pilih <strong>Outride Pro</strong> untuk touring rutin bersama rombongan (300 menit/bulan Cloud Voice), <strong>Outride Captain</strong> untuk hingga 3.600 menit/bulan (60 jam) Cloud Voice, atau <strong>Touring Pass</strong> untuk sekali jalan 7 hari di akhir pekan.",
+        a2: "Setiap perangkat baru otomatis mendapat Trial 30 Hari dengan akses penuh navigasi Pro, SOS, Rally Roadbook, Offline Mesh, dan 30 menit kuota uji coba Cloud Voice tanpa biaya di muka. Setelah 30 hari, Anda tetap bisa merekam perjalanan, mencari &amp; menyimpan rute, membagikan Share Poster, melihat statistik dasar, serta aktif di Feed &amp; Rank pada Basic Mode, atau upgrade kapan saja via QRIS.",
+        q3: "Paket mana yang paling cocok untuk saya: Plus, Pro, atau Touring Pass?",
+        a3: "Pilih <strong>Outride Plus</strong> jika sering solo touring atau cukup memakai Offline Mesh tanpa Cloud Voice. Pilih <strong>Outride Pro</strong> untuk touring rutin bersama rombongan dengan kontrol Host Room 25 rider dan suplemen Cloud Voice hingga 300 menit/bulan (selagi kuota server tersedia), atau <strong>Touring Pass</strong> untuk sekali jalan 7 hari di akhir pekan.",
         q4: "Apakah pengguna Android dan iPhone bisa gabung di satu grup dan Voice Room?",
         a4: "Bisa. Cloud Voice Room, Live Team Radar, Group Chat, dan Feed Komunitas berjalan lintas platform antara Android dan iOS menggunakan Nama Room dan PIN yang sama.",
         q5: "Bagaimana cara kerja Auto Crash SOS dalam melindungi pengendara?",
@@ -1042,23 +1072,23 @@
         guide_p: "Tutorial lengkap setiap fitur, pengaturan keamanan, dan panduan kendala tersedia secara offline di menu <strong>Settings &rarr; Help</strong> setelah aplikasi aktif.",
         dl_kicker: "Mulai Sekarang",
         dl_title: "Download Outride",
-        dl_sub: "Daftar satu kali untuk membuka tautan unduhan Android APK dan iOS Beta (.ipa).",
-        lbl_name: "Nama Lengkap",
-        lbl_wa: "Nomor WhatsApp",
-        lbl_email: "Alamat Email",
-        btn_unlock: "Buka Link Download",
-        dl_welcome: "Selamat bergabung,",
+        dl_sub: "Unduh langsung file APK Android dan Beta iOS (.ipa) tanpa perlu registrasi awal.",
+        dl_ready: "Siap Touring!",
         dl_choose: "Pilih platform perangkat Anda di bawah:",
         btn_apk: "Download Android (.apk)",
         btn_ios: "Download Beta iOS (.ipa)",
         dl_guide_link: "Lihat Panduan Instalasi Lengkap Android &amp; iOS &rarr;",
         btn_wa: "Butuh Bantuan? Chat WhatsApp",
         dl_note: "Langsung bisa digunakan untuk Intercom, Route Planner, Ride Tracker &amp; Feed Komunitas.",
+        chk_kicker: "Checkout Instan QRIS",
+        chk_dev_lbl: "Device ID Outride Anda",
+        chk_dev_hint: "Buka Outride &rarr; Settings &rarr; License untuk menyalin Device ID Anda.",
+        chk_name_lbl: "Nama Rider",
+        chk_email_lbl: "Email (Opsional, untuk bukti bayar)",
+        chk_pay_btn: "Bayar via QRIS / Midtrans &rarr;",
         footer_txt: "Outride &bull; &copy; 2026 Dicky Juadinata &bull; Dibuat untuk Rider Adventure &amp; Touring",
         footer_legal: "Google Maps adalah merek dagang milik pemegang haknya.",
-        err_invalid: "Mohon isi Nama, Nomor WhatsApp, dan Alamat Email yang valid.",
-        btn_reset: "Ganti kontak / Daftar ulang",
-        saving: "Menyimpan..."
+        saving: "Membuat link pembayaran..."
       }
     };
 
@@ -1079,96 +1109,72 @@
 
     setLang(currentLang);
 
-    const LEAD_TTL_MS = 24 * 60 * 60 * 1000; // Auto-reset after 24 hours
-    function scheduleAutoReset() {
-      setTimeout(() => { resetLead(); }, 2000);
+    const PLAN_META = {
+      PLUS_MONTHLY: { name: "Outride Plus (Monthly)", price: "Rp 10.000 / 30 Days" },
+      PLUS_ANNUAL: { name: "Outride Plus (Annual)", price: "Rp 99.000 / 365 Days" },
+      PRO_MONTHLY: { name: "Outride Pro (Monthly)", price: "Rp 29.000 / 30 Days" },
+      PRO_ANNUAL: { name: "Outride Pro (Annual)", price: "Rp 249.000 / 365 Days" },
+      TOURING_PASS: { name: "Touring Pass (7 Days)", price: "Rp 12.000 / 7 Days" }
+    };
+    let selectedPlanType = "PRO_MONTHLY";
+
+    function openCheckout(planType) {
+      selectedPlanType = PLAN_META[planType] ? planType : "PRO_MONTHLY";
+      const meta = PLAN_META[selectedPlanType];
+      document.getElementById("chkTitle").textContent = meta.name;
+      document.getElementById("chkPrice").textContent = meta.price;
+      document.getElementById("chkErr").textContent = "";
+      document.getElementById("checkoutModal").classList.remove("hidden");
     }
 
-    function resetLead() {
-      try {
-        localStorage.removeItem("ml_lead_done");
-        localStorage.removeItem("ml_lead_name");
-        localStorage.removeItem("ml_lead_at");
-      } catch (_) {}
-      document.getElementById("leadName").value = "";
-      document.getElementById("leadWa").value = "";
-      document.getElementById("leadEmail").value = "";
-      document.getElementById("formErr").textContent = "";
-      document.getElementById("downloadSection").classList.add("hidden");
-      document.getElementById("formSection").classList.remove("hidden");
-      const btn = document.getElementById("submitBtn");
-      btn.disabled = false;
-      btn.innerHTML = I18N[currentLang].btn_unlock;
+    function closeCheckout() {
+      document.getElementById("checkoutModal").classList.add("hidden");
     }
 
-    let leadDone = false, leadName = "Rider", leadAt = 0;
-    try {
-      leadDone = !!localStorage.getItem("ml_lead_done");
-      leadName = localStorage.getItem("ml_lead_name") || "Rider";
-      leadAt = parseInt(localStorage.getItem("ml_lead_at") || "0", 10);
-    } catch (_) {}
-    if (leadDone && leadAt > 0 && (Date.now() - leadAt) < LEAD_TTL_MS) {
-      document.getElementById("greetName").textContent = leadName;
-      document.getElementById("formSection").classList.add("hidden");
-      document.getElementById("downloadSection").classList.remove("hidden");
-    } else if (leadDone) {
-      resetLead();
-    }
-
-    const _formLoadedAt = Date.now();
-    async function submitLead() {
-      const hp = (document.getElementById("leadWebsite")?.value || "").trim();
-      if (hp !== "" || (Date.now() - _formLoadedAt) < 1500) {
-        return;
-      }
-      const dict = I18N[currentLang];
-      const name = document.getElementById("leadName").value.trim();
-      const whatsapp = document.getElementById("leadWa").value.trim();
-      const email = document.getElementById("leadEmail").value.trim();
-      const errEl = document.getElementById("formErr");
+    async function submitCheckout() {
+      const devId = document.getElementById("chkDeviceId").value.trim().toUpperCase();
+      const riderName = document.getElementById("chkName").value.trim() || "Rider";
+      const email = document.getElementById("chkEmail").value.trim();
+      const errEl = document.getElementById("chkErr");
+      const btn = document.getElementById("chkPayBtn");
       errEl.textContent = "";
 
-      if (!name || whatsapp.length < 8 || !email.includes("@")) {
-        errEl.textContent = dict.err_invalid;
+      if (devId.length < 6) {
+        errEl.textContent = currentLang === "id"
+          ? "Masukkan Device ID yang valid (cek di aplikasi Outride -> Settings -> License)."
+          : "Please enter a valid Device ID (check Outride -> Settings -> License).";
         return;
       }
 
-      const btn = document.getElementById("submitBtn");
       btn.disabled = true;
-      btn.textContent = dict.saving;
-
+      btn.textContent = I18N[currentLang].saving || "Creating payment link...";
       try {
-        const chkRes = await fetch(`${SB_URL}/rest/v1/download_leads?or=(email.ilike.${encodeURIComponent(email)},whatsapp.eq.${encodeURIComponent(whatsapp)})&select=id&limit=1`, {
-          headers: {
-            "apikey": SB_KEY,
-            "Authorization": `Bearer ${SB_KEY}`
-          }
-        });
-        const existing = chkRes.ok ? await chkRes.json() : [];
-        if (Array.isArray(existing) && existing.length > 0) {
-          errEl.textContent = currentLang === "id"
-            ? "Email atau WhatsApp ini sudah terdaftar. Gunakan data yang sama saat aktivasi di aplikasi."
-            : "This email or WhatsApp is already registered. Use the same details when activating the app.";
-          btn.disabled = false;
-          btn.innerHTML = dict.btn_unlock;
-          return;
-        }
-        await fetch(`${SB_URL}/rest/v1/download_leads`, {
+        const res = await fetch(`${SB_URL}/functions/v1/create-payment-link`, {
           method: "POST",
           headers: {
             "apikey": SB_KEY,
             "Authorization": `Bearer ${SB_KEY}`,
-            "Content-Type": "application/json",
-            "Prefer": "return=minimal"
+            "Content-Type": "application/json"
           },
-          body: JSON.stringify({ name, whatsapp, email })
+          body: JSON.stringify({
+            deviceId: devId,
+            riderName,
+            email,
+            planType: selectedPlanType
+          })
         });
-      } catch (_) {}
-
-      try { localStorage.setItem("ml_lead_done", "1"); localStorage.setItem("ml_lead_name", name); localStorage.setItem("ml_lead_at", String(Date.now())); } catch (_) {}
-      document.getElementById("greetName").textContent = name;
-      document.getElementById("formSection").classList.add("hidden");
-      document.getElementById("downloadSection").classList.remove("hidden");
+        const data = await res.json();
+        if (!res.ok || !data.payment_url) {
+          throw new Error(data.error || "Failed to create payment link");
+        }
+        window.open(data.payment_url, "_blank");
+        closeCheckout();
+      } catch (e) {
+        errEl.textContent = e.message || "Payment error. Please try again.";
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = I18N[currentLang].chk_pay_btn;
+      }
     }
   </script>
 </body>
