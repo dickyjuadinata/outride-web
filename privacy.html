@@ -74,26 +74,25 @@
     }
     .lang-switch {
       display: inline-flex;
-      background: var(--bg-elevated);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 999px;
+      border-radius: 10px;
       padding: 3px;
       gap: 2px;
     }
     .lang-btn {
-      border: 0;
+      border: none;
       background: transparent;
       color: var(--titanium-dim);
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
+      padding: 5px 9px;
+      border-radius: 7px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     .lang-btn.active {
       background: var(--amber);
-      color: #111827;
+      color: #111318;
     }
     .back-btn {
       color: var(--amber);
@@ -244,7 +243,7 @@
       <ul>
         <li data-i18n="s3_li1"><strong>Supabase:</strong> Authentication, encrypted database storage, and Row-Level Security (RLS) so private Direct Messages and rider profiles remain protected.</li>
         <li data-i18n="s3_li2"><strong>LiveKit Cloud:</strong> Real-time WebRTC voice room audio routing (on-demand only when connected).</li>
-        <li data-i18n="s3_li3"><strong>Midtrans:</strong> Secure processing of QRIS, Virtual Account, and E-Wallet payments for Pro subscriptions. Outride never stores your card or bank credentials.</li>
+        <li data-i18n="s3_li3"><strong>Midtrans:</strong> Secure processing of QRIS payments for Outride subscriptions. Outride never stores your card or bank credentials.</li>
       </ul>
     </div>
 
@@ -259,6 +258,9 @@
 
   <footer>
     <div data-i18n="footer_txt">Outride &bull; &copy; 2026 Dicky Juadinata &bull; Built for Adventure &amp; Touring Riders</div>
+    <div style="margin-top: 8px; font-size: 12px;">
+      <a href="./privacy.html" style="color: var(--amber); text-decoration: underline;">Privacy Policy</a> &bull; <a href="./terms.html" style="color: var(--amber); text-decoration: underline;">Terms &amp; Conditions</a>
+    </div>
     <div data-i18n="footer_legal" style="margin-top: 6px; font-size: 11px; opacity: 0.72;">Google Maps and Apple TestFlight are trademarks of their respective owners.</div>
   </footer>
 
@@ -282,7 +284,7 @@
         s3_intro: "Outride uses trusted infrastructure providers to deliver core features:",
         s3_li1: "<strong>Supabase:</strong> Authentication, encrypted database storage, and Row-Level Security (RLS) so private Direct Messages and rider profiles remain protected.",
         s3_li2: "<strong>LiveKit Cloud:</strong> Real-time WebRTC voice room audio routing (on-demand only when connected).",
-        s3_li3: "<strong>Midtrans:</strong> Secure processing of QRIS, Virtual Account, and E-Wallet payments for Pro subscriptions. Outride never stores your card or bank credentials.",
+        s3_li3: "<strong>Midtrans:</strong> Secure processing of QRIS payments for Outride subscriptions. Outride never stores your card or bank credentials.",
         s4_title: "Data Retention &amp; Deletion",
         s4_body: "You may clear local ride logs, saved places, and Voice Clips directly inside the app at any time. To request deletion of your registration lead, rider profile, or license records, contact us via WhatsApp at <a href=\"https://wa.me/6282167790888\" target=\"_blank\">+62 821-6779-0888</a>.",
         footer_txt: "Outride &bull; &copy; 2026 Dicky Juadinata &bull; Built for Adventure &amp; Touring Riders",
@@ -306,7 +308,7 @@
         s3_intro: "Outride menggunakan penyedia infrastruktur tepercaya untuk menjalankan fitur utama:",
         s3_li1: "<strong>Supabase:</strong> Autentikasi, penyimpanan basis data terenkripsi, dan Row-Level Security (RLS) agar Direct Message privat serta profil rider tetap terlindungi.",
         s3_li2: "<strong>LiveKit Cloud:</strong> Penyaluran audio Voice Room WebRTC secara real-time (hanya aktif saat terhubung).",
-        s3_li3: "<strong>Midtrans:</strong> Pemrosesan pembayaran QRIS, Virtual Account, dan E-Wallet yang aman untuk langganan Pro. Outride tidak pernah menyimpan data kartu atau kredensial bank Anda.",
+        s3_li3: "<strong>Midtrans:</strong> Pemrosesan pembayaran QRIS yang aman untuk langganan Outride. Outride tidak pernah menyimpan data kartu atau kredensial bank Anda.",
         s4_title: "Penyimpanan &amp; Penghapusan Data",
         s4_body: "Anda dapat menghapus riwayat perjalanan lokal, lokasi tersimpan, dan Voice Clips langsung dari dalam aplikasi kapan saja. Untuk meminta penghapusan data pendaftaran, profil rider, atau catatan lisensi, hubungi kami melalui WhatsApp di <a href=\"https://wa.me/6282167790888\" target=\"_blank\">+62 821-6779-0888</a>.",
         footer_txt: "Outride &bull; &copy; 2026 Dicky Juadinata &bull; Dibuat untuk Rider Adventure &amp; Touring",
