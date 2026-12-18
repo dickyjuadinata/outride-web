@@ -3,6 +3,10 @@
     {
       "source": "/Outride.apk",
       "destination": "https://github.com/dickyjuadinata/outride-web/releases/latest/download/Outride.apk"
+    },
+    {
+      "source": "/Outride.ipa",
+      "destination": "https://github.com/dickyjuadinata/outride-web/releases/latest/download/Outride.ipa"
     }
   ]
 }
