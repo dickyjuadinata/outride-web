@@ -637,8 +637,8 @@
               </ul>
             </div>
             <div class="plan-actions">
-              <button type="button" class="btn-plan btn-plan-primary" onclick="openCheckout('ULTRA_MONTHLY')" data-i18n="btn_pro_mo">Buy Monthly via QRIS &bull; Rp 29.000</button>
-              <button type="button" class="btn-plan" onclick="openCheckout('ULTRA_ANNUAL')" data-i18n="btn_pro_yr">Buy Annual via QRIS &bull; Rp 249.000</button>
+              <button type="button" class="btn-plan btn-plan-primary" onclick="openCheckout('ULTRA_MONTHLY')" data-i18n="btn_pro_mo">Activate Monthly &bull; Rp 29.000</button>
+              <button type="button" class="btn-plan" onclick="openCheckout('ULTRA_ANNUAL')" data-i18n="btn_pro_yr">Activate Annual &bull; Rp 249.000</button>
             </div>
           </div>
           <div class="card price-card">
@@ -649,12 +649,12 @@
               <ul>
                 <li data-i18n="p4_1">Full Ultra Navigation, Rally &amp; SOS</li>
                 <li data-i18n="p4_2">Up to <strong>120 min</strong> Cloud Voice supplement (while server quota lasts)</li>
-                <li data-i18n="p4_3">Instant QRIS activation</li>
+                <li data-i18n="p4_3">Fast manual activation via WhatsApp</li>
                 <li data-i18n="p4_4">No monthly commitment</li>
               </ul>
             </div>
             <div class="plan-actions">
-              <button type="button" class="btn-plan" onclick="openCheckout('TOURING_PASS')" data-i18n="btn_pass">Buy 7-Day Pass via QRIS &bull; Rp 12.000</button>
+              <button type="button" class="btn-plan" onclick="openCheckout('TOURING_PASS')" data-i18n="btn_pass">Activate 7-Day Pass &bull; Rp 12.000</button>
             </div>
           </div>
         </div>
@@ -675,7 +675,7 @@
         </details>
         <details class="faq-item">
           <summary data-i18n="q2">How does the 30-Day Free Trial work, and what happens after it ends?</summary>
-          <div class="faq-body" data-i18n="a2">Every new device gets a 30-Day Free Trial with full Pro navigation, SOS, Rally Roadbook, and a Cloud Voice trial quota—no upfront payment required. After 30 days, you can still record rides, search and save routes, share Ride Posters, view basic stats, and interact on Feed &amp; Rank in Basic Mode, or upgrade anytime via QRIS.</div>
+          <div class="faq-body" data-i18n="a2">Every new device gets a 30-Day Free Trial with full Pro navigation, SOS, Rally Roadbook, and a Cloud Voice trial quota—no upfront payment required. After 30 days, you can still record rides, search and save routes, share Ride Posters, view basic stats, and interact on Feed &amp; Rank in Basic Mode, or request a license activation anytime via WhatsApp.</div>
         </details>
         <details class="faq-item">
           <summary data-i18n="q3">Which plan is right for me: Pro, Ultra, or Touring Pass?</summary>
@@ -730,11 +730,11 @@
       </div>
     </section>
 
-    <!-- QRIS CHECKOUT MODAL -->
+    <!-- MANUAL ACTIVATION MODAL -->
     <div id="checkoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="chkTitle">
       <div class="modal-box">
         <button type="button" class="modal-close" onclick="closeCheckout()" aria-label="Close">&times;</button>
-        <div class="kicker" style="margin-bottom:4px;" data-i18n="chk_kicker">Instant QRIS Checkout</div>
+        <div class="kicker" style="margin-bottom:4px;" data-i18n="chk_kicker">Manual License Activation</div>
         <h3 id="chkTitle" style="margin:0 0 4px; font-size:19px;">Outride Ultra</h3>
         <div id="chkPrice" style="color:var(--amber); font-weight:800; font-size:14px; margin-bottom:14px;">Rp 29.000</div>
 
@@ -745,11 +745,11 @@
         <label for="chkName" data-i18n="chk_name_lbl">Rider Name</label>
         <input id="chkName" type="text" placeholder="e.g. Budi Santoso" />
 
-        <label for="chkEmail" data-i18n="chk_email_lbl">Email (Optional, for receipt)</label>
+        <label for="chkEmail" data-i18n="chk_email_lbl">Email (Optional, for confirmation)</label>
         <input id="chkEmail" type="email" placeholder="e.g. budi@email.com" />
 
         <div id="chkErr" class="err"></div>
-        <button type="button" id="chkPayBtn" class="btn-full btn-gold" onclick="submitCheckout()" data-i18n="chk_pay_btn">Pay via QRIS / Midtrans &rarr;</button>
+        <button type="button" id="chkPayBtn" class="btn-full btn-gold" onclick="submitCheckout()" data-i18n="chk_pay_btn">Request Activation via WhatsApp &rarr;</button>
       </div>
     </div>
   </main>
@@ -791,8 +791,8 @@
       setTimeout(forceScrollTop, 50);
     });
 
-    const SB_URL = "https://ipbyewtjbshjvczgvksz.supabase.co";
-    const SB_KEY = "sb_publishable_WmOPsRmxUFNSe9vPAZ7byw_H2wO6o3c";
+    const SB_URL = "https://jygknenjbjwmtmznsjuc.supabase.co";
+    const SB_KEY = "sb_publishable_jgiZB-7IrYdEprzbjvP0rw_zLK_Wlvj";
     const ANDROID_APK_URL = "./Outride.apk";
     const IOS_IPA_URL = "./Outride.ipa";
 
@@ -899,22 +899,22 @@
         p2_2: "<strong>25-Rider Room Host Controls</strong>",
         p2_3: "Up to <strong>300 min/mo</strong> Cloud Voice supplement (while server quota lasts)",
         p2_4: "Priority server quota + Auto Offline Intercom fallback",
-        btn_pro_mo: "Buy Monthly via QRIS &bull; Rp 29.000",
-        btn_pro_yr: "Buy Annual via QRIS &bull; Rp 249.000",
+        btn_pro_mo: "Activate Monthly &bull; Rp 29.000",
+        btn_pro_yr: "Activate Annual &bull; Rp 249.000",
         p4_name: "Touring Pass",
         p4_alt: "One-time 7-day weekend pass",
         p4_1: "Full Ultra Navigation, Rally &amp; SOS",
         p4_2: "Up to <strong>120 min</strong> Cloud Voice supplement (while server quota lasts)",
-        p4_3: "Instant QRIS activation",
+        p4_3: "Fast manual activation via WhatsApp",
         p4_4: "No monthly commitment",
-        btn_pass: "Buy 7-Day Pass via QRIS &bull; Rp 12.000",
+        btn_pass: "Activate 7-Day Pass &bull; Rp 12.000",
         faq_kicker: "FAQ",
         faq_title: "Frequently Asked Questions",
         faq_sub: "Everything riders ask before hitting the road with Outride.",
         q1: "Do I need cellular signal to use Outride on remote trails?",
         a1: "No. Ride recording (including Pause / Resume for ferries or overnight stops), GPS telemetry, saved routes, Landscape Rally Roadbook, and Offline Maps work without internet. Group communication stays connected in dead zones and automatically returns online when signal is back.",
         q2: "How does the 30-Day Free Trial work, and what happens after it ends?",
-        a2: "Every new device gets a 30-Day Free Trial with full Pro navigation, SOS, Rally Roadbook, Offline Intercom, and 30 min Cloud Voice trial quota&mdash;no upfront payment required. After 30 days, you can still record rides, search and save routes, share Ride Posters, view basic stats, and interact on Feed &amp; Rank in Basic Mode, or upgrade anytime via QRIS.",
+        a2: "Every new device gets a 30-Day Free Trial with full Pro navigation, SOS, Rally Roadbook, Offline Intercom, and 30 min Cloud Voice trial quota&mdash;no upfront payment required. After 30 days, you can still record rides, search and save routes, share Ride Posters, view basic stats, and interact on Feed &amp; Rank in Basic Mode, or request a license activation anytime via WhatsApp.",
         q3: "Which plan is right for me: Pro, Ultra, or Touring Pass?",
         a3: "Choose <strong>Outride Pro</strong> if you ride solo or use Offline Intercom without Cloud Voice. Choose <strong>Outride Ultra</strong> for regular group rides with 25-rider Room Host Controls and up to 300 min/month Cloud Voice supplement (while server quota lasts), or <strong>Touring Pass</strong> for a one-time 7-day weekend trip.",
         q4: "Can Android and iPhone riders join the same group and Voice Room?",
@@ -935,12 +935,12 @@
         dl_guide_link: "View Step-by-Step Android &amp; iOS Install Guide &rarr;",
         btn_wa: "Need Help? Chat on WhatsApp",
         dl_note: "Instant access to Intercom, Route Planner, Ride Tracker &amp; Community Feed.",
-        chk_kicker: "Instant QRIS Checkout",
+        chk_kicker: "Manual License Activation",
         chk_dev_lbl: "Your Outride Device ID",
         chk_dev_hint: "Open Outride &rarr; Settings &rarr; License to copy your Device ID.",
         chk_name_lbl: "Rider Name",
-        chk_email_lbl: "Email (Optional, for receipt)",
-        chk_pay_btn: "Pay via QRIS / Midtrans &rarr;",
+        chk_email_lbl: "Email (Optional, for confirmation)",
+        chk_pay_btn: "Request Activation via WhatsApp &rarr;",
         footer_txt: "Outride &bull; &copy; 2026 Dicky Juadinata &bull; Built for Adventure &amp; Touring Riders",
         footer_legal: "Google Maps is a trademark of its respective owner.",
         saving: "Creating payment link..."
@@ -1044,22 +1044,22 @@
         p2_2: "<strong>Kontrol Host Room hingga 25 Rider</strong>",
         p2_3: "Suplemen Cloud Voice hingga <strong>300 mnt/bln</strong> (selagi kuota server tersedia)",
         p2_4: "Prioritas kuota server + Otomatis beralih ke Offline Intercom",
-        btn_pro_mo: "Beli Bulanan via QRIS &bull; Rp 29.000",
-        btn_pro_yr: "Beli Tahunan via QRIS &bull; Rp 249.000",
+        btn_pro_mo: "Aktivasi Bulanan &bull; Rp 29.000",
+        btn_pro_yr: "Aktivasi Tahunan &bull; Rp 249.000",
         p4_name: "Touring Pass",
         p4_alt: "Pass sekali bayar 7 hari",
         p4_1: "Navigasi Pro, Rally Roadbook &amp; SOS Penuh",
         p4_2: "Suplemen Cloud Voice hingga <strong>120 menit</strong> (selagi kuota server tersedia)",
-        p4_3: "Aktivasi instan QRIS",
+        p4_3: "Aktivasi manual cepat via WhatsApp",
         p4_4: "Tanpa langganan bulanan",
-        btn_pass: "Beli Pass 7 Hari via QRIS &bull; Rp 12.000",
+        btn_pass: "Aktivasi Pass 7 Hari &bull; Rp 12.000",
         faq_kicker: "FAQ",
         faq_title: "Pertanyaan yang Sering Diajukan",
         faq_sub: "Semua hal yang sering ditanyakan rider sebelum berangkat touring bersama Outride.",
         q1: "Apakah Outride tetap bisa dipakai di jalur tanpa sinyal internet?",
         a1: "Bisa. Perekaman perjalanan (termasuk Pause / Resume untuk naik ferry atau istirahat bermalam), telemetri GPS, rute tersimpan, Roadbook Rally Landscape, dan Peta Offline tetap berjalan tanpa internet. Komunikasi rombongan tetap terhubung di area blank spot dan pulih otomatis saat sinyal kembali.",
         q2: "Bagaimana cara kerja Gratis Trial 30 Hari, dan apa yang terjadi setelahnya?",
-        a2: "Setiap perangkat baru otomatis mendapat Trial 30 Hari dengan akses penuh navigasi Pro, SOS, Rally Roadbook, Offline Intercom, dan 30 menit kuota uji coba Cloud Voice tanpa biaya di muka. Setelah 30 hari, Anda tetap bisa merekam perjalanan, mencari &amp; menyimpan rute, membagikan Share Poster, melihat statistik dasar, serta aktif di Feed &amp; Rank pada Basic Mode, atau upgrade kapan saja via QRIS.",
+        a2: "Setiap perangkat baru otomatis mendapat Trial 30 Hari dengan akses penuh navigasi Pro, SOS, Rally Roadbook, Offline Intercom, dan 30 menit kuota uji coba Cloud Voice tanpa biaya di muka. Setelah 30 hari, Anda tetap bisa merekam perjalanan, mencari &amp; menyimpan rute, membagikan Share Poster, melihat statistik dasar, serta aktif di Feed &amp; Rank pada Basic Mode, atau ajukan aktivasi lisensi kapan saja via WhatsApp.",
         q3: "Paket mana yang paling cocok untuk saya: Pro, Ultra, atau Touring Pass?",
         a3: "Pilih <strong>Outride Pro</strong> jika sering solo touring atau cukup memakai Offline Intercom tanpa Cloud Voice. Pilih <strong>Outride Ultra</strong> untuk touring rutin bersama rombongan dengan kontrol Host Room 25 rider dan suplemen Cloud Voice hingga 300 menit/bulan (selagi kuota server tersedia), atau <strong>Touring Pass</strong> untuk sekali jalan 7 hari di akhir pekan.",
         q4: "Apakah pengguna Android dan iPhone bisa gabung di satu grup dan Voice Room?",
@@ -1080,12 +1080,12 @@
         dl_guide_link: "Lihat Panduan Instalasi Lengkap Android &amp; iOS &rarr;",
         btn_wa: "Butuh Bantuan? Chat WhatsApp",
         dl_note: "Langsung bisa digunakan untuk Intercom, Route Planner, Ride Tracker &amp; Feed Komunitas.",
-        chk_kicker: "Checkout Instan QRIS",
+        chk_kicker: "Aktivasi Lisensi Manual",
         chk_dev_lbl: "Device ID Outride Anda",
         chk_dev_hint: "Buka Outride &rarr; Settings &rarr; License untuk menyalin Device ID Anda.",
         chk_name_lbl: "Nama Rider",
-        chk_email_lbl: "Email (Opsional, untuk bukti bayar)",
-        chk_pay_btn: "Bayar via QRIS / Midtrans &rarr;",
+        chk_email_lbl: "Email (Opsional, untuk konfirmasi)",
+        chk_pay_btn: "Ajukan Aktivasi via WhatsApp &rarr;",
         footer_txt: "Outride &bull; &copy; 2026 Dicky Juadinata &bull; Dibuat untuk Rider Adventure &amp; Touring",
         footer_legal: "Google Maps adalah merek dagang milik pemegang haknya.",
         saving: "Membuat link pembayaran..."
@@ -1146,39 +1146,17 @@
         return;
       }
 
-      btn.disabled = true;
-      btn.textContent = I18N[currentLang].saving || "Creating payment link...";
-      try {
-        const res = await fetch(`${SB_URL}/functions/v1/create-payment-link`, {
-          method: "POST",
-          headers: {
-            "apikey": SB_KEY,
-            "Authorization": `Bearer ${SB_KEY}`,
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            deviceId: devId,
-            riderName,
-            email,
-            planType: selectedPlanType
-          })
-        });
-        const data = await res.json();
-        const payUrl = data.redirectUrl || data.payment_url;
-        if (!res.ok || !payUrl) {
-          throw new Error(data.error || "Failed to create payment link");
-        }
-        const pop = window.open(payUrl, "_blank");
-        if (!pop) {
-          window.location.href = payUrl;
-        }
-        closeCheckout();
-      } catch (e) {
-        errEl.textContent = e.message || "Payment error. Please try again.";
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = I18N[currentLang].chk_pay_btn;
+      const meta = PLAN_META[selectedPlanType] || { name: selectedPlanType, price: "" };
+      const emailLine = email ? `\nEmail: ${email}` : "";
+      const msg = currentLang === "id"
+        ? `Halo Admin Outride, saya ingin aktivasi lisensi:\nPaket: ${meta.name} (${meta.price})\nDevice ID: ${devId}\nNama Rider: ${riderName}${emailLine}`
+        : `Hi Outride Admin, I would like to activate a license:\nPlan: ${meta.name} (${meta.price})\nDevice ID: ${devId}\nRider Name: ${riderName}${emailLine}`;
+      const waUrl = `https://wa.me/6282167790888?text=${encodeURIComponent(msg)}`;
+      const pop = window.open(waUrl, "_blank");
+      if (!pop) {
+        window.location.href = waUrl;
       }
+      closeCheckout();
     }
   </script>
 </body>
