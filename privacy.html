@@ -243,7 +243,7 @@
       <ul>
         <li data-i18n="s3_li1"><strong>Cloud Database &amp; Auth:</strong> Encrypted storage and strict access controls so private Direct Messages and rider profiles remain protected.</li>
         <li data-i18n="s3_li2"><strong>Cloud Voice Infrastructure:</strong> On-demand real-time audio routing while connected to a Voice Room.</li>
-        <li data-i18n="s3_li3"><strong>Manual License Activation:</strong> Automated payment gateways are not currently active in this version. License requests are confirmed manually via Email support (<a href="mailto:outride.axonlabs@gmail.com" target="_blank">outride.axonlabs@gmail.com</a>), and Outride never stores your card or bank credentials.</li>
+        <li data-i18n="s3_li3"><strong>Manual License Activation:</strong> Automated payment gateways are not currently active in this version. License requests are confirmed manually via Email support (<a href="mailto:outride.axonlabs@gmail.com" target="_blank" rel="noopener noreferrer">outride.axonlabs@gmail.com</a>), and Outride never stores your card or bank credentials.</li>
       </ul>
     </div>
 
@@ -252,7 +252,7 @@
         <span class="num-badge">04</span>
         <h2 data-i18n="s4_title">Data Retention &amp; Deletion</h2>
       </div>
-      <p data-i18n="s4_body">You may clear local ride logs, saved places, and Voice Clips directly inside the app at any time. To request deletion of your registration lead, rider profile, or license records, contact us by email at <a href="mailto:outride.axonlabs@gmail.com" target="_blank">outride.axonlabs@gmail.com</a>.</p>
+      <p data-i18n="s4_body">You may clear local ride logs, saved places, and Voice Clips directly inside the app at any time. To request deletion of your registration lead, rider profile, or license records, contact us by email at <a href="mailto:outride.axonlabs@gmail.com" target="_blank" rel="noopener noreferrer">outride.axonlabs@gmail.com</a>.</p>
     </div>
   </main>
 
@@ -284,7 +284,7 @@
         s3_intro: "Outride uses trusted infrastructure providers to deliver core features:",
         s3_li1: "<strong>Cloud Database &amp; Auth:</strong> Encrypted storage and strict access controls so private Direct Messages and rider profiles remain protected.",
         s3_li2: "<strong>Cloud Voice Infrastructure:</strong> On-demand real-time audio routing while connected to a Voice Room.",
-        s3_li3: "<strong>Manual License Activation:</strong> Automated payment gateways are not currently active in this version. License requests are confirmed manually via Email support (<a href="mailto:outride.axonlabs@gmail.com" target="_blank">outride.axonlabs@gmail.com</a>), and Outride never stores your card or bank credentials.",
+        s3_li3: "<strong>Manual License Activation:</strong> Automated payment gateways are not currently active in this version. License requests are confirmed manually via Email support (<a href=\"mailto:outride.axonlabs@gmail.com\" target=\"_blank\" rel=\"noopener noreferrer\">outride.axonlabs@gmail.com</a>), and Outride never stores your card or bank credentials.",
         s4_title: "Data Retention &amp; Deletion",
         s4_body: "You may clear local ride logs, saved places, and Voice Clips directly inside the app at any time. To request deletion of your registration lead, rider profile, or license records, contact us by email at <a href=\"mailto:outride.axonlabs@gmail.com\" target=\"_blank\">outride.axonlabs@gmail.com</a>.",
         footer_txt: "Outride &bull; &copy; 2026 Axon Labs &bull; Built for Adventure &amp; Touring Riders",
@@ -308,7 +308,7 @@
         s3_intro: "Outride menggunakan penyedia infrastruktur tepercaya untuk menjalankan fitur utama:",
         s3_li1: "<strong>Basis Data &amp; Autentikasi Cloud:</strong> Penyimpanan terenkripsi dengan kontrol akses ketat agar Direct Message privat serta profil rider tetap terlindungi.",
         s3_li2: "<strong>Infrastruktur Cloud Voice:</strong> Penyaluran audio Voice Room secara real-time (hanya aktif saat Anda terhubung).",
-        s3_li3: "<strong>Aktivasi Lisensi Manual:</strong> Payment gateway otomatis belum aktif pada versi ini. Permintaan lisensi dikonfirmasi secara manual melalui Email (<a href="mailto:outride.axonlabs@gmail.com" target="_blank">outride.axonlabs@gmail.com</a>), dan Outride tidak pernah menyimpan data kartu atau kredensial bank Anda.",
+        s3_li3: "<strong>Aktivasi Lisensi Manual:</strong> Payment gateway otomatis belum aktif pada versi ini. Permintaan lisensi dikonfirmasi secara manual melalui Email (<a href=\"mailto:outride.axonlabs@gmail.com\" target=\"_blank\" rel=\"noopener noreferrer\">outride.axonlabs@gmail.com</a>), dan Outride tidak pernah menyimpan data kartu atau kredensial bank Anda.",
         s4_title: "Penyimpanan &amp; Penghapusan Data",
         s4_body: "Anda dapat menghapus riwayat perjalanan lokal, lokasi tersimpan, dan Voice Clips langsung dari dalam aplikasi kapan saja. Untuk meminta penghapusan data pendaftaran, profil rider, atau catatan lisensi, hubungi kami melalui email di <a href=\"mailto:outride.axonlabs@gmail.com\" target=\"_blank\">outride.axonlabs@gmail.com</a>.",
         footer_txt: "Outride &bull; &copy; 2026 Axon Labs &bull; Dibuat untuk Rider Adventure &amp; Touring",
@@ -317,11 +317,11 @@
     };
 
     let currentLang = "en";
-    try { currentLang = localStorage.getItem("ml_lang") || "en"; } catch (_) {}
+    try { currentLang = localStorage.getItem("outride_lang") || "en"; } catch (_) {}
 
     function setLang(lang) {
       currentLang = lang === "id" ? "id" : "en";
-      try { localStorage.setItem("ml_lang", currentLang); } catch (_) {}
+      try { localStorage.setItem("outride_lang", currentLang); } catch (_) {}
       document.documentElement.lang = currentLang;
       document.getElementById("btnEn").classList.toggle("active", currentLang === "en");
       document.getElementById("btnId").classList.toggle("active", currentLang === "id");
