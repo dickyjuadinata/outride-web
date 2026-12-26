@@ -726,6 +726,61 @@
     document.getElementById("androidLink").href = ANDROID_APK_URL;
     document.getElementById("iosLink").href = IOS_IPA_URL;
 
+    // --- Web Analytics (Visitors & Downloads via Supabase RPC) ---
+    function getOrCreateVisitorId() {
+      const KEY = "outride_visitor_id";
+      try {
+        let vid = localStorage.getItem(KEY);
+        if (vid && vid.length >= 10) return vid;
+        vid = (typeof crypto !== "undefined" && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : ("v_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 12));
+        localStorage.setItem(KEY, vid);
+        return vid;
+      } catch (_) {
+        return "v_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 12);
+      }
+    }
+
+    function logWebEvent(eventType) {
+      try {
+        const payload = JSON.stringify({
+          p_event_type: eventType,
+          p_visitor_id: getOrCreateVisitorId(),
+          p_page_path: window.location.pathname || "/",
+          p_referrer: document.referrer ? document.referrer.slice(0, 300) : ""
+        });
+        fetch(`${SB_URL}/rest/v1/rpc/log_web_event`, {
+          method: "POST",
+          headers: {
+            "apikey": SB_KEY,
+            "Content-Type": "application/json"
+          },
+          body: payload,
+          keepalive: true
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    // Track 1 page view per browser session
+    try {
+      const PV_KEY = "outride_pv_logged_v1";
+      if (!sessionStorage.getItem(PV_KEY)) {
+        sessionStorage.setItem(PV_KEY, "1");
+        logWebEvent("page_view");
+      }
+    } catch (_) {
+      logWebEvent("page_view");
+    }
+
+    // Track APK / IPA download button clicks
+    document.getElementById("androidLink")?.addEventListener("click", () => {
+      logWebEvent("download_android");
+    });
+    document.getElementById("iosLink")?.addEventListener("click", () => {
+      logWebEvent("download_ios");
+    });
+
     const I18N = {
       en: {
         nav_features: "Features",
