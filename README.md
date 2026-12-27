@@ -25,3 +25,8 @@ Website resmi, panduan instalasi, dan halaman legal untuk **Outride**.
 
 ## 2026-12-27: Penyeragaman Penuh `styles.css` dengan Fortis Web
 - Menyalin `styles.css` milik **Fortis Web** ke **Outride Web** dan menautkannya di `index.html`, `install-guide.html`, `terms.html`, serta `privacy.html` agar desain, tipografi, kartu, dan tombol identik.
+
+## 2026-12-27: Visual Parity Akhir dengan Fortis Web
+- Mengubah badge menjadi `BETA RELEASE • COMING SOON TO GOOGLE PLAY`.
+- Menyelaraskan area Download/CTA ke kartu horizontal gradasi amber dengan tombol sejajar (`Download Android (.APK)` amber & `Download iOS (.IPA)` gelap).
+- Merapikan footer menjadi gaya ringkas satu baris seperti Fortis Web.

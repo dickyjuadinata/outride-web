@@ -425,6 +425,63 @@
 <style id="hide-header-download">header a[href*="download"], header a[href*="Download"], nav a[href*="download"], nav a[href*="Download"], header .btn-download, nav .btn-download { display: none !important; }</style>
 
 <link rel="stylesheet" href="styles.css">
+
+<style id="fortis-visual-parity">
+  /* Download / CTA Card matching Fortis Web */
+  #download .download-card, .download-card, .cta-box {
+    max-width: 900px !important;
+    margin: 0 auto !important;
+    padding: 40px 32px !important;
+    border-radius: 20px !important;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(19, 26, 38, 0.96) 55%) !important;
+    border: 1px solid rgba(245, 158, 11, 0.35) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35) !important;
+    text-align: center !important;
+  }
+  #download .download-card a[href*=".apk"],
+  .download-card a[href*=".apk"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 210px !important;
+    padding: 13px 26px !important;
+    border-radius: 12px !important;
+    background: #f59e0b !important;
+    color: #0b0f17 !important;
+    font-weight: 800 !important;
+    border: none !important;
+    margin: 8px 8px 0 8px !important;
+  }
+  #download .download-card a[href*=".ipa"],
+  .download-card a[href*=".ipa"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: 210px !important;
+    padding: 13px 26px !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #f8fafc !important;
+    font-weight: 700 !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    margin: 8px 8px 0 8px !important;
+  }
+  /* Clean single-line footer matching Fortis Web */
+  footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 24px 20px !important;
+    text-align: center !important;
+    font-size: 13px !important;
+    color: #94a3b8 !important;
+  }
+  footer a {
+    color: #f59e0b !important;
+    text-decoration: none !important;
+  }
+</style>
+
 </head>
 <body>
   <header>
