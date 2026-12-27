@@ -14,3 +14,7 @@ Website resmi, panduan instalasi, dan halaman legal untuk **Outride**.
 - **2026-12-27**:
   - Memindahkan dan mengonversi `outride-icon.png` → `assets/outride_icon.jpg` (21 KB) agar struktur folder & ukuran aset selaras dengan **Fortis Web** (`assets/fortis_logo.jpg`, 23 KB).
   - Memperbarui seluruh referensi di file HTML (index.html, install-guide.html, terms.html, privacy.html).
+
+## 2026-12-27: Pembersihan Istilah Teknis & Sinkronisasi Bahasa Tunggal
+- Mengganti **2** istilah teknis internal di `index.html` menjadi bahasa fitur umum (tanpa menyebut stack backend).
+- Menyembunyikan toggle bahasa redundan pada halaman turunan (install-guide.html, terms.html, privacy.html) agar seluruh halaman otomatis mengikuti pilihan bahasa di `index.html` via `localStorage`.
