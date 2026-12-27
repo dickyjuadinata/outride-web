@@ -557,6 +557,42 @@
     .cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
     .cta-buttons .btn { min-width: 224px; }
     .cta-note { margin-top: 22px; font-size: 12.5px; color: var(--text-muted); }
+    .release-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 auto 20px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .pause-banner {
+      max-width: 580px;
+      margin: 0 auto 22px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      color: #FDE68A;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+    }
+    .btn-paused {
+      opacity: 0.55;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+      pointer-events: auto;
+    }
+    .btn-paused:hover { transform: none !important; }
 
     /* Sub-pages */
     .subpage { padding: 48px 0 72px; }
@@ -1043,7 +1079,12 @@
           <div class="cta-surface">
             <div class="kicker" data-i18n="dl_kicker">Mulai Sekarang</div>
             <h2 data-i18n="dl_banner_title">Coba Versi Beta Hari Ini</h2>
-            <p data-i18n="dl_banner_sub">Unduh langsung build Android (.APK) atau iOS (.IPA) terbaru. Distribusi penuh sedang dalam proses migrasi ke Google Play Store.</p>
+            <p data-i18n="dl_banner_sub">Download the latest Android APK or iOS IPA build directly. Full distribution is migrating to Google Play Store.</p>
+            <div id="releaseBadge" class="release-pill hidden"><span class="dot-green"></span><span id="releaseBadgeText"></span></div>
+            <div id="pauseBanner" class="pause-banner hidden" role="status" aria-live="polite">
+              <svg class="ico ico-sm" style="margin-top:2px;color:#FBBF24" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span id="pauseBannerText"></span>
+            </div>
             <div class="cta-buttons">
               <a id="androidLink" href="https://github.com/dickyjuadinata/outride-web/releases/latest/download/Outride.apk" onclick="handleDownloadClick(event, 'android')" class="btn btn-primary">
                 <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1178,6 +1219,16 @@
     const SB_KEY = "sb_publishable_jgiZB-7IrYdEprzbjvP0rw_zLK_Wlvj";
     const ANDROID_APK_URL = "https://github.com/dickyjuadinata/outride-web/releases/latest/download/Outride.apk";
     const IOS_IPA_URL = "https://github.com/dickyjuadinata/outride-web/releases/latest/download/Outride.ipa";
+    const GH_RELEASE_API = "https://api.github.com/repos/dickyjuadinata/outride-web/releases/latest";
+
+    const releaseState = {
+      checked: false,
+      androidAvailable: true,
+      iosAvailable: true,
+      tag: "",
+      androidUrl: ANDROID_APK_URL,
+      iosUrl: IOS_IPA_URL
+    };
 
     const androidEl = document.getElementById("androidLink");
     const iosEl = document.getElementById("iosLink");
@@ -1227,7 +1278,108 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
+    function applyReleaseUI() {
+      const dict = I18N[currentLang];
+      const aBtn = document.getElementById("androidLink");
+      const iBtn = document.getElementById("iosLink");
+      const aSpan = aBtn ? aBtn.querySelector("span") : null;
+      const iSpan = iBtn ? iBtn.querySelector("span") : null;
+      const banner = document.getElementById("pauseBanner");
+      const bannerTxt = document.getElementById("pauseBannerText");
+      const badge = document.getElementById("releaseBadge");
+      const badgeTxt = document.getElementById("releaseBadgeText");
+
+      if (aBtn) {
+        if (releaseState.androidAvailable) {
+          aBtn.setAttribute("href", releaseState.androidUrl);
+          aBtn.removeAttribute("aria-disabled");
+          aBtn.classList.remove("btn-paused");
+          if (aSpan) aSpan.innerHTML = dict.btn_apk;
+        } else {
+          aBtn.removeAttribute("href");
+          aBtn.setAttribute("aria-disabled", "true");
+          aBtn.classList.add("btn-paused");
+          if (aSpan) aSpan.innerHTML = dict.btn_apk_paused;
+        }
+      }
+
+      if (iBtn) {
+        if (releaseState.iosAvailable) {
+          iBtn.setAttribute("href", releaseState.iosUrl);
+          iBtn.removeAttribute("aria-disabled");
+          iBtn.classList.remove("btn-paused");
+          if (iSpan) iSpan.innerHTML = dict.btn_ios;
+        } else {
+          iBtn.removeAttribute("href");
+          iBtn.setAttribute("aria-disabled", "true");
+          iBtn.classList.add("btn-paused");
+          if (iSpan) iSpan.innerHTML = dict.btn_ios_paused;
+        }
+      }
+
+      if (banner && bannerTxt) {
+        if (!releaseState.androidAvailable && !releaseState.iosAvailable) {
+          bannerTxt.textContent = dict.pause_both;
+          banner.classList.remove("hidden");
+        } else if (!releaseState.androidAvailable) {
+          bannerTxt.textContent = dict.pause_android;
+          banner.classList.remove("hidden");
+        } else if (!releaseState.iosAvailable) {
+          bannerTxt.textContent = dict.pause_ios;
+          banner.classList.remove("hidden");
+        } else {
+          banner.classList.add("hidden");
+        }
+      }
+
+      if (badge && badgeTxt) {
+        if (releaseState.tag && (releaseState.androidAvailable || releaseState.iosAvailable)) {
+          badgeTxt.textContent = (currentLang === "id" ? "Rilis terbaru: " : "Latest build: ") + releaseState.tag;
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+    }
+
+    async function checkReleaseAvailability() {
+      try {
+        const res = await fetch(GH_RELEASE_API, {
+          headers: { "Accept": "application/vnd.github+json" },
+          cache: "no-store"
+        });
+        if (res.status === 404) {
+          releaseState.checked = true;
+          releaseState.androidAvailable = false;
+          releaseState.iosAvailable = false;
+          releaseState.tag = "";
+          applyReleaseUI();
+          return;
+        }
+        if (!res.ok) return;
+        const data = await res.json();
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+        const apk = assets.find(a => (a.name || "").toLowerCase() === "outride.apk");
+        const ipa = assets.find(a => (a.name || "").toLowerCase() === "outride.ipa");
+        releaseState.checked = true;
+        releaseState.androidAvailable = Boolean(apk);
+        releaseState.iosAvailable = Boolean(ipa);
+        releaseState.tag = data.name || data.tag_name || "";
+        if (apk && apk.browser_download_url) releaseState.androidUrl = apk.browser_download_url;
+        if (ipa && ipa.browser_download_url) releaseState.iosUrl = ipa.browser_download_url;
+        applyReleaseUI();
+      } catch (_) {
+        // Fail open: keep default links if API is unreachable or rate-limited
+      }
+    }
+
     function handleDownloadClick(event, platform) {
+      const isPaused = platform === "ios" ? !releaseState.iosAvailable : !releaseState.androidAvailable;
+      if (isPaused) {
+        event.preventDefault();
+        showToast(I18N[currentLang].toast_paused);
+        return;
+      }
       logWebEvent(platform === "ios" ? "download_ios" : "download_android");
       if (window.location.protocol === "about:" || window.location.protocol === "blob:" || window.location.protocol === "data:" || window.location.protocol === "file:") {
         event.preventDefault();
@@ -1403,6 +1555,12 @@
         dl_banner_sub: "Download the latest Android APK or iOS IPA build directly. Full distribution is migrating to Google Play Store.",
         btn_apk: "Download Android (.APK)",
         btn_ios: "Download iOS (.IPA)",
+        btn_apk_paused: "Android Temporarily Paused",
+        btn_ios_paused: "iOS Temporarily Paused",
+        pause_both: "Downloads are temporarily paused while we deploy a security and stability update. Please check back shortly.",
+        pause_android: "Android (.APK) download is temporarily paused during an update. Please check back shortly.",
+        pause_ios: "iOS (.IPA) download is temporarily paused during an update. Please check back shortly.",
+        toast_paused: "Downloads for this platform are temporarily paused for an update.",
         back_home: "Back to Home",
         ig_title: "Full Installation Guide",
         ig_sub: "Step-by-step setup for Outride Public Beta on Android (.APK) and iPhone / iOS (.IPA).",
@@ -1558,6 +1716,12 @@
         dl_banner_sub: "Unduh langsung build Android (.APK) atau iOS (.IPA) terbaru. Distribusi penuh sedang dalam proses migrasi ke Google Play Store.",
         btn_apk: "Download Android (.APK)",
         btn_ios: "Download iOS (.IPA)",
+        btn_apk_paused: "Android Sementara Ditutup",
+        btn_ios_paused: "iOS Sementara Ditutup",
+        pause_both: "Unduhan dihentikan sementara selama kami menyiapkan pembaruan keamanan dan stabilitas. Silakan cek kembali beberapa saat lagi.",
+        pause_android: "Unduhan Android (.APK) dihentikan sementara selama pembaruan. Silakan cek kembali beberapa saat lagi.",
+        pause_ios: "Unduhan iOS (.IPA) dihentikan sementara selama pembaruan. Silakan cek kembali beberapa saat lagi.",
+        toast_paused: "Unduhan untuk platform ini sedang dihentikan sementara untuk pembaruan.",
         back_home: "Kembali ke Beranda",
         ig_title: "Panduan Instalasi Lengkap",
         ig_sub: "Langkah demi langkah menyiapkan Outride Public Beta di Android (.APK) dan iPhone / iOS (.IPA).",
@@ -1616,9 +1780,11 @@
         const key = el.getAttribute("data-i18n");
         if (dict[key]) el.innerHTML = dict[key];
       });
+      if (releaseState.checked) applyReleaseUI();
     }
 
     setLang(currentLang);
+    checkReleaseAvailability();
 
     try {
       const PV_KEY = "outride_pv_logged_v2";
