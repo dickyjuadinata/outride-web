@@ -18,3 +18,7 @@ Website resmi, panduan instalasi, dan halaman legal untuk **Outride**.
 ## 2026-12-27: Pembersihan Istilah Teknis & Sinkronisasi Bahasa Tunggal
 - Mengganti **2** istilah teknis internal di `index.html` menjadi bahasa fitur umum (tanpa menyebut stack backend).
 - Menyembunyikan toggle bahasa redundan pada halaman turunan (install-guide.html, terms.html, privacy.html) agar seluruh halaman otomatis mengikuti pilihan bahasa di `index.html` via `localStorage`.
+
+## 2026-12-27: Komunikasi Beta Release & Pembersihan Tombol Header
+- Mengganti penekanan *Free Trial / Uji Coba Gratis* menjadi **Public Beta / Beta Release — Coming Soon** agar selaras dengan gaya komunikasi **Fortis Web**.
+- Menyembunyikan tombol download pada header/nav sehingga pengguna fokus ke area download utama yang lebih rapi.
